@@ -1,11 +1,11 @@
 <x-layouts.student>
     <x-slot:title>Notifikasi - CampusWell</x-slot:title>
 
-    <div class="space-y-4">
-        <div class="flex items-center justify-between gap-2">
+    <div class="max-w-[720px] mx-auto space-y-4 md:space-y-5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
-                <h1 class="text-2xl font-bold text-ink">Notifikasi</h1>
-                <p class="text-xs text-ink-mute mt-0.5">Pembaruan skrining, tiket konsultasi, dan pengingat.</p>
+                <h1 class="text-[28px] leading-[34px] md:text-[30px] md:leading-[38px] lg:text-[32px] lg:leading-[40px] font-semibold text-ink tracking-tight">Notifikasi</h1>
+                <p class="text-xs md:text-sm text-ink-mute mt-0.5">Pembaruan skrining, tiket konsultasi, dan pengingat.</p>
             </div>
 
             @if($notifications->whereNull('read_at')->isNotEmpty())

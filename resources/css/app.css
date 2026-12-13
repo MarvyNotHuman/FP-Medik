@@ -50,4 +50,67 @@ body {
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
     color: var(--color-ink);
+    overflow-wrap: break-word;
+}
+
+/* Prevent Alpine.js FOUC (flash of uncloaked modals/drawers/tabs on route navigation) */
+[x-cloak] {
+    display: none !important;
+}
+
+/* Keep keyboard-focused elements clear of floating bottom navigation on compact screens */
+html {
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+    html {
+        scroll-padding-bottom: 1.5rem;
+    }
+}
+
+/* Accessible keyboard focus ring */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+}
+
+/* Prevent scroll chaining inside modals and drawers */
+[role="dialog"],
+[role="alertdialog"] {
+    overscroll-behavior: contain;
+}
+
+/* Hover styles only on devices with fine hover pointer */
+@media (hover: none) {
+    .hover-only-lift:hover {
+        transform: none !important;
+    }
+}
+
+/* Compact landscape phone adjustments (height < 500px) per DesainUI 2.2 */
+@media (max-height: 500px) and (max-width: 767px) {
+    .student-bottom-nav {
+        height: 56px;
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+    }
+
+    .student-bottom-nav .student-nav-item {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .student-modal-panel {
+        max-height: 96dvh !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

@@ -21,10 +21,10 @@
             initialStatus: {{ \Illuminate\Support\Js::from($ticket->status) }},
             initialMessages: {{ \Illuminate\Support\Js::from($initialMessages) }}
         })"
-        class="grid grid-cols-1 lg:grid-cols-12 gap-4"
+        class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-4 lg:gap-6 items-start"
     >
-        <!-- Area Chat Utama -->
-        <div class="lg:col-span-8 flex flex-col bg-surface rounded-card border border-line shadow-card overflow-hidden min-h-[70vh]">
+        <!-- Area Chat Utama (maks 720px terpusat pada kolom tengah, atau penuh di layar sempit/menengah) -->
+        <div class="w-full max-w-[720px] mx-auto flex flex-col bg-surface rounded-card border border-line shadow-card overflow-hidden h-[calc(100dvh-11.5rem)] md:h-[calc(100dvh-8.5rem)] min-h-[460px]">
             <!-- Header Chat -->
             <div class="px-4 py-3 border-b border-line flex items-center justify-between gap-3 bg-surface">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -70,7 +70,7 @@
             </div>
 
             <!-- Daftar Pesan -->
-            <div x-ref="chatScroll" class="flex-1 overflow-y-auto p-4 space-y-3 bg-canvas/50 max-h-[52vh] lg:max-h-[60vh]">
+            <div x-ref="chatScroll" class="flex-1 overflow-y-auto p-4 space-y-3 bg-canvas/50">
                 @if($ticket->complaint_note)
                     <div class="rounded-control bg-butter/60 border border-line p-3 text-xs text-ink">
                         <span class="font-semibold block text-[11px] text-ink-soft mb-0.5">Keluhan awalmu:</span>
@@ -81,7 +81,7 @@
                 <template x-for="msg in messages" :key="msg.id">
                     <div class="flex flex-col" :class="msg.is_mine ? 'items-end' : 'items-start'">
                         <div
-                            class="px-4 py-2.5 text-sm leading-relaxed shadow-card max-w-[82%] lg:max-w-[560px]"
+                            class="px-4 py-2.5 text-sm leading-relaxed shadow-card max-w-[80%] lg:max-w-[min(65%,560px)]"
                             :class="msg.is_mine
                                 ? 'bg-ink text-white rounded-[20px] rounded-br-[6px]'
                                 : 'bg-surface border border-line text-ink rounded-[20px] rounded-bl-[6px]'"
@@ -145,8 +145,8 @@
             </form>
         </div>
 
-        <!-- Panel Ringkasan Terlampir (Layar Luas ≥ lg) -->
-        <aside class="hidden lg:block lg:col-span-4 space-y-3">
+        <!-- Panel Ringkasan Terlampir (Layar Luas ≥ lg, 320px sticky) -->
+        <aside class="hidden lg:block lg:sticky lg:top-24 space-y-3">
             <x-card tone="surface" :bordered="true" rounded="card-sm" class="space-y-3">
                 <h2 class="text-sm font-bold text-ink">Ringkasan Terlampir ke Dokter</h2>
 

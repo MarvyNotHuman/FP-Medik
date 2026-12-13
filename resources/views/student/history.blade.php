@@ -3,47 +3,52 @@
 
     <div
         x-data="studentHistoryPage({{ \Illuminate\Support\Js::from($chartPayload) }}, {{ \Illuminate\Support\Js::from($logDetails) }})"
-        class="space-y-4"
+        class="space-y-4 md:space-y-5 lg:space-y-6"
     >
-        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div>
-                <h1 class="text-2xl font-bold text-ink tracking-tight">Riwayat Kebiasaan</h1>
-                <p class="text-xs text-ink-mute mt-0.5">Pantau tren tidur, pola makan, stres, dan hasil skriningmu.</p>
+                <h1 class="text-[28px] leading-[34px] md:text-[30px] md:leading-[38px] lg:text-[32px] lg:leading-[40px] font-semibold text-ink tracking-tight">Riwayat Kebiasaan</h1>
+                <p class="text-xs md:text-sm text-ink-mute mt-0.5">Pantau tren tidur, pola makan, stres, dan hasil skriningmu.</p>
             </div>
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-[11px] font-medium text-ink-mute border border-line self-start">
-                <i data-lucide="lock" class="h-3.5 w-3.5"></i>
-                Hari lampau bersifat hanya-baca
-            </span>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-[11px] font-medium text-ink-mute border border-line">
+                    <i data-lucide="lock" class="h-3.5 w-3.5" aria-hidden="true"></i>
+                    Hari lampau bersifat hanya-baca
+                </span>
+
+                <!-- Tab Segmented Hari / Minggu / Bulan (M-06) -->
+                <nav aria-label="Rentang waktu riwayat" class="grid grid-cols-3 gap-1 p-1 bg-surface rounded-control border border-line min-w-[220px]">
+                    <a
+                        href="{{ route('student.history', ['range' => 'day']) }}"
+                        @if($range === 'day') aria-current="page" @endif
+                        class="flex items-center justify-center min-h-9 px-3 rounded-lg text-xs font-semibold transition-colors {{ $range === 'day' ? 'bg-ink text-white shadow-card' : 'text-ink-soft hover:bg-surface-soft' }}"
+                    >Hari</a>
+                    <a
+                        href="{{ route('student.history', ['range' => 'week']) }}"
+                        @if($range === 'week') aria-current="page" @endif
+                        class="flex items-center justify-center min-h-9 px-3 rounded-lg text-xs font-semibold transition-colors {{ $range === 'week' ? 'bg-ink text-white shadow-card' : 'text-ink-soft hover:bg-surface-soft' }}"
+                    >Minggu</a>
+                    <a
+                        href="{{ route('student.history', ['range' => 'month']) }}"
+                        @if($range === 'month') aria-current="page" @endif
+                        class="flex items-center justify-center min-h-9 px-3 rounded-lg text-xs font-semibold transition-colors {{ $range === 'month' ? 'bg-ink text-white shadow-card' : 'text-ink-soft hover:bg-surface-soft' }}"
+                    >Bulan</a>
+                </nav>
+            </div>
         </div>
 
         <!-- Ringkasan Otomatis -->
         <x-card tone="butter" class="space-y-1">
             <div class="flex items-center gap-2 text-xs font-semibold text-ink">
-                <i data-lucide="sparkles" class="h-4 w-4 text-butter-strong"></i>
+                <i data-lucide="sparkles" class="h-4 w-4 text-butter-strong" aria-hidden="true"></i>
                 <span>Ringkasan Otomatis</span>
             </div>
-            <p class="text-sm leading-relaxed text-ink">{{ $summarySentence }}</p>
+            <p class="text-sm leading-relaxed text-ink max-w-prose">{{ $summarySentence }}</p>
         </x-card>
 
-        <!-- Tab Segmented Hari / Minggu / Bulan (M-06) -->
-        <nav aria-label="Rentang waktu riwayat" class="grid grid-cols-3 gap-1.5 p-1 bg-surface-soft rounded-control border border-line">
-            <a
-                href="{{ route('student.history', ['range' => 'day']) }}"
-                class="flex items-center justify-center min-h-10 rounded-lg text-xs font-semibold transition-colors {{ $range === 'day' ? 'bg-ink text-white shadow-card' : 'text-ink-soft hover:bg-surface' }}"
-            >Hari</a>
-            <a
-                href="{{ route('student.history', ['range' => 'week']) }}"
-                class="flex items-center justify-center min-h-10 rounded-lg text-xs font-semibold transition-colors {{ $range === 'week' ? 'bg-ink text-white shadow-card' : 'text-ink-soft hover:bg-surface' }}"
-            >Minggu</a>
-            <a
-                href="{{ route('student.history', ['range' => 'month']) }}"
-                class="flex items-center justify-center min-h-10 rounded-lg text-xs font-semibold transition-colors {{ $range === 'month' ? 'bg-ink text-white shadow-card' : 'text-ink-soft hover:bg-surface' }}"
-            >Bulan</a>
-        </nav>
-
-        <!-- Dua Kartu Grafik Chart.js (Responsif: 1 col -> 2 col) -->
+        <!-- Dua Kartu Grafik Chart.js (Responsif: 1 col -> 2 col, tinggi 160/200/240px) -->
         @if($logs->isNotEmpty())
-            <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
+            <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:gap-6">
                 <x-card tone="sky" class="space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <div>
@@ -52,11 +57,11 @@
                                 Rentang {{ number_format($sleepRange['min'], 1) }}–{{ number_format($sleepRange['max'], 1) }}j · Rata-rata {{ number_format($avgSleep, 1) }}j
                             </span>
                         </div>
-                        <span class="rounded-full bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink">
+                        <span class="rounded-full bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink shrink-0">
                             Segar {{ number_format($avgFreshness, 1) }}/5
                         </span>
                     </div>
-                    <div class="relative h-40 md:h-48 lg:h-56 bg-surface/90 rounded-control p-2.5 border border-line/60">
+                    <div class="relative h-[160px] md:h-[200px] lg:h-[240px] bg-surface/90 rounded-control p-2.5 border border-line/60">
                         <canvas id="sleepFreshChart" aria-label="Grafik tren tidur dan kesegaran" role="img"></canvas>
                     </div>
                 </x-card>
@@ -69,77 +74,141 @@
                                 Rata-rata {{ number_format($avgMeal, 1) }}x/hari · Stres {{ number_format($avgStress, 1) }}/5
                             </span>
                         </div>
-                        <span class="rounded-full bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink">
+                        <span class="rounded-full bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink shrink-0">
                             {{ $logs->count() }} log
                         </span>
                     </div>
-                    <div class="relative h-40 md:h-48 lg:h-56 bg-surface/90 rounded-control p-2.5 border border-line/60">
+                    <div class="relative h-[160px] md:h-[200px] lg:h-[240px] bg-surface/90 rounded-control p-2.5 border border-line/60">
                         <canvas id="mealStressChart" aria-label="Grafik tren pola makan dan stres" role="img"></canvas>
                     </div>
                 </x-card>
             </div>
         @endif
 
-        <!-- Daftar Log Harian -->
-        <section class="space-y-2.5 pt-1">
-            <h2 class="text-sm font-semibold text-ink">Catatan Tersimpan</h2>
+        <!-- Daftar Log Harian: Kartu di Ringkas/Menengah, Tabel di Luas (M-06) -->
+        <section class="space-y-3 pt-1">
+            <h2 class="text-sm md:text-base font-semibold text-ink">Catatan Tersimpan</h2>
 
-            @forelse($logs as $log)
-                @php
-                    $rawLevel = $log->evaluation?->final_level ?? 'NORMAL';
-                    $badgeLevel = match ($rawLevel) {
-                        'PERLU_PERHATIAN' => 'risk',
-                        'PERHATIAN_MANDIRI' => 'self_care',
-                        default => 'normal',
-                    };
-                    $badgeText = match ($rawLevel) {
-                        'PERLU_PERHATIAN' => 'Perlu Perhatian',
-                        'PERHATIAN_MANDIRI' => 'Perhatian Mandiri',
-                        default => 'Normal',
-                    };
-                @endphp
-                <button
-                    type="button"
-                    @click="openDetail({{ $log->id }})"
-                    class="w-full text-left bg-surface p-4 rounded-card-sm border border-line shadow-card hover:bg-surface-soft transition-colors flex items-center justify-between gap-3 cursor-pointer"
-                >
-                    <div class="min-w-0 space-y-1">
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs font-bold text-ink">
-                                {{ \Carbon\Carbon::parse($log->date)->translatedFormat('l, d F Y') }}
-                            </span>
-                            @if(\Carbon\Carbon::parse($log->date)->isToday())
-                                <span class="rounded-full bg-sage px-2 py-0.5 text-[10px] font-semibold text-ink">Hari ini</span>
-                            @endif
+            {{-- Ringkas & Menengah (< lg): Baris Kartu --}}
+            <div class="lg:hidden space-y-2.5">
+                @forelse($logs as $log)
+                    @php
+                        $rawLevel = $log->evaluation?->final_level ?? 'NORMAL';
+                        $badgeLevel = match ($rawLevel) {
+                            'PERLU_PERHATIAN' => 'risk',
+                            'PERHATIAN_MANDIRI' => 'self_care',
+                            default => 'normal',
+                        };
+                        $badgeText = match ($rawLevel) {
+                            'PERLU_PERHATIAN' => 'Perlu Perhatian',
+                            'PERHATIAN_MANDIRI' => 'Perhatian Mandiri',
+                            default => 'Normal',
+                        };
+                    @endphp
+                    <button
+                        type="button"
+                        @click="openDetail({{ $log->id }})"
+                        class="w-full text-left bg-surface p-4 rounded-card-sm border border-line shadow-card hover:bg-surface-soft transition-colors flex items-center justify-between gap-3 cursor-pointer"
+                    >
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-xs font-bold text-ink">
+                                    {{ \Carbon\Carbon::parse($log->date)->translatedFormat('l, d F Y') }}
+                                </span>
+                                @if(\Carbon\Carbon::parse($log->date)->isToday())
+                                    <span class="rounded-full bg-sage px-2 py-0.5 text-[10px] font-semibold text-ink">Hari ini</span>
+                                @endif
+                            </div>
+                            <p class="text-[11px] text-ink-mute truncate">
+                                Tidur {{ number_format($log->sleep_hours, 1) }}j · Makan {{ $log->meal_freq }}x · Stres {{ $log->stress_level }}/5 · Segar {{ $log->freshness }}/5
+                            </p>
                         </div>
-                        <p class="text-[11px] text-ink-mute truncate">
-                            Tidur {{ number_format($log->sleep_hours, 1) }}j · Makan {{ $log->meal_freq }}x · Stres {{ $log->stress_level }}/5 · Segar {{ $log->freshness }}/5
-                        </p>
-                    </div>
 
-                    <div class="flex items-center gap-2 shrink-0">
-                        <x-badge-status :level="$badgeLevel" :label="$badgeText" size="sm" />
-                        <i data-lucide="chevron-right" class="h-4 w-4 text-ink-mute"></i>
-                    </div>
-                </button>
-            @empty
-                <x-empty-state icon="activity" title="Belum Ada Log" description="Kamu belum mencatat habit harian pada rentang waktu ini." />
-            @endforelse
+                        <div class="flex items-center gap-2 shrink-0">
+                            <x-badge-status :level="$badgeLevel" :label="$badgeText" size="sm" />
+                            <i data-lucide="chevron-right" class="h-4 w-4 text-ink-mute" aria-hidden="true"></i>
+                        </div>
+                    </button>
+                @empty
+                    <x-empty-state icon="activity" title="Belum Ada Log" description="Kamu belum mencatat habit harian pada rentang waktu ini." />
+                @endforelse
+            </div>
+
+            {{-- Luas (>= lg): Tabel Data --}}
+            <div class="hidden lg:block">
+                @if($logs->isNotEmpty())
+                    <x-data-table :headers="[
+                        'Tanggal',
+                        'Tidur',
+                        'Makan',
+                        'Stres',
+                        'Kesegaran',
+                        'Status CDS',
+                        ['label' => 'Aksi', 'align' => 'right'],
+                    ]">
+                        @foreach($logs as $log)
+                            @php
+                                $rawLevel = $log->evaluation?->final_level ?? 'NORMAL';
+                                $badgeLevel = match ($rawLevel) {
+                                    'PERLU_PERHATIAN' => 'risk',
+                                    'PERHATIAN_MANDIRI' => 'self_care',
+                                    default => 'normal',
+                                };
+                                $badgeText = match ($rawLevel) {
+                                    'PERLU_PERHATIAN' => 'Perlu Perhatian',
+                                    'PERHATIAN_MANDIRI' => 'Perhatian Mandiri',
+                                    default => 'Normal',
+                                };
+                            @endphp
+                            <tr class="hover:bg-surface-soft transition-colors">
+                                <td class="px-5 py-3.5 font-semibold text-ink whitespace-nowrap">
+                                    <span>{{ \Carbon\Carbon::parse($log->date)->translatedFormat('D, d M Y') }}</span>
+                                    @if(\Carbon\Carbon::parse($log->date)->isToday())
+                                        <span class="ml-1.5 rounded-full bg-sage px-2 py-0.5 text-[10px] font-semibold text-ink">Hari ini</span>
+                                    @endif
+                                </td>
+                                <td class="px-5 py-3.5 text-ink-soft whitespace-nowrap">{{ number_format($log->sleep_hours, 1) }} jam</td>
+                                <td class="px-5 py-3.5 text-ink-soft whitespace-nowrap">{{ $log->meal_freq }}x/hari</td>
+                                <td class="px-5 py-3.5 text-ink-soft whitespace-nowrap">{{ $log->stress_level }}/5</td>
+                                <td class="px-5 py-3.5 text-ink-soft whitespace-nowrap">{{ $log->freshness }}/5</td>
+                                <td class="px-5 py-3.5 whitespace-nowrap">
+                                    <x-badge-status :level="$badgeLevel" :label="$badgeText" size="sm" />
+                                </td>
+                                <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                                    <button
+                                        type="button"
+                                        @click="openDetail({{ $log->id }})"
+                                        class="inline-flex items-center gap-1.5 rounded-full bg-surface-soft border border-line px-3.5 h-9 text-xs font-semibold text-ink hover:bg-sage/40 transition-colors cursor-pointer"
+                                    >
+                                        <span>Detail</span>
+                                        <i data-lucide="panel-right-open" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </x-data-table>
+                @else
+                    <x-empty-state icon="activity" title="Belum Ada Log" description="Kamu belum mencatat habit harian pada rentang waktu ini." />
+                @endif
+            </div>
         </section>
 
-        <!-- Detail Log Modal / Drawer (Responsif: bottom sheet mobile, drawer/modal desktop) -->
+        <!-- Detail Log Modal / Drawer (Responsif: bottom sheet mobile, drawer kanan 400px >= md) -->
         <div
             x-show="selectedLog"
             x-cloak
-            @keydown.escape.window="selectedLog = null"
-            class="fixed inset-0 z-50 flex items-end md:items-center md:justify-end bg-ink/40 backdrop-blur-[1px]"
+            @keydown.escape.window="if (selectedLog) closeDetail()"
+            class="fixed inset-0 z-50 flex items-end md:items-stretch md:justify-end bg-ink/40 backdrop-blur-[1px] overscroll-contain"
             role="dialog"
             aria-modal="true"
             aria-labelledby="detail-log-title"
         >
-            <div class="absolute inset-0" @click="selectedLog = null"></div>
+            <div class="absolute inset-0" @click="closeDetail()"></div>
 
-            <div class="relative w-full md:w-[420px] md:h-full max-h-[90vh] md:max-h-full bg-surface rounded-t-[28px] md:rounded-none md:border-l md:border-line shadow-float flex flex-col overflow-hidden">
+            <div class="student-modal-panel relative w-full md:w-[400px] md:h-dvh max-h-[92dvh] md:max-h-dvh bg-surface rounded-t-[28px] md:rounded-none md:border-l md:border-line shadow-float flex flex-col overflow-hidden" @click.stop>
+                <div class="md:hidden flex justify-center pt-3 pb-1 shrink-0">
+                    <div class="w-10 h-1 bg-line rounded-full"></div>
+                </div>
                 <div class="px-5 py-4 border-b border-line flex items-center justify-between shrink-0">
                     <div>
                         <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-mute">Detail Catatan Harian</p>
@@ -147,15 +216,15 @@
                     </div>
                     <button
                         type="button"
-                        @click="selectedLog = null"
+                        @click="closeDetail()"
                         class="w-10 h-10 rounded-full bg-surface-soft border border-line flex items-center justify-center text-ink hover:bg-line/40 cursor-pointer"
                         aria-label="Tutup detail log"
                     >
-                        <i data-lucide="x" class="h-4 w-4"></i>
+                        <i data-lucide="x" class="h-4 w-4" aria-hidden="true"></i>
                     </button>
                 </div>
 
-                <div class="flex-1 overflow-y-auto p-5 space-y-4 text-xs" x-show="selectedLog">
+                <div class="flex-1 overflow-y-auto overscroll-contain p-5 space-y-4 text-xs" x-show="selectedLog">
                     <div class="grid grid-cols-2 gap-2.5">
                         <div class="rounded-control bg-sage/60 p-3">
                             <span class="text-[11px] text-ink-soft block">Durasi Tidur</span>
@@ -245,6 +314,14 @@
                     selectedLog: null,
                     openDetail(id) {
                         this.selectedLog = logMap[id] ?? null;
+                        if (this.selectedLog) {
+                            document.body.classList.add('overflow-hidden');
+                            this.$nextTick(() => { window.initIcons && window.initIcons(); });
+                        }
+                    },
+                    closeDetail() {
+                        this.selectedLog = null;
+                        document.body.classList.remove('overflow-hidden');
                     },
                     init() {
                         if (!chartData.labels || chartData.labels.length === 0 || typeof window.Chart === 'undefined') {

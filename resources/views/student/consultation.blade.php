@@ -16,14 +16,20 @@
                 this.selectedDoctorOnline = doc.is_online;
                 this.selectedDoctorSchedule = doc.practice_schedule;
                 this.confirmOpen = true;
+                document.body.classList.add('overflow-hidden');
+                this.$nextTick(() => { window.initIcons && window.initIcons(); });
+            },
+            closeConfirm() {
+                this.confirmOpen = false;
+                document.body.classList.remove('overflow-hidden');
             }
         }"
-        class="space-y-4"
+        class="space-y-4 md:space-y-5 lg:space-y-6"
     >
-        <div class="flex items-start justify-between gap-2">
+        <div class="flex items-start justify-between gap-3">
             <div>
-                <h1 class="text-2xl font-bold text-ink tracking-tight">Konsultasi Dokter</h1>
-                <p class="text-xs text-ink-mute mt-0.5">Terhubung langsung dengan tim medis Klinik Kampus.</p>
+                <h1 class="text-[28px] leading-[34px] md:text-[30px] md:leading-[38px] lg:text-[32px] lg:leading-[40px] font-semibold text-ink tracking-tight">Konsultasi Dokter</h1>
+                <p class="text-xs md:text-sm text-ink-mute mt-0.5">Terhubung langsung dengan tim medis Klinik Kampus.</p>
             </div>
             <a
                 href="{{ route('student.consultations.history') }}"
@@ -86,73 +92,81 @@
             </div>
         @endif
 
-        <!-- Daftar Dokter (M-07) -->
+        <!-- Daftar Dokter (M-07: 1 / 2 / 3 kolom) -->
         <section class="space-y-3 pt-1">
-            <h2 class="text-sm font-semibold text-ink">Dokter Klinik Tersedia</h2>
+            <h2 class="text-sm md:text-base font-semibold text-ink">Dokter Klinik Tersedia</h2>
 
-            @forelse($doctors as $doc)
-                <article class="bg-surface p-4 rounded-card border border-line shadow-card space-y-3">
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-11 h-11 rounded-full bg-sage flex items-center justify-center font-bold text-sm text-ink shrink-0">
-                                {{ strtoupper(substr($doc->user->name ?? 'D', 0, 2)) }}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 lg:gap-5">
+                @forelse($doctors as $doc)
+                    <article class="bg-surface p-4 md:p-5 rounded-card border border-line shadow-card flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-11 h-11 rounded-full bg-sage flex items-center justify-center font-bold text-sm text-ink shrink-0">
+                                    {{ strtoupper(substr($doc->user->name ?? 'D', 0, 2)) }}
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="text-sm font-semibold text-ink truncate">{{ $doc->user->name }}</h3>
+                                    <p class="text-xs text-ink-mute truncate">{{ $doc->specialization }}</p>
+                                    <span class="text-[11px] text-ink-soft block mt-0.5">{{ $doc->practice_schedule }}</span>
+                                </div>
                             </div>
-                            <div class="min-w-0">
-                                <h3 class="text-sm font-semibold text-ink truncate">{{ $doc->user->name }}</h3>
-                                <p class="text-xs text-ink-mute truncate">{{ $doc->specialization }}</p>
-                                <span class="text-[11px] text-ink-soft block mt-0.5">{{ $doc->practice_schedule }}</span>
-                            </div>
+
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 {{ $doc->is_online ? 'bg-status-normal-bg text-status-normal-fg' : 'bg-surface-soft text-ink-mute border border-line' }}">
+                                <span class="w-2 h-2 rounded-full {{ $doc->is_online ? 'bg-status-normal-fg animate-pulse' : 'bg-ink-mute' }}"></span>
+                                <span>{{ $doc->is_online ? 'Online' : 'Offline' }}</span>
+                            </span>
                         </div>
 
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 {{ $doc->is_online ? 'bg-status-normal-bg text-status-normal-fg' : 'bg-surface-soft text-ink-mute border border-line' }}">
-                            <span class="w-2 h-2 rounded-full {{ $doc->is_online ? 'bg-status-normal-fg animate-pulse' : 'bg-ink-mute' }}"></span>
-                            <span>{{ $doc->is_online ? 'Online' : 'Offline' }}</span>
-                        </span>
+                        <div class="pt-3 border-t border-line/60 flex items-center justify-between gap-2 flex-wrap">
+                            <span class="text-[11px] text-ink-mute">
+                                {{ $doc->is_online ? 'Siap chat langsung (tunggu 30 mnt)' : 'Balasan menyusul saat jam praktik' }}
+                            </span>
+                            <x-button
+                                type="button"
+                                variant="{{ $doc->is_online ? 'primary' : 'secondary' }}"
+                                class="h-10 px-4 text-xs w-full sm:w-auto"
+                                @click="openConfirm({
+                                    user_id: {{ $doc->user_id }},
+                                    name: {{ \Illuminate\Support\Js::from($doc->user->name) }},
+                                    specialization: {{ \Illuminate\Support\Js::from($doc->specialization) }},
+                                    is_online: {{ $doc->is_online ? 'true' : 'false' }},
+                                    practice_schedule: {{ \Illuminate\Support\Js::from($doc->practice_schedule) }}
+                                })"
+                            >
+                                <i data-lucide="message-square" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                <span>{{ $doc->is_online ? 'Mulai Konsultasi' : 'Kirim Permintaan' }}</span>
+                            </x-button>
+                        </div>
+                    </article>
+                @empty
+                    <div class="md:col-span-2 lg:col-span-3">
+                        <x-empty-state icon="stethoscope" title="Belum Ada Dokter" description="Jadwal dokter belum terdaftar di sistem." />
                     </div>
-
-                    <div class="pt-2 border-t border-line/60 flex items-center justify-between gap-2">
-                        <span class="text-[11px] text-ink-mute">
-                            {{ $doc->is_online ? 'Siap chat langsung (tunggu 30 mnt)' : 'Balasan menyusul saat jam praktik' }}
-                        </span>
-                        <x-button
-                            type="button"
-                            variant="{{ $doc->is_online ? 'primary' : 'secondary' }}"
-                            class="h-10 px-4 text-xs"
-                            @click="openConfirm({
-                                user_id: {{ $doc->user_id }},
-                                name: {{ \Illuminate\Support\Js::from($doc->user->name) }},
-                                specialization: {{ \Illuminate\Support\Js::from($doc->specialization) }},
-                                is_online: {{ $doc->is_online ? 'true' : 'false' }},
-                                practice_schedule: {{ \Illuminate\Support\Js::from($doc->practice_schedule) }}
-                            })"
-                        >
-                            <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
-                            <span>{{ $doc->is_online ? 'Mulai Konsultasi' : 'Kirim Permintaan' }}</span>
-                        </x-button>
-                    </div>
-                </article>
-            @empty
-                <x-empty-state icon="stethoscope" title="Belum Ada Dokter" description="Jadwal dokter belum terdaftar di sistem." />
-            @endforelse
+                @endforelse
+            </div>
         </section>
 
         <!-- Modal / Bottom Sheet Konfirmasi Sebelum Chat (M-08) -->
         <div
             x-show="confirmOpen"
             x-cloak
-            @keydown.escape.window="confirmOpen = false"
-            class="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-ink/40 backdrop-blur-[1px]"
+            @keydown.escape.window="if (confirmOpen) closeConfirm()"
+            class="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-4 bg-ink/40 backdrop-blur-[1px] overscroll-contain"
             role="dialog"
             aria-modal="true"
             aria-labelledby="m08-title"
         >
-            <div class="absolute inset-0" @click="confirmOpen = false"></div>
+            <div class="absolute inset-0" @click="closeConfirm()"></div>
 
             <form
                 method="POST"
                 action="{{ route('student.consultations.store') }}"
-                class="relative w-full md:max-w-[460px] bg-surface rounded-t-[28px] md:rounded-card shadow-float flex flex-col max-h-[90vh] overflow-hidden"
+                @click.stop
+                class="student-modal-panel relative w-full md:max-w-[480px] bg-surface rounded-t-[28px] md:rounded-card shadow-float border border-line flex flex-col max-h-[92dvh] md:max-h-[90dvh] overflow-hidden"
             >
+                <div class="md:hidden flex justify-center pt-3 pb-1 shrink-0">
+                    <div class="w-10 h-1 bg-line rounded-full"></div>
+                </div>
                 @csrf
                 <input type="hidden" name="doctor_id" :value="selectedDoctorId">
                 <input type="hidden" name="source" value="{{ $source }}">
@@ -166,7 +180,7 @@
                     </div>
                     <button
                         type="button"
-                        @click="confirmOpen = false"
+                        @click="closeConfirm()"
                         class="w-10 h-10 rounded-full bg-surface-soft border border-line flex items-center justify-center text-ink cursor-pointer"
                         aria-label="Tutup konfirmasi"
                     >
@@ -220,7 +234,7 @@
                 </div>
 
                 <div class="px-5 py-3.5 border-t border-line bg-surface flex items-center justify-end gap-2 shrink-0">
-                    <x-button type="button" variant="secondary" class="h-10 px-4 text-xs" @click="confirmOpen = false">Batal</x-button>
+                    <x-button type="button" variant="secondary" class="h-10 px-4 text-xs" @click="closeConfirm()">Batal</x-button>
                     <x-button type="submit" variant="primary" class="h-10 px-5 text-xs">Kirim Permintaan</x-button>
                 </div>
             </form>

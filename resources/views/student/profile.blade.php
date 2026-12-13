@@ -1,12 +1,42 @@
 <x-layouts.student>
     <x-slot:title>Profil Saya - CampusWell</x-slot:title>
 
-    <div class="mb-2">
-        <h1 class="text-2xl font-bold text-ink">Profil & Pengaturan</h1>
-        <p class="text-xs text-ink-mute mt-0.5">Informasi akun dan profil faktor risiko kesehatan.</p>
-    </div>
+    <div class="max-w-[960px] mx-auto space-y-5">
+        <div>
+            <h1 class="text-[28px] leading-[34px] md:text-[30px] md:leading-[38px] lg:text-[32px] lg:leading-[40px] font-semibold text-ink tracking-tight">Profil &amp; Pengaturan</h1>
+            <p class="text-xs md:text-sm text-ink-mute mt-0.5">Informasi akun dan profil faktor risiko kesehatan.</p>
+        </div>
 
-    <x-card tone="surface" :bordered="true" class="space-y-3">
+        <div class="flex flex-col md:flex-row md:items-start gap-5 lg:gap-7">
+            {{-- Navigasi Bagian (>= md: 240px di kiri; < md: chip navigasi horizontal ringkas) --}}
+            <aside class="w-full md:w-[240px] shrink-0 md:sticky md:top-24">
+                <nav aria-label="Navigasi bagian profil" class="flex md:flex-col gap-1.5 overflow-x-auto pb-1 md:pb-0 md:bg-surface md:rounded-card md:border md:border-line md:p-2.5 md:shadow-card">
+                    <a href="#bagian-akun" class="shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full md:rounded-control bg-surface md:bg-transparent border border-line md:border-0 text-xs font-semibold text-ink hover:bg-surface-soft transition-colors">
+                        <i data-lucide="user" class="w-4 h-4 text-ink-soft" aria-hidden="true"></i>
+                        <span>Akun Mahasiswa</span>
+                    </a>
+                    <a href="#bagian-risiko" class="shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full md:rounded-control bg-surface md:bg-transparent border border-line md:border-0 text-xs font-semibold text-ink hover:bg-surface-soft transition-colors">
+                        <i data-lucide="heart-pulse" class="w-4 h-4 text-ink-soft" aria-hidden="true"></i>
+                        <span>Profil Faktor Risiko</span>
+                    </a>
+                    <a href="#bagian-klinis" class="shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full md:rounded-control bg-surface md:bg-transparent border border-line md:border-0 text-xs font-semibold text-ink hover:bg-surface-soft transition-colors">
+                        <i data-lucide="clipboard-plus" class="w-4 h-4 text-ink-soft" aria-hidden="true"></i>
+                        <span>Profil Klinis (C1–C9)</span>
+                    </a>
+                    <a href="#bagian-keamanan" class="shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full md:rounded-control bg-surface md:bg-transparent border border-line md:border-0 text-xs font-semibold text-ink hover:bg-surface-soft transition-colors">
+                        <i data-lucide="lock" class="w-4 h-4 text-ink-soft" aria-hidden="true"></i>
+                        <span>Keamanan &amp; Sandi</span>
+                    </a>
+                    <a href="#bagian-privasi" class="shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full md:rounded-control bg-surface md:bg-transparent border border-line md:border-0 text-xs font-semibold text-ink hover:bg-surface-soft transition-colors">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-ink-soft" aria-hidden="true"></i>
+                        <span>Privasi &amp; Keluar</span>
+                    </a>
+                </nav>
+            </aside>
+
+            {{-- Kolom Konten Form --}}
+            <div class="flex-1 min-w-0 space-y-5">
+                <x-card id="bagian-akun" tone="surface" :bordered="true" class="scroll-mt-24 space-y-3">
         <div class="flex items-center gap-3 pb-3 border-b border-line">
             <div class="w-12 h-12 rounded-full bg-sage flex items-center justify-center font-bold text-base text-ink shadow-card">
                 {{ strtoupper(substr(auth()->user()->name ?? 'M', 0, 2)) }}
@@ -34,7 +64,7 @@
         </p>
     @endif
 
-    <x-card tone="surface" :bordered="true" class="space-y-4">
+    <x-card id="bagian-risiko" tone="surface" :bordered="true" class="scroll-mt-24 space-y-4">
         <div>
             <h2 class="text-base font-bold text-ink">Profil Faktor Risiko</h2>
             <p class="mt-1 text-xs leading-relaxed text-ink-mute">
@@ -75,34 +105,36 @@
             @csrf
             @method('PUT')
 
-            @foreach($riskFactors as $name => $factor)
-                @php
-                    $selectedOption = old($name, $profile->{$name});
-                @endphp
-                <div class="space-y-1.5">
-                    <label for="{{ $name }}" class="block text-xs font-semibold text-ink">
-                        {{ $factor['label'] }} <span class="text-status-risk-fg">*</span>
-                    </label>
-                    <select
-                        id="{{ $name }}"
-                        name="{{ $name }}"
-                        required
-                        class="h-11 w-full rounded-control border border-line bg-surface px-3 text-sm text-ink focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ink"
-                    >
-                        <option value="" disabled {{ in_array($selectedOption, $factor['options'], true) ? '' : 'selected' }}>
-                            Pilih jawaban
-                        </option>
-                        @foreach($factor['options'] as $option)
-                            <option value="{{ $option }}" {{ $selectedOption === $option ? 'selected' : '' }}>
-                                {{ $option }}
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                @foreach($riskFactors as $name => $factor)
+                    @php
+                        $selectedOption = old($name, $profile->{$name});
+                    @endphp
+                    <div class="space-y-1.5">
+                        <label for="{{ $name }}" class="block text-xs font-semibold text-ink">
+                            {{ $factor['label'] }} <span class="text-status-risk-fg">*</span>
+                        </label>
+                        <select
+                            id="{{ $name }}"
+                            name="{{ $name }}"
+                            required
+                            class="h-11 w-full rounded-control border border-line bg-surface px-3 text-sm text-ink focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ink"
+                        >
+                            <option value="" disabled {{ in_array($selectedOption, $factor['options'], true) ? '' : 'selected' }}>
+                                Pilih jawaban
                             </option>
-                        @endforeach
-                    </select>
-                    @error($name)
-                        <p class="text-xs text-status-risk-fg">{{ $message }}</p>
-                    @enderror
-                </div>
-            @endforeach
+                            @foreach($factor['options'] as $option)
+                                <option value="{{ $option }}" {{ $selectedOption === $option ? 'selected' : '' }}>
+                                    {{ $option }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error($name)
+                            <p class="text-xs text-status-risk-fg">{{ $message }}</p>
+                        @enderror
+                    </div>
+                @endforeach
+            </div>
 
             <div class="rounded-control border border-line bg-surface-soft p-3.5">
                 <label for="consent" class="flex cursor-pointer items-start gap-2.5">
@@ -178,7 +210,7 @@
         $c6Value = old('c6_allergy_status', $profile->c6_medication_allergies['status'] ?? '');
     @endphp
 
-    <x-card tone="surface" :bordered="true" class="space-y-4">
+    <x-card id="bagian-klinis" tone="surface" :bordered="true" class="scroll-mt-24 space-y-4">
         <div>
             <h2 class="text-base font-bold text-ink">Profil Klinis Opsional</h2>
             <p class="mt-1 text-xs leading-relaxed text-ink-mute">
@@ -353,7 +385,7 @@
     </x-card>
 
     <!-- Ganti Password (TEL-08) -->
-    <x-card tone="surface" :bordered="true" class="space-y-4">
+    <x-card id="bagian-keamanan" tone="surface" :bordered="true" class="scroll-mt-24 space-y-4">
         <div>
             <h2 class="text-base font-bold text-ink">Keamanan Akun (Ganti Password)</h2>
             <p class="mt-1 text-xs text-ink-mute">Gunakan minimal 8 karakter untuk menjaga keamanan akun mahasiswa Anda.</p>
@@ -392,14 +424,24 @@
         </form>
     </x-card>
 
-    <!-- Logout Button -->
-    <div class="pt-4">
+    <!-- Privasi & Logout Button -->
+    <x-card id="bagian-privasi" tone="surface-soft" :bordered="true" class="scroll-mt-24 space-y-4">
+        <div class="space-y-1">
+            <h2 class="text-base font-bold text-ink">Privasi &amp; Sesi Akun</h2>
+            <p class="text-xs text-ink-mute leading-relaxed">
+                Hasil skrining CampusWell merupakan deteksi dini kebiasaan sehat dan bukan diagnosis medis. Data klinis opsional hanya dibagikan kepada dokter bila kamu menyetujui secara eksplisit sebelum konsultasi.
+            </p>
+        </div>
+
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <x-button type="submit" variant="danger" class="w-full">
-                <i data-lucide="log-out" class="w-4 h-4"></i>
+            <x-button type="submit" variant="danger" class="w-full sm:w-auto">
+                <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
                 <span>Keluar dari Akun</span>
             </x-button>
         </form>
+    </x-card>
+            </div>
+        </div>
     </div>
 </x-layouts.student>

@@ -53,7 +53,7 @@ $maxWidthClass = match($maxWidth) {
     ></div>
 
     <!-- Modal / Bottom Sheet Container -->
-    <div class="fixed inset-0 z-10 overflow-y-auto flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="fixed inset-0 z-10 overflow-y-auto flex items-end md:items-center justify-center p-0 md:p-4 overscroll-contain">
         <div 
             x-show="show"
             x-transition:enter="transition ease-out duration-200 transform"
@@ -62,7 +62,7 @@ $maxWidthClass = match($maxWidth) {
             x-transition:leave="transition ease-in duration-150 transform"
             x-transition:leave-start="translate-y-0 md:scale-100 md:opacity-100"
             x-transition:leave-end="translate-y-full md:translate-y-4 md:scale-95 md:opacity-0"
-            class="w-full {{ $maxWidthClass }} bg-surface rounded-t-[28px] md:rounded-card shadow-float border border-line flex flex-col max-h-[92vh] md:max-h-[90vh] overflow-hidden"
+            class="student-modal-panel w-full {{ $maxWidthClass }} bg-surface rounded-t-[28px] md:rounded-card shadow-float border border-line flex flex-col max-h-[92dvh] md:max-h-[90dvh] overflow-hidden"
             @click.stop
         >
             <!-- Mobile Handle Bar -->

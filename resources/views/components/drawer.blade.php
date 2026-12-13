@@ -41,7 +41,7 @@
     ></div>
 
     <!-- Panel Kanan 400px -->
-    <div class="fixed inset-y-0 right-0 z-10 flex max-w-full pl-10">
+    <div class="fixed inset-y-0 right-0 z-10 flex max-w-full pl-10 overscroll-contain">
         <div
             x-show="show"
             x-transition:enter="transform transition ease-out duration-200"

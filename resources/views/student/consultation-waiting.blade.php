@@ -14,7 +14,7 @@
             doctorOnline: {{ $doctorOnline ? 'true' : 'false' }},
             initialDeclineReason: {{ \Illuminate\Support\Js::from($ticket->decline_reason) }}
         })"
-        class="max-w-[480px] mx-auto space-y-4 pt-2"
+        class="max-w-[480px] mx-auto space-y-4 pt-4 md:pt-10"
     >
         <x-card tone="surface" :bordered="true" class="space-y-4 text-center">
             <div class="w-14 h-14 rounded-full mx-auto flex items-center justify-center shadow-card"

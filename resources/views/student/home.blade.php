@@ -11,314 +11,377 @@
         ></div>
         <p x-show="alertErrorMessage" x-cloak role="alert" class="text-xs font-medium text-status-risk-fg" x-text="alertErrorMessage"></p>
 
-        <!-- Header Greeting & Quick Log FAB Trigger -->
-        <div class="flex items-center justify-between pt-1">
-            <div>
-                <h1 class="text-2xl font-bold text-ink tracking-tight">Kesehatanmu hari ini</h1>
-                <p class="text-xs text-ink-mute mt-0.5">{{ now()->translatedFormat('l, d F Y') }}</p>
-                <a href="{{ route('student.help') }}" class="mt-2 inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-ink underline underline-offset-2">
-                    <i data-lucide="shield-alert" class="h-4 w-4"></i>
-                    Panduan keselamatan
-                </a>
+        <!-- Header Greeting & Quick Log Trigger -->
+        <div class="flex items-center justify-between gap-4 pt-1">
+            <div class="min-w-0">
+                <h1 class="text-[28px] leading-[34px] md:text-[30px] md:leading-[38px] lg:text-[32px] lg:leading-[40px] font-semibold text-ink tracking-tight">Kesehatanmu hari ini</h1>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1">
+                    <p class="text-xs text-ink-mute md:hidden">{{ now()->translatedFormat('l, d F Y') }}</p>
+                    <a href="{{ route('student.help') }}" class="inline-flex min-h-11 md:min-h-9 items-center gap-1.5 text-xs font-semibold text-ink underline underline-offset-2">
+                        <i data-lucide="shield-alert" class="h-4 w-4" aria-hidden="true"></i>
+                        Panduan keselamatan
+                    </a>
+                </div>
             </div>
-            
+
+            {{-- Ringkas (< md): FAB lingkaran hitam --}}
             <button 
                 type="button"
                 @click="openFormModal()"
-                class="w-12 h-12 rounded-full bg-ink text-white flex items-center justify-center shadow-float hover:scale-105 active:scale-95 transition-all shrink-0 cursor-pointer" 
+                class="md:hidden w-14 h-14 rounded-full bg-ink text-white flex items-center justify-center shadow-float hover:scale-105 active:scale-95 transition-all shrink-0 cursor-pointer" 
                 title="{{ $todayLog ? 'Ubah Log Hari Ini' : 'Isi Log Hari Ini' }}"
+                aria-label="{{ $todayLog ? 'Ubah Log Hari Ini' : 'Isi Log Hari Ini' }}"
             >
-                <i data-lucide="{{ $todayLog ? 'edit-3' : 'plus' }}" class="w-5 h-5"></i>
+                <i data-lucide="{{ $todayLog ? 'edit-3' : 'plus' }}" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+
+            {{-- Menengah & Luas (>= md): Tombol pil berlabel --}}
+            <button 
+                type="button"
+                @click="openFormModal()"
+                class="hidden md:inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-ink text-white text-xs font-semibold shadow-card hover:bg-black active:scale-[0.98] transition-all shrink-0 cursor-pointer"
+            >
+                <i data-lucide="{{ $todayLog ? 'edit-3' : 'plus' }}" class="w-4 h-4" aria-hidden="true"></i>
+                <span>{{ $todayLog ? 'Ubah log hari ini' : 'Isi log hari ini' }}</span>
             </button>
         </div>
 
-        <!-- 1. Kartu Kesejahteraan (Sage) -->
-        <x-card tone="sage" class="space-y-4 relative overflow-hidden">
-            <div class="flex items-center justify-between">
-                @if($todayEvaluation)
-                    @php
-                        $evaluationUi = $todayEvaluation->ui ?? [];
-                        $hasActiveAlert = !empty($todayEvaluation->safety['triggered'])
-                            || !empty($evaluationUi['safety_screen'])
-                            || !empty($evaluationUi['modal'])
-                            || !empty($evaluationUi['banner']);
-                        $badgeLevel = $hasActiveAlert ? 'risk' : (!empty($evaluationUi['card']) ? 'self_care' : 'normal');
-                        $badgeLabel = $hasActiveAlert
-                            ? 'Perlu Perhatian Klinis'
-                            : (!empty($evaluationUi['card'])
-                                ? 'Perhatian Mandiri'
-                                : (!empty($evaluationUi['toast'])
-                                    ? 'Status Terjaga Baik'
-                                    : 'Sedang Dalam Pemantauan'));
-                    @endphp
-                    <x-badge-status :level="$badgeLevel" :label="$badgeLabel" />
-                @else
-                    <x-badge-status level="normal" label="Belum Ada Log Hari Ini" />
-                @endif
+        @php
+            $trendDays = $historyLogs->reverse()->values();
+            if ($todayLog) {
+                $trendDays = $trendDays->push($todayLog)->take(-7)->values();
+            }
+        @endphp
 
-                <span class="text-[11px] font-semibold text-ink-mute">
-                    {{ $todayLog ? 'Tercatat ' . $todayLog->updated_at->format('H:i') : 'Rekomendasi Harian' }}
-                </span>
+        <x-page-grid>
+            {{-- Kolom Kiri (Luas: 8 col) / Flow langsung di Ringkas & Menengah --}}
+            <div class="contents lg:flex lg:flex-col lg:col-span-8 lg:gap-6">
+                <!-- 1. Kartu Kesejahteraan (Sage) -->
+                <x-card tone="sage" class="md:col-span-2 md:order-2 lg:order-none space-y-4 relative overflow-hidden">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        @if($todayEvaluation)
+                            @php
+                                $evaluationUi = $todayEvaluation->ui ?? [];
+                                $hasActiveAlert = !empty($todayEvaluation->safety['triggered'])
+                                    || !empty($evaluationUi['safety_screen'])
+                                    || !empty($evaluationUi['modal'])
+                                    || !empty($evaluationUi['banner']);
+                                $badgeLevel = $hasActiveAlert ? 'risk' : (!empty($evaluationUi['card']) ? 'self_care' : 'normal');
+                                $badgeLabel = $hasActiveAlert
+                                    ? 'Perlu Perhatian Klinis'
+                                    : (!empty($evaluationUi['card'])
+                                        ? 'Perhatian Mandiri'
+                                        : (!empty($evaluationUi['toast'])
+                                            ? 'Status Terjaga Baik'
+                                            : 'Sedang Dalam Pemantauan'));
+                            @endphp
+                            <x-badge-status :level="$badgeLevel" :label="$badgeLabel" />
+                        @else
+                            <x-badge-status level="normal" label="Belum Ada Log Hari Ini" />
+                        @endif
+
+                        <span class="text-[11px] font-semibold text-ink-mute">
+                            {{ $todayLog ? 'Tercatat ' . $todayLog->updated_at->format('H:i') : 'Rekomendasi Harian' }}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 items-end">
+                        <div>
+                            <span class="text-[11px] font-medium text-ink-soft block uppercase tracking-wider">Durasi Tidur</span>
+                            <div class="flex items-baseline gap-1.5 mt-0.5">
+                                <span class="text-[44px] leading-none md:text-[56px] lg:text-[64px] font-medium tracking-tight text-ink">
+                                    {{ $todayLog ? number_format($todayLog->sleep_hours, 1) : '-' }}
+                                </span>
+                                <span class="text-xs md:text-sm text-ink-soft font-semibold">jam</span>
+                            </div>
+                        </div>
+
+                        <div class="text-right">
+                            <span class="text-[11px] font-medium text-ink-soft block uppercase tracking-wider">Streak Kurang Tidur</span>
+                            <div class="flex items-baseline justify-end gap-1 mt-0.5">
+                                <span class="text-2xl md:text-3xl font-bold {{ ($derived['sleep_streak'] ?? 0) >= 2 ? 'text-status-risk-fg' : 'text-ink' }}">
+                                    {{ $derived['sleep_streak'] ?? 0 }}
+                                </span>
+                                <span class="text-xs text-ink-soft font-medium">hari (&lt;6j)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Mini Grafik 7 Hari (lebih detail pada layar menengah/luas) --}}
+                    @if($trendDays->isNotEmpty())
+                        <div class="rounded-card-sm bg-surface/65 border border-white/70 p-3 space-y-2">
+                            <div class="flex items-center justify-between text-[11px] font-semibold text-ink-soft">
+                                <span>Tren Tidur {{ $trendDays->count() }} Hari Terakhir</span>
+                                <a href="{{ route('student.history') }}" class="text-ink hover:underline">Lihat detail &rarr;</a>
+                            </div>
+                            <div class="grid grid-cols-7 gap-1.5 sm:gap-2 items-end h-16 md:h-20 pt-2">
+                                @foreach($trendDays as $dayLog)
+                                    @php
+                                        $hours = (float) $dayLog->sleep_hours;
+                                        $pct = max(14, min(100, (int) round(($hours / 10) * 100)));
+                                        $isLowSleep = $hours < 6;
+                                    @endphp
+                                    <div class="flex flex-col items-center justify-end h-full gap-1">
+                                        <span class="hidden md:block text-[10px] font-semibold text-ink-soft leading-none">{{ number_format($hours, 1) }}</span>
+                                        <div class="w-full max-w-[28px] bg-surface rounded-full h-10 md:h-12 flex items-end overflow-hidden border border-line/40">
+                                            <div
+                                                class="w-full rounded-full transition-all {{ $isLowSleep ? 'bg-status-risk-fg/75' : 'bg-sage-strong' }}"
+                                                style="height: {{ $pct }}%;"
+                                                title="{{ \Carbon\Carbon::parse($dayLog->date)->translatedFormat('d M') }}: {{ number_format($hours, 1) }} jam"
+                                            ></div>
+                                        </div>
+                                        <span class="text-[10px] text-ink-mute leading-none">{{ \Carbon\Carbon::parse($dayLog->date)->translatedFormat('D') }}</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    <p class="text-xs md:text-sm text-ink-soft leading-relaxed pt-1 border-t border-line/40 max-w-prose">
+                        @if($todayEvaluation && !empty($todayEvaluation->safety['triggered']))
+                            Tanda keselamatan terdeteksi. Ikuti arahan pada peringatan keselamatan dan jangan menunggu balasan chat bila perlu bantuan segera.
+                        @elseif($todayEvaluation && (!empty($evaluationUi['modal']) || !empty($evaluationUi['banner']) || !empty($evaluationUi['safety_screen'])))
+                            Terdapat indikasi kelelahan atau gangguan lambung berulang. Konsultasi dokter klinik dianjurkan.
+                        @elseif($todayEvaluation && !empty($evaluationUi['card']))
+                            Kondisi fisikmu memerlukan pemulihan mandiri: atur jadwal tidur lebih awal dan hindari pemicu asam lambung.
+                        @elseif($todayEvaluation && $todayEvaluation->cooldown_suppressed)
+                            Evaluasi tersimpan. Pemberitahuan modal ditunda karena masa jeda atau konsultasi yang sedang berlangsung.
+                        @elseif($todayEvaluation && !empty($evaluationUi['toast']))
+                            Pola istirahat dan nutrisimu terjaga seimbang. Terus pertahankan pola hidup sehat ini!
+                        @elseif($todayLog)
+                            Evaluasi hari ini tersimpan. Lanjutkan pencatatan untuk memantau perubahan kondisi.
+                        @else
+                            Luangkan waktu 45 detik untuk mengisi log kebiasaan agar sistem skrining dapat mendeteksi risiko sedini mungkin.
+                        @endif
+                    </p>
+                </x-card>
+
+                <!-- 2. Grid 4 Mini Cards -->
+                <div class="md:col-span-2 md:order-3 lg:order-none grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-4">
+                    <!-- Tidur Mini Card -->
+                    <div class="bg-surface p-3.5 md:p-4 rounded-card border border-line/60 shadow-card flex flex-col justify-between gap-2">
+                        <div class="flex items-center justify-between text-ink-mute">
+                            <span class="text-[11px] font-bold uppercase tracking-wider">Tidur</span>
+                            <div class="w-7 h-7 rounded-full bg-sage/60 text-ink flex items-center justify-center">
+                                <i data-lucide="moon" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-ink">
+                                {{ $todayLog ? number_format($todayLog->sleep_hours, 1) . ' jam' : 'Belum diisi' }}
+                            </div>
+                            <span class="text-[11px] text-ink-mute">
+                                {{ ($derived['sleep_streak'] ?? 0) > 1 ? ($derived['sleep_streak'] . ' hr beruntun <6j') : 'Target: 7-9 jam' }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Pola Makan Mini Card -->
+                    <div class="bg-surface p-3.5 md:p-4 rounded-card border border-line/60 shadow-card flex flex-col justify-between gap-2">
+                        <div class="flex items-center justify-between text-ink-mute">
+                            <span class="text-[11px] font-bold uppercase tracking-wider">Makan</span>
+                            <div class="w-7 h-7 rounded-full bg-lavender/60 text-ink flex items-center justify-center">
+                                <i data-lucide="utensils" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-ink">
+                                {{ $todayLog ? $todayLog->meal_freq . 'x sehari' : 'Belum diisi' }}
+                            </div>
+                            <span class="text-[11px] text-ink-mute truncate block">
+                                {{ $todayLog && !empty($todayLog->food_categories) ? implode(', ', array_slice($todayLog->food_categories, 0, 2)) : 'Teratur 3x' }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Stres Mini Card -->
+                    <div class="bg-surface p-3.5 md:p-4 rounded-card border border-line/60 shadow-card flex flex-col justify-between gap-2">
+                        <div class="flex items-center justify-between text-ink-mute">
+                            <span class="text-[11px] font-bold uppercase tracking-wider">Stres</span>
+                            <div class="w-7 h-7 rounded-full bg-butter/60 text-ink flex items-center justify-center">
+                                <i data-lucide="activity" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-ink">
+                                {{ $todayLog ? 'Skala ' . $todayLog->stress_level . '/5' : 'Belum diisi' }}
+                            </div>
+                            <span class="text-[11px] text-ink-mute">
+                                @php
+                                    $stressLabels = [1 => 'Tenang', 2 => 'Ringan', 3 => 'Menekan', 4 => 'Berat', 5 => 'Kewalahan'];
+                                @endphp
+                                {{ $todayLog ? ($stressLabels[$todayLog->stress_level] ?? 'Terkendali') : 'Terkendali' }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Kesegaran Mini Card -->
+                    <div class="bg-surface p-3.5 md:p-4 rounded-card border border-line/60 shadow-card flex flex-col justify-between gap-2">
+                        <div class="flex items-center justify-between text-ink-mute">
+                            <span class="text-[11px] font-bold uppercase tracking-wider">Kesegaran</span>
+                            <div class="w-7 h-7 rounded-full bg-sky/60 text-ink flex items-center justify-center">
+                                <i data-lucide="sun" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-ink">
+                                {{ $todayLog ? 'Skala ' . $todayLog->freshness . '/5' : 'Belum diisi' }}
+                            </div>
+                            <span class="text-[11px] text-ink-mute">
+                                {{ $todayLog ? ($todayLog->freshness >= 4 ? 'Segar bugar' : ($todayLog->freshness <= 2 ? 'Lelah/Kurang segar' : 'Cukup segar')) : 'Bangun pagi' }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3 items-end">
-                <div>
-                    <span class="text-[11px] font-medium text-ink-soft block uppercase tracking-wider">Durasi Tidur</span>
-                    <div class="flex items-baseline gap-1 mt-0.5">
-                        <span class="text-4xl font-extrabold tracking-tight text-ink">
-                            {{ $todayLog ? number_format($todayLog->sleep_hours, 1) : '-' }}
-                        </span>
-                        <span class="text-xs text-ink-soft font-semibold">jam</span>
-                    </div>
-                </div>
-
-                <div class="text-right">
-                    <span class="text-[11px] font-medium text-ink-soft block uppercase tracking-wider">Streak Kurang Tidur</span>
-                    <div class="flex items-baseline justify-end gap-1 mt-0.5">
-                        <span class="text-2xl font-bold {{ ($derived['sleep_streak'] ?? 0) >= 2 ? 'text-status-risk-fg' : 'text-ink' }}">
-                            {{ $derived['sleep_streak'] ?? 0 }}
-                        </span>
-                        <span class="text-xs text-ink-soft font-medium">hari (&lt;6j)</span>
-                    </div>
-                </div>
-            </div>
-
-            <p class="text-xs text-ink-soft leading-relaxed pt-1 border-t border-line/40">
-                @if($todayEvaluation && !empty($todayEvaluation->safety['triggered']))
-                    Tanda keselamatan terdeteksi. Ikuti arahan pada peringatan keselamatan dan jangan menunggu balasan chat bila perlu bantuan segera.
-                @elseif($todayEvaluation && (!empty($evaluationUi['modal']) || !empty($evaluationUi['banner']) || !empty($evaluationUi['safety_screen'])))
-                    Terdapat indikasi kelelahan atau gangguan lambung berulang. Konsultasi dokter klinik dianjurkan.
-                @elseif($todayEvaluation && !empty($evaluationUi['card']))
-                    Kondisi fisikmu memerlukan pemulihan mandiri: atur jadwal tidur lebih awal dan hindari pemicu asam lambung.
-                @elseif($todayEvaluation && $todayEvaluation->cooldown_suppressed)
-                    Evaluasi tersimpan. Pemberitahuan modal ditunda karena masa jeda atau konsultasi yang sedang berlangsung.
-                @elseif($todayEvaluation && !empty($evaluationUi['toast']))
-                    Pola istirahat dan nutrisimu terjaga seimbang. Terus pertahankan pola hidup sehat ini!
-                @elseif($todayLog)
-                    Evaluasi hari ini tersimpan. Lanjutkan pencatatan untuk memantau perubahan kondisi.
-                @else
-                    Luangkan waktu 45 detik untuk mengisi log kebiasaan agar sistem skrining dapat mendeteksi risiko sedini mungkin.
+            {{-- Kolom Kanan (Luas: 4 col) / Terintegrasi di Ringkas & Menengah --}}
+            <div class="contents lg:flex lg:flex-col lg:col-span-4 lg:gap-6">
+                @if($safetyBanner['triggered'] ?? false)
+                    <section role="alert" class="md:col-span-2 md:order-1 lg:order-none space-y-3 rounded-card border-2 border-status-risk-fg/30 bg-status-risk-bg p-4 shadow-card">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="shield-alert" class="mt-0.5 h-5 w-5 shrink-0 text-status-risk-fg" aria-hidden="true"></i>
+                            <div class="space-y-1">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-status-risk-fg">Peringatan keselamatan</p>
+                                <h2 class="text-sm font-bold text-ink">{{ $safetyBannerText['title'] }}</h2>
+                                <p class="text-xs leading-relaxed text-ink-soft">{{ $safetyBannerText['message'] }}</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            @if($safetyBannerText['clinic_phone'] !== '')
+                                <a href="tel:{{ $safetyBannerText['clinic_phone'] }}" class="inline-flex min-h-10 items-center justify-center rounded-full bg-surface px-4 text-xs font-semibold text-ink">
+                                    Telepon {{ $safetyBannerText['clinic_name'] !== '' ? $safetyBannerText['clinic_name'] : 'Klinik kampus' }}
+                                </a>
+                            @endif
+                            @if($safetyBannerText['emergency_phone'] !== '')
+                                <a href="tel:{{ $safetyBannerText['emergency_phone'] }}" class="inline-flex min-h-10 items-center justify-center rounded-full bg-status-risk-fg px-4 text-xs font-semibold text-white">
+                                    Hubungi bantuan darurat
+                                </a>
+                            @endif
+                            @if($safetyBannerText['clinic_phone'] === '' && $safetyBannerText['emergency_phone'] === '')
+                                <p class="text-[11px] leading-relaxed text-status-risk-fg">
+                                    Nomor layanan belum dikonfigurasi. Segera hubungi fasilitas kesehatan terdekat.
+                                </p>
+                            @endif
+                        </div>
+                    </section>
                 @endif
-            </p>
-        </x-card>
 
-        @if($safetyBanner['triggered'] ?? false)
-            <section role="alert" class="space-y-3 rounded-card border-2 border-status-risk-fg/30 bg-status-risk-bg p-4 shadow-card">
-                <div class="flex items-start gap-3">
-                    <i data-lucide="shield-alert" class="mt-0.5 h-5 w-5 shrink-0 text-status-risk-fg"></i>
-                    <div class="space-y-1">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-status-risk-fg">Peringatan keselamatan</p>
-                        <h2 class="text-sm font-bold text-ink">{{ $safetyBannerText['title'] }}</h2>
-                        <p class="text-xs leading-relaxed text-ink-soft">{{ $safetyBannerText['message'] }}</p>
+                <!-- Active alert banners follow AlertPolicyService state. -->
+                @foreach($displayAlerts as $alert)
+                    <div x-data="{ dismissed: false }" x-show="!dismissed" x-transition class="md:col-span-2 md:order-1 lg:order-none space-y-2">
+                        <x-alert-cds
+                            level="risk"
+                            :title="$alert['title']"
+                            :description="implode(' ', $alert['reasons'])"
+                            :score="$alert['score']"
+                            :ruleIds="$alert['rule_ids']"
+                            actionLabel="Konsultasi ke Dokter"
+                            actionRoute="{{ route('student.consultation') }}?alert={{ $alert['type'] }}"
+                        />
+                        <div class="flex justify-end px-1">
+                            <button
+                                type="button"
+                                @click="dismissAlert('{{ $alert['type'] }}').then(success => { if (success) dismissed = true; })"
+                                :disabled="dismissingAlertTypes.length > 0"
+                                class="text-[11px] font-medium text-ink-mute hover:text-ink hover:underline cursor-pointer flex items-center gap-1"
+                            >
+                                <i data-lucide="bell-off" class="w-3 h-3" aria-hidden="true"></i>
+                                <span>Tutup & Jangan Ingatkan</span>
+                            </button>
+                        </div>
                     </div>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    @if($safetyBannerText['clinic_phone'] !== '')
-                        <a href="tel:{{ $safetyBannerText['clinic_phone'] }}" class="inline-flex min-h-10 items-center justify-center rounded-full bg-surface px-4 text-xs font-semibold text-ink">
-                            Telepon {{ $safetyBannerText['clinic_name'] !== '' ? $safetyBannerText['clinic_name'] : 'Klinik kampus' }}
-                        </a>
-                    @endif
-                    @if($safetyBannerText['emergency_phone'] !== '')
-                        <a href="tel:{{ $safetyBannerText['emergency_phone'] }}" class="inline-flex min-h-10 items-center justify-center rounded-full bg-status-risk-fg px-4 text-xs font-semibold text-white">
-                            Hubungi bantuan darurat
-                        </a>
-                    @endif
-                    @if($safetyBannerText['clinic_phone'] === '' && $safetyBannerText['emergency_phone'] === '')
-                        <p class="text-[11px] leading-relaxed text-status-risk-fg">
-                            Nomor layanan belum dikonfigurasi. Segera hubungi fasilitas kesehatan terdekat.
+                @endforeach
+
+                <!-- 3. Kartu Aksi "Log Hari Ini" (Butter) -->
+                <x-card tone="butter" class="md:col-span-1 md:order-4 lg:order-none space-y-3 flex flex-col justify-between">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <div class="w-7 h-7 rounded-full {{ $todayLog ? 'bg-status-normal-bg text-status-normal-fg' : 'bg-ink text-white' }} flex items-center justify-center shrink-0">
+                                    <i data-lucide="{{ $todayLog ? 'check' : 'clipboard-list' }}" class="w-4 h-4" aria-hidden="true"></i>
+                                </div>
+                                <h3 class="text-sm font-bold text-ink truncate">
+                                    {{ $todayLog ? 'Log Hari Ini Selesai' : 'Log Kebiasaan Hari Ini' }}
+                                </h3>
+                            </div>
+                            <span class="text-[11px] font-bold {{ $todayLog ? 'text-status-normal-fg bg-status-normal-bg' : 'text-ink bg-surface' }} px-2.5 py-0.5 rounded-full border border-line/40 shrink-0">
+                                {{ $todayLog ? 'Sudah Tercatat' : 'Belum Diisi' }}
+                            </span>
+                        </div>
+
+                        <p class="text-xs text-ink-soft leading-relaxed">
+                            @if($todayLog)
+                                Kamu telah memperbarui log kebiasaan sehat hari ini pada pukul {{ $todayLog->updated_at->format('H:i') }} WIB. Kamu dapat mengubah nilai kapan saja jika ada perubahan.
+                            @else
+                                Catat durasi tidur semalam, frekuensi makan, stres, dan keluhan fisik harianmu untuk menjaga kebugaran akademik.
+                            @endif
                         </p>
-                    @endif
-                </div>
-            </section>
-        @endif
+                    </div>
 
-        <!-- 2. Grid 4 Mini Cards -->
-        <div class="grid grid-cols-2 gap-2.5">
-            <!-- Tidur Mini Card -->
-            <div class="bg-surface p-3.5 rounded-card border border-line/60 shadow-xs flex flex-col justify-between">
-                <div class="flex items-center justify-between text-ink-mute mb-2">
-                    <span class="text-[11px] font-bold uppercase tracking-wider">Tidur</span>
-                    <div class="w-6 h-6 rounded-full bg-sage/60 text-ink flex items-center justify-center">
-                        <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+                    <div class="pt-1">
+                        @if($todayLog)
+                            <button 
+                                type="button" 
+                                @click="openFormModal()"
+                                class="w-full h-11 rounded-full bg-surface border border-line text-ink font-semibold text-xs flex items-center justify-center gap-2 hover:bg-surface-soft active:scale-[0.99] transition-all shadow-xs cursor-pointer"
+                            >
+                                <i data-lucide="edit-3" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                <span>Ubah Log Hari Ini</span>
+                            </button>
+                        @else
+                            <button 
+                                type="button" 
+                                @click="openFormModal()"
+                                class="w-full h-11 rounded-full bg-ink text-white font-semibold text-xs flex items-center justify-center gap-2 hover:bg-ink/90 active:scale-[0.99] transition-all shadow-card cursor-pointer"
+                            >
+                                <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+                                <span>Isi Log Sekarang (≤ 45 dtk)</span>
+                            </button>
+                        @endif
                     </div>
-                </div>
-                <div>
-                    <div class="text-xl font-bold text-ink">
-                        {{ $todayLog ? number_format($todayLog->sleep_hours, 1) . ' jam' : 'Belum diisi' }}
+                </x-card>
+
+                <!-- 5. Kartu Konsultasi Klinik Kampus (Lavender) -->
+                <x-card tone="lavender" class="md:col-span-1 md:order-5 lg:order-none space-y-3 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <div class="w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="stethoscope" class="w-4 h-4 text-lavender" aria-hidden="true"></i>
+                                </div>
+                                <h3 class="text-sm font-bold text-ink truncate">Layanan Klinik Kampus</h3>
+                            </div>
+
+                            @if($onlineDoctors->isNotEmpty())
+                                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-status-normal-fg bg-status-normal-bg px-2.5 py-0.5 rounded-full shrink-0">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-status-normal-fg animate-pulse"></span>
+                                    <span>{{ $onlineDoctors->count() }} Dokter Online</span>
+                                </span>
+                            @else
+                                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-mute bg-surface px-2.5 py-0.5 rounded-full border border-line/40 shrink-0">
+                                    <span>Jadwal Asinkron</span>
+                                </span>
+                            @endif
+                        </div>
+
+                        <p class="text-xs text-ink-soft leading-relaxed">
+                            Butuh saran medis langsung dari tenaga kesehatan kampus? Mulai konsultasi tele-medis dengan data skrining 7 hari terlampir.
+                        </p>
                     </div>
-                    <span class="text-[11px] text-ink-mute">
-                        {{ ($derived['sleep_streak'] ?? 0) > 1 ? ($derived['sleep_streak'] . ' hr beruntun <6j') : 'Target: 7-9 jam' }}
-                    </span>
-                </div>
+
+                    <div class="pt-1">
+                        <a 
+                            href="{{ route('student.consultation') }}" 
+                            class="w-full h-11 rounded-full bg-surface border border-line text-ink font-semibold text-xs flex items-center justify-center gap-2 hover:bg-surface-soft active:scale-[0.99] transition-all shadow-xs"
+                        >
+                            <i data-lucide="message-square" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                            <span>Buka Ruang Konsultasi</span>
+                        </a>
+                    </div>
+                </x-card>
             </div>
-
-            <!-- Pola Makan Mini Card -->
-            <div class="bg-surface p-3.5 rounded-card border border-line/60 shadow-xs flex flex-col justify-between">
-                <div class="flex items-center justify-between text-ink-mute mb-2">
-                    <span class="text-[11px] font-bold uppercase tracking-wider">Makan</span>
-                    <div class="w-6 h-6 rounded-full bg-lavender/60 text-ink flex items-center justify-center">
-                        <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
-                    </div>
-                </div>
-                <div>
-                    <div class="text-xl font-bold text-ink">
-                        {{ $todayLog ? $todayLog->meal_freq . 'x sehari' : 'Belum diisi' }}
-                    </div>
-                    <span class="text-[11px] text-ink-mute truncate block">
-                        {{ $todayLog && !empty($todayLog->food_categories) ? implode(', ', array_slice($todayLog->food_categories, 0, 2)) : 'Teratur 3x' }}
-                    </span>
-                </div>
-            </div>
-
-            <!-- Stres Mini Card -->
-            <div class="bg-surface p-3.5 rounded-card border border-line/60 shadow-xs flex flex-col justify-between">
-                <div class="flex items-center justify-between text-ink-mute mb-2">
-                    <span class="text-[11px] font-bold uppercase tracking-wider">Stres</span>
-                    <div class="w-6 h-6 rounded-full bg-butter/60 text-ink flex items-center justify-center">
-                        <i data-lucide="activity" class="w-3.5 h-3.5"></i>
-                    </div>
-                </div>
-                <div>
-                    <div class="text-xl font-bold text-ink">
-                        {{ $todayLog ? 'Skala ' . $todayLog->stress_level . '/5' : 'Belum diisi' }}
-                    </div>
-                    <span class="text-[11px] text-ink-mute">
-                        @php
-                            $stressLabels = [1 => 'Tenang', 2 => 'Ringan', 3 => 'Menekan', 4 => 'Berat', 5 => 'Kewalahan'];
-                        @endphp
-                        {{ $todayLog ? ($stressLabels[$todayLog->stress_level] ?? 'Terkendali') : 'Terkendali' }}
-                    </span>
-                </div>
-            </div>
-
-            <!-- Kesegaran Mini Card -->
-            <div class="bg-surface p-3.5 rounded-card border border-line/60 shadow-xs flex flex-col justify-between">
-                <div class="flex items-center justify-between text-ink-mute mb-2">
-                    <span class="text-[11px] font-bold uppercase tracking-wider">Kesegaran</span>
-                    <div class="w-6 h-6 rounded-full bg-sky/60 text-ink flex items-center justify-center">
-                        <i data-lucide="sun" class="w-3.5 h-3.5"></i>
-                    </div>
-                </div>
-                <div>
-                    <div class="text-xl font-bold text-ink">
-                        {{ $todayLog ? 'Skala ' . $todayLog->freshness . '/5' : 'Belum diisi' }}
-                    </div>
-                    <span class="text-[11px] text-ink-mute">
-                        {{ $todayLog ? ($todayLog->freshness >= 4 ? 'Segar bugar' : ($todayLog->freshness <= 2 ? 'Lelah/Kurang segar' : 'Cukup segar')) : 'Bangun pagi' }}
-                    </span>
-                </div>
-            </div>
-        </div>
-
-        <!-- 3. Kartu Aksi "Log Hari Ini" (Butter) -->
-        <x-card tone="butter" class="space-y-2.5">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <div class="w-7 h-7 rounded-full {{ $todayLog ? 'bg-status-normal-bg text-status-normal-fg' : 'bg-ink text-white' }} flex items-center justify-center">
-                        <i data-lucide="{{ $todayLog ? 'check' : 'clipboard-list' }}" class="w-4 h-4"></i>
-                    </div>
-                    <h3 class="text-sm font-bold text-ink">
-                        {{ $todayLog ? 'Log Hari Ini Selesai' : 'Log Kebiasaan Hari Ini' }}
-                    </h3>
-                </div>
-                <span class="text-[11px] font-bold {{ $todayLog ? 'text-status-normal-fg bg-status-normal-bg' : 'text-ink bg-surface' }} px-2.5 py-0.5 rounded-full border border-line/40">
-                    {{ $todayLog ? 'Sudah Tercatat' : 'Belum Diisi' }}
-                </span>
-            </div>
-
-            <p class="text-xs text-ink-soft leading-relaxed">
-                @if($todayLog)
-                    Kamu telah memperbarui log kebiasaan sehat hari ini pada pukul {{ $todayLog->updated_at->format('H:i') }} WIB. Kamu dapat mengubah nilai kapan saja jika ada perubahan.
-                @else
-                    Catat durasi tidur semalam, frekuensi makan, stres, dan keluhan fisik harianmu untuk menjaga kebugaran akademik.
-                @endif
-            </p>
-
-            <div class="pt-1">
-                @if($todayLog)
-                    <button 
-                        type="button" 
-                        @click="openFormModal()"
-                        class="w-full h-11 rounded-full bg-surface border border-line text-ink font-semibold text-xs flex items-center justify-center gap-2 hover:bg-surface-soft active:scale-[0.99] transition-all shadow-xs cursor-pointer"
-                    >
-                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
-                        <span>Ubah Log Hari Ini</span>
-                    </button>
-                @else
-                    <button 
-                        type="button" 
-                        @click="openFormModal()"
-                        class="w-full h-11 rounded-full bg-ink text-white font-semibold text-xs flex items-center justify-center gap-2 hover:bg-ink/90 active:scale-[0.99] transition-all shadow-card cursor-pointer"
-                    >
-                        <i data-lucide="plus" class="w-4 h-4"></i>
-                        <span>Isi Log Sekarang (≤ 45 dtk)</span>
-                    </button>
-                @endif
-            </div>
-        </x-card>
-
-        <!-- Active alert banners follow AlertPolicyService state. -->
-        @foreach($displayAlerts as $alert)
-            <div x-data="{ dismissed: false }" x-show="!dismissed" x-transition class="space-y-2">
-                <x-alert-cds
-                    level="risk"
-                    :title="$alert['title']"
-                    :description="implode(' ', $alert['reasons'])"
-                    :score="$alert['score']"
-                    :ruleIds="$alert['rule_ids']"
-                    actionLabel="Konsultasi ke Dokter"
-                    actionRoute="{{ route('student.consultation') }}?alert={{ $alert['type'] }}"
-                />
-                <div class="flex justify-end px-1">
-                    <button
-                        type="button"
-                        @click="dismissAlert('{{ $alert['type'] }}').then(success => { if (success) dismissed = true; })"
-                        :disabled="dismissingAlertTypes.length > 0"
-                        class="text-[11px] font-medium text-ink-mute hover:text-ink hover:underline cursor-pointer flex items-center gap-1"
-                    >
-                        <i data-lucide="bell-off" class="w-3 h-3"></i>
-                        <span>Tutup & Jangan Ingatkan</span>
-                    </button>
-                </div>
-            </div>
-        @endforeach
-
-        <!-- 5. Kartu Konsultasi Klinik Kampus (Lavender) -->
-        <x-card tone="lavender" class="space-y-3">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <div class="w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center">
-                        <i data-lucide="stethoscope" class="w-4 h-4 text-lavender"></i>
-                    </div>
-                    <h3 class="text-sm font-bold text-ink">Layanan Klinik Kampus</h3>
-                </div>
-
-                @if($onlineDoctors->isNotEmpty())
-                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-status-normal-fg bg-status-normal-bg px-2.5 py-0.5 rounded-full">
-                        <span class="w-1.5 h-1.5 rounded-full bg-status-normal-fg animate-pulse"></span>
-                        <span>{{ $onlineDoctors->count() }} Dokter Online</span>
-                    </span>
-                @else
-                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-mute bg-surface px-2.5 py-0.5 rounded-full border border-line/40">
-                        <span>Jadwal Asinkron</span>
-                    </span>
-                @endif
-            </div>
-
-            <p class="text-xs text-ink-soft leading-relaxed">
-                Butuh saran medis langsung dari tenaga kesehatan kampus? Mulai konsultasi tele-medis dengan data skrining 7 hari terlampir.
-            </p>
-
-            <div class="pt-1">
-                <a 
-                    href="{{ route('student.consultation') }}" 
-                    class="w-full h-11 rounded-full bg-surface border border-line text-ink font-semibold text-xs flex items-center justify-center gap-2 hover:bg-surface-soft active:scale-[0.99] transition-all shadow-xs"
-                >
-                    <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
-                    <span>Buka Ruang Konsultasi</span>
-                </a>
-            </div>
-        </x-card>
+        </x-page-grid>
 
         <!-- ========================================================================= -->
         <!-- MODAL M-04: FORM HABIT TRACKER (Bottom Sheet Mobile / Center Modal Desktop) -->
@@ -326,9 +389,11 @@
         <div 
             x-show="formModalOpen" 
             x-cloak
-            class="fixed inset-0 z-50 overflow-y-auto"
+            @keydown.escape.window="if (formModalOpen) confirmCloseFormModal()"
+            class="fixed inset-0 z-50 overflow-y-auto overscroll-contain"
             role="dialog" 
             aria-modal="true"
+            aria-labelledby="habit-modal-title"
         >
             <!-- Backdrop -->
             <div 
@@ -343,7 +408,7 @@
                 @click="confirmCloseFormModal()"
             ></div>
 
-            <div class="min-h-full flex items-end md:items-center justify-center md:p-4 text-center">
+            <div class="min-h-full flex items-end md:items-center justify-center p-0 md:p-4 text-center">
                 <div 
                     x-show="formModalOpen"
                     x-transition:enter="ease-out duration-250"
@@ -352,30 +417,32 @@
                     x-transition:leave="ease-in duration-200"
                     x-transition:leave-start="translate-y-0 md:scale-100 opacity-100"
                     x-transition:leave-end="translate-y-full md:translate-y-0 md:scale-95 opacity-0"
-                    class="w-full md:max-w-[480px] bg-canvas text-left rounded-t-[28px] md:rounded-[28px] shadow-float overflow-hidden flex flex-col max-h-[92vh] md:max-h-[88vh] border border-line/60 relative"
+                    class="student-modal-panel w-full md:max-w-[480px] bg-canvas text-left rounded-t-[28px] md:rounded-[28px] shadow-float overflow-hidden flex flex-col max-h-[92dvh] md:max-h-[90dvh] border border-line/60 relative"
+                    @click.stop
                 >
                     <!-- Drag Handle (Mobile) -->
-                    <div class="md:hidden flex justify-center pt-3 pb-1 bg-surface">
+                    <div class="md:hidden flex justify-center pt-3 pb-1 bg-surface shrink-0">
                         <div class="w-12 h-1.5 bg-line rounded-full"></div>
                     </div>
 
                     <!-- Modal Header -->
                     <div class="px-5 py-3.5 bg-surface border-b border-line/50 flex items-center justify-between shrink-0">
                         <div>
-                            <h2 class="text-base font-bold text-ink">Log Kebiasaan Hari Ini</h2>
+                            <h2 id="habit-modal-title" class="text-base font-bold text-ink">Log Kebiasaan Hari Ini</h2>
                             <p class="text-[11px] text-ink-mute">{{ now()->translatedFormat('l, d F Y') }}</p>
                         </div>
                         <button 
                             type="button" 
                             @click="confirmCloseFormModal()" 
-                            class="w-8 h-8 rounded-full bg-surface-soft border border-line flex items-center justify-center text-ink-mute hover:text-ink cursor-pointer"
+                            aria-label="Tutup form log harian"
+                            class="w-9 h-9 rounded-full bg-surface-soft border border-line flex items-center justify-center text-ink-mute hover:text-ink cursor-pointer"
                         >
-                            <i data-lucide="x" class="w-4 h-4"></i>
+                            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
                         </button>
                     </div>
 
                     <!-- Modal Scrollable Body -->
-                    <form id="habitForm" @submit.prevent="submitHabitLog()" class="overflow-y-auto p-4 space-y-4 flex-1">
+                    <form id="habitForm" @submit.prevent="submitHabitLog()" class="overflow-y-auto overscroll-contain p-4 space-y-4 flex-1">
                         <!-- Error Banner (If Any) -->
                         <div x-show="errorMessage" x-cloak class="p-3 rounded-control bg-status-risk-bg text-status-risk-fg text-xs flex items-center gap-2">
                             <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
@@ -725,31 +792,33 @@
                             </div>
                         </div>
 
-                        <!-- Sticky Submit Footer Inside Modal -->
-                        <div class="pt-2">
-                            <button 
-                                type="submit" 
-                                :disabled="isSubmitting"
-                                class="w-full h-12 rounded-full bg-ink text-white font-semibold text-sm flex items-center justify-center gap-2 hover:bg-ink/90 active:scale-[0.99] transition-all shadow-float cursor-pointer disabled:opacity-50"
-                            >
-                                <template x-if="!isSubmitting">
-                                    <span class="flex items-center gap-2">
-                                        <i data-lucide="check-circle" class="w-4 h-4"></i>
-                                        <span>Simpan & Lihat Hasil Skrining</span>
-                                    </span>
-                                </template>
-                                <template x-if="isSubmitting">
-                                    <span class="flex items-center gap-2">
-                                        <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
-                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                                        </svg>
-                                        <span>Mengevaluasi Aturan Klinis...</span>
-                                    </span>
-                                </template>
-                            </button>
-                        </div>
                     </form>
+
+                    <!-- Sticky Submit Footer -->
+                    <div class="px-4 py-3 bg-surface border-t border-line/60 shrink-0">
+                        <button 
+                            type="submit" 
+                            form="habitForm"
+                            :disabled="isSubmitting"
+                            class="w-full h-12 rounded-full bg-ink text-white font-semibold text-sm flex items-center justify-center gap-2 hover:bg-ink/90 active:scale-[0.99] transition-all shadow-card cursor-pointer disabled:opacity-50"
+                        >
+                            <template x-if="!isSubmitting">
+                                <span class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4" aria-hidden="true"></i>
+                                    <span>Simpan & Lihat Hasil Skrining</span>
+                                </span>
+                            </template>
+                            <template x-if="isSubmitting">
+                                <span class="flex items-center gap-2">
+                                    <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                                    </svg>
+                                    <span>Mengevaluasi Aturan Klinis...</span>
+                                </span>
+                            </template>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -760,7 +829,8 @@
         <div 
             x-show="resultModalOpen" 
             x-cloak
-            class="fixed inset-0 z-50 overflow-y-auto"
+            @keydown.escape.window="if (resultModalOpen && !evaluationResult?.ui?.modal?.length) closeResultModal()"
+            class="fixed inset-0 z-50 overflow-y-auto overscroll-contain"
             role="dialog" 
             aria-modal="true"
         >
@@ -777,7 +847,7 @@
                 @click="if (!evaluationResult?.ui?.modal?.length) closeResultModal()"
             ></div>
 
-            <div class="min-h-full flex items-end md:items-center justify-center md:p-4 text-center">
+            <div class="min-h-full flex items-end md:items-center justify-center p-0 md:p-4 text-center">
                 <div 
                     x-show="resultModalOpen"
                     x-transition:enter="ease-out duration-250"
@@ -786,7 +856,8 @@
                     x-transition:leave="ease-in duration-200"
                     x-transition:leave-start="translate-y-0 md:scale-100 opacity-100"
                     x-transition:leave-end="translate-y-full md:translate-y-0 md:scale-95 opacity-0"
-                    class="w-full md:max-w-[440px] bg-canvas text-left rounded-t-[28px] md:rounded-[28px] shadow-float overflow-hidden flex flex-col max-h-[92vh] border border-line/60 relative p-5 space-y-4"
+                    class="student-modal-panel w-full md:max-w-[440px] bg-canvas text-left rounded-t-[28px] md:rounded-[28px] shadow-float overflow-y-auto overscroll-contain flex flex-col max-h-[92dvh] md:max-h-[90dvh] border border-line/60 relative p-5 space-y-4"
+                    @click.stop
                 >
                     <!-- Drag Handle Mobile (Only if dismissible) -->
                     <template x-if="!evaluationResult?.ui?.modal?.length">

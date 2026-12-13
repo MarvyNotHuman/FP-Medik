@@ -15,9 +15,9 @@
         @if($tickets->isEmpty())
             <x-empty-state icon="message-square" title="Belum Ada Konsultasi" description="Kamu belum pernah mengajukan tiket konsultasi dokter." />
         @else
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <!-- Daftar Sesi (Kiri) -->
-                <div class="lg:col-span-5 space-y-2.5">
+            <div class="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] gap-4 lg:gap-6 items-start">
+                <!-- Daftar Sesi (Kiri 360px di >= lg) -->
+                <div class="space-y-2.5">
                     @foreach($tickets as $t)
                         <a
                             href="{{ route('student.consultations.history', ['ticket_id' => $t->id]) }}"
@@ -38,7 +38,7 @@
 
                 <!-- Detail Sesi (Kanan) -->
                 @if($selectedTicket)
-                    <div class="lg:col-span-7 bg-surface rounded-card border border-line shadow-card p-5 space-y-4">
+                    <div class="bg-surface rounded-card border border-line shadow-card p-5 space-y-4">
                         <div class="flex items-center justify-between border-b border-line pb-3">
                             <div>
                                 <span class="text-[11px] font-semibold uppercase text-ink-mute">{{ $selectedTicket->ticket_number }}</span>

@@ -1,4 +1,4 @@
-<x-layouts.guest>
+<x-layouts.guest :wide="true">
     <x-slot:title>Pendaftaran Mahasiswa - CampusWell</x-slot:title>
 
     <div x-data="{
@@ -127,6 +127,7 @@
 
             <!-- ================= LANGKAH 2: PROFIL FAKTOR RISIKO ================= -->
             <div x-show="step === 2" x-cloak class="space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <!-- P1: Riwayat Maag / GERD -->
                 <div class="space-y-2">
                     <label class="block text-xs font-semibold text-ink uppercase tracking-wider">
@@ -247,6 +248,7 @@
                     @error('p7_alcohol_usage')
                         <p class="text-xs text-status-risk-fg">{{ $message }}</p>
                     @enderror
+                </div>
                 </div>
 
                 <!-- Consent Agreement (FR-PRF-02) -->
