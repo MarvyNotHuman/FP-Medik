@@ -21,17 +21,17 @@ class DoctorSafetyContextTest extends TestCase
         $this->actingAs($doctor)
             ->get(route('doctor.consultation'))
             ->assertOk()
-            ->assertSee($ticket->ticket_number)
             ->assertSee(route('doctor.consultation.show', $ticket), false);
 
         $response = $this->actingAs($doctor)
             ->get(route('doctor.consultation.show', $ticket));
 
         $response->assertOk();
-        $response->assertSee('Konteks tanda keselamatan');
+        $response->assertSee($ticket->ticket_number);
+        $response->assertSee('Tanda Bahaya: URGENT');
         $response->assertSee('URGENT');
         $response->assertSee('BAB hitam seperti aspal atau berdarah');
-        $response->assertSee('Lokasi keluhan');
+        $response->assertSee('Lokasi:');
         $this->assertDatabaseHas('audit_logs', [
             'actor_id' => $doctor->id,
             'action' => 'SAFETY_CONTEXT_VIEWED_BY_DOCTOR',

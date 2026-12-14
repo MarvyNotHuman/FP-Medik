@@ -361,7 +361,7 @@
                                         <span>Tanda Bahaya: {{ $safetyContext['safety']['urgency'] ?? 'PERHATIAN' }}</span>
                                     </div>
                                     <p class="font-medium">
-                                        {{ implode(', ', $safetyContext['safety']['red_flags'] ?? []) }}
+                                        {{ collect($safetyContext['safety']['red_flags'] ?? [])->map(fn ($id) => $safetyTexts['red_flag_labels'][$id] ?? $id)->implode(', ') }}
                                     </p>
                                     @if(!empty($safetyTexts))
                                         <p class="text-[11px] opacity-90">
