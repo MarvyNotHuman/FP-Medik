@@ -4,7 +4,7 @@ Dokumen hidup untuk melacak progres. Siapa pun yang melanjutkan pekerjaan cukup 
 
 - **Stack:** Laravel (PHP) + Blade + Tailwind CSS (Alpine.js; Livewire opsional untuk chat)
 - **Dokumen rujukan:** Konsep Proyek · **Spesifikasi CDS v2.2** (normatif untuk mesin CDS) · **SRS v0.2** · `DesainUI.md` (kode halaman M-xx, D-xx, A-xx merujuk ke sana)
-- **Mulai:** 16 November 2026 · **Demo: Rabu, 16 Desember 2026** · **Feature freeze: Senin, 14 Desember 2026** · **Terakhir diperbarui:** 9 Desember 2026 oleh Copilot (HAB-08)
+- **Mulai:** 16 November 2026 · **Demo: Rabu, 16 Desember 2026** · **Feature freeze: Senin, 14 Desember 2026** · **Terakhir diperbarui:** 15 Desember 2026 oleh afifmuflikhuddin (Fase 10)
 
 ---
 
@@ -56,13 +56,9 @@ Dokumen hidup untuk melacak progres. Siapa pun yang melanjutkan pekerjaan cukup 
 
 > **Perbarui bagian ini setiap selesai satu tugas.**
 
-- **Posisi terakhir:** Fase 5 (`HIS-01..03`) dan Fase 6 (`TEL-01..08`) selesai diimplementasikan dan diuji secara lokal (riwayat & grafik Chart.js mahasiswa, daftar dokter, consent konsultasi terpisah, tiket menunggu + scheduler kedaluwarsa, polling chat 4 detik tanpa WebSocket, riwayat konsultasi, notifikasi in-app, serta ubah password). Fase 7–10 dibiarkan terbuka untuk dikerjakan oleh anggota tim berikutnya.
-- **Catatan integrasi:** `SafetyContextController` (Fase 4b) dan placeholder portal dokter/admin tetap dipertahankan apa adanya agar pengerjaan Fase 7 (`DR-01..08`) dan Fase 8 (`AD-01..05`) dapat langsung menyambung.
-- **Mulai dari:** Lanjutkan Fase 7 (`DR-01` dst.) dan Fase 8 (`AD-01` dst.).
-- **Bisa dikerjakan paralel sekarang:**
-  - `FE` → pemeriksaan responsif HAB-07–10
-  - `CHAT` → `TEL-01`, lalu `TEL-02`
-- **Blocker aktif:** nomor klinik kampus dan nomor darurat belum diisi di `safety_texts`; lengkapi sebelum TST-01. Keputusan hosting demo tercatat di bagian 10.
+- **Posisi terakhir:** Fase 10 diimplementasikan dan diuji secara lokal. TST-01 sampai TST-05 selesai (alur mahasiswa ke dokter, skenario CDS, keamanan akses, responsif dan aksesibilitas, perbaikan bug). DEM-01: kontak klinik dan nomor darurat sudah diisi di `safety_texts`; gladi demo belum dilakukan. PR #4 (`fase-10` ke `main`) menunggu review dan merge.
+- **Mulai dari:** Gladi demo (DEM-01), lalu demo Rabu 16 Des. Setelah demo: merge PR #4 dan Fase 9 (CBR).
+- **Blocker aktif:** tidak ada. Keputusan hosting demo tercatat di bagian 10.
 
 ### Jadwal 9–15 Desember (demo 16 Desember)
 
@@ -96,7 +92,7 @@ Jadwal ini adalah target, bukan jaminan. Bila hari tertentu meleset, geser tugas
 | 7 | Dashboard dokter | CHAT + FE | 4–6 | 0 / 8 | 4 | 2 | 2 |
 | 8 | Admin | FE + CDS | 5–6 | 0 / 5 | — | 3 | 2 |
 | 9 | CBR & dataset Kaggle (pendukung) | CDS | setelah demo | 0 / 5 | — | — | 5 |
-| 10 | Pengujian, demo & rilis | ALL | 6–7 | 0 / 6 | 5 | 1 | — |
+| 10 | Pengujian, demo & rilis | ALL | 6–7 | 5 / 6 | 5 | 1 | — |
 
 *Perbarui kolom "Selesai" saat tugas dicentang. Kolom P0/P1/P2 = jumlah tugas per prioritas dalam fase (termasuk yang sudah selesai). Total P0 yang tersisa: 24 tugas dalam 7 hari kerja.*
 
@@ -262,12 +258,12 @@ Selama fase ini belum selesai, `cbr.enabled = false` dan seluruh alur RBR berjal
 - [ ] **CBR-05** Diagnosis akhir dokter masuk ke pustaka kasus (`pending_review`) — `CDS` · **P2** · butuh: DR-05, CBR-03
 
 ### Fase 10 — Pengujian, Demo & Rilis
-- [ ] **TST-01** Uji fungsional (black-box) alur mahasiswa → dokter, termasuk alur tanda bahaya — `ALL` · **P0** · Hari 6 · butuh: Fase 6–7 (P0)
-- [ ] **TST-02** Simulasi skenario v2.2: seluruh skenario spesifikasi 12.1 dan 12.2 lulus 100% dan tampil benar di UI — `CDS` · **P0** · Hari 7 · butuh: CDS-06, CDS-07
-- [ ] **TST-03** Uji keamanan akses data (RBAC, sesi, HTTPS, hashing sandi, consent berbagi data) — `ALL` · **P0** · Hari 6 · butuh: AUTH-04
-- [ ] **TST-04** Cek responsif dan aksesibilitas — `FE` · **P1** · Hari 7
-- [ ] **TST-05** Perbaikan bug — `ALL` · **P0** · Hari 6–7
-- [ ] **DEM-01** Persiapan demo: data demo (mahasiswa dengan pola tidur/makan berbeda untuk memicu tiap level, satu skenario tanda bahaya), skrip demo, deploy atau lingkungan demo, gladi — `ALL` · **P0** · Hari 7
+- [x] **TST-01** Uji fungsional (black-box) alur mahasiswa → dokter, termasuk alur tanda bahaya — `ALL` · **P0** · Hari 6 · butuh: Fase 6–7 (P0)
+- [x] **TST-02** Simulasi skenario v2.2: seluruh skenario spesifikasi 12.1 dan 12.2 lulus 100% dan tampil benar di UI — `CDS` · **P0** · Hari 7 · butuh: CDS-06, CDS-07
+- [x] **TST-03** Uji keamanan akses data (RBAC, sesi, HTTPS, hashing sandi, consent berbagi data) — `ALL` · **P0** · Hari 6 · butuh: AUTH-04
+- [x] **TST-04** Cek responsif dan aksesibilitas — `FE` · **P1** · Hari 7
+- [x] **TST-05** Perbaikan bug — `ALL` · **P0** · Hari 6–7
+- [~] **DEM-01** Persiapan demo: data demo (mahasiswa dengan pola tidur/makan berbeda untuk memicu tiap level, satu skenario tanda bahaya), skrip demo, deploy atau lingkungan demo, gladi — `ALL` · **P0** · Hari 7 · Afif Muflikhuddin, 15 Des · kontak klinik dan nomor darurat sudah diisi; gladi demo belum
 
 ---
 
@@ -277,6 +273,7 @@ Tambahkan entri baru **di atas** entri lama. Satu entri per sesi kerja yang meng
 
 | Tanggal | Oleh | Selesai | Sedang jalan / belum tuntas | Lanjut dari |
 | :--- | :--- | :--- | :--- | :--- |
+| 15 Des 2026 | afifmuflikhuddin | Fase 10: TST-01 s.d. TST-05 selesai. Perbaikan: label tanda bahaya di konteks dokter (tes diperbarui), `.env.example` disamakan dengan migrasi (session/cache `file`, queue `sync`) dan memakai MySQL, zona waktu `Asia/Jakarta`, `phpunit.xml` memakai `campuswell_test`. DEM-01: kontak klinik dan nomor darurat diisi di `safety_texts` | DEM-01: gladi demo belum dilakukan. PR #4 menunggu review dan merge | Gladi demo, demo 16 Des, lalu merge PR #4 dan lanjut Fase 9 (CBR) |
 | 9 Des 2026 | Naren | Fase 5 (`HIS-01..03`: Riwayat tab Hari/Minggu/Bulan, Chart.js tren 4 metrik, detail JSON log & ringkasan otomatis) dan Fase 6 (`TEL-01..08`: daftar dokter Online/Offline, konfirmasi consent terpisah & 1 tiket aktif, halaman menunggu + scheduler kedaluwarsa `tickets:expire`, chat mahasiswa polling 4 detik, riwayat konsultasi, notifikasi in-app, dan ubah password mahasiswa) beserta tes fitur Fase 5–6 dan `npm run build` | Fase 7–10 belum dikerjakan (dibiarkan terbuka untuk tim) | Lanjutkan ke Fase 7 (`DR-01..08`) dan Fase 8 (`AD-01..05`) |
 | 9 Des 2026 | Copilot | Status migrasi lokal MySQL (`campuswell`) diverifikasi; tabel `weekly_checkins`, `body_weights`, dan `alert_states` tersedia | Semua migrasi sudah tercatat `Ran` sebelum perintah dijalankan; `php artisan migrate` melaporkan tidak ada migrasi pending. Merge menunggu uji lokal pengguna; WKL-01/02 tetap nonaktif sesuai keputusan | Pengguna menguji aplikasi lokal, lalu tentukan waktu merge |
 | 9 Des 2026 | Copilot | PRF-02 lokal: formulir C1–C9 opsional dengan consent penyimpanan terpisah, enkripsi, privasi C5, dan validasi; 19 tes fitur (90 assertion) dan Pint lulus | WKL-01/02 ditunda atas keputusan pengguna: rujukan konseling belum tersedia dan PHQ-2/GAD-2 Indonesia belum terverifikasi; fitur tetap nonaktif. Migrasi, merge, dan cek responsif ditunda sesuai keputusan fase | Lanjut WKL hanya setelah rujukan konseling resmi dan sumber instrumen tervalidasi tersedia |
@@ -302,8 +299,8 @@ Tambahkan entri baru **di atas** entri lama. Satu entri per sesi kerja yang meng
 | :--- | :--- | :--- | :--- |
 | Waktu sangat ketat: 24 tugas P0 dalam 7 hari kerja | Demo tanpa alur lengkap | `ALL` | Dikelola lewat prioritas P0/P1/P2 dan aturan pemotongan |
 | Aturan CDS di kode mungkin masih versi awal | Hasil evaluasi tidak sesuai v2.2 | `CDS` | Terbuka — dicek di Hari 1, diselesaikan CDS-06 |
-| Hosting demo (lokal, VPS, Railway, atau Render) | Menentukan DEM-01 | `ALL` | **Terbuka — putuskan paling lambat Hari 3 (11 Des)** |
-| Nomor klinik kampus dan nomor darurat untuk layar keselamatan | Tautan telepon belum dapat dipakai | `ALL` | Terbuka — konfigurasi `safety_texts` disiapkan, nomor nyata masih harus diisi sebelum TST-01 |
+| Hosting demo (lokal, VPS, Railway, atau Render) | Menentukan DEM-01 | `ALL` | **Diputuskan:** demo di laptop lokal |
+| Nomor klinik kampus dan nomor darurat untuk layar keselamatan | Tautan telepon belum dapat dipakai | `ALL` | **Selesai** — nomor klinik dan nomor darurat diisi di `safety_texts` (15 Des) |
 | Rujukan konseling nyata untuk PHQ-2/GAD-2 | Fitur check-in tidak boleh dinyalakan tanpanya | `ALL` | Terbuka — WKL-01 menunggu |
 | Alert fatigue belum teruji dengan data nyata | Ambang mungkin perlu disetel | `CDS` | Terbuka — metrik di AD-01; ambang di konfigurasi |
 | Daftar jurnal pemicu makanan belum dipetakan | Kategori pemicu bisa berubah | `CDS` | Terbuka — ubah `trigger_foods` di konfigurasi |
