@@ -15,16 +15,16 @@
     }"
     x-init="
         @if(session('success'))
-            add({{ json_encode(session('success')) }}, 'success');
+            add({{ \Illuminate\Support\Js::from(session('success')) }}, 'success');
         @endif
         @if(session('error'))
-            add({{ json_encode(session('error')) }}, 'error');
+            add({{ \Illuminate\Support\Js::from(session('error')) }}, 'error');
         @endif
         @if(session('info'))
-            add({{ json_encode(session('info')) }}, 'info');
+            add({{ \Illuminate\Support\Js::from(session('info')) }}, 'info');
         @endif
         @if(session('status'))
-            add({{ json_encode(session('status')) }}, 'info');
+            add({{ \Illuminate\Support\Js::from(session('status')) }}, 'info');
         @endif
     "
     x-on:toast.window="add($event.detail.message, $event.detail.type || 'info')"

@@ -10,6 +10,7 @@ use App\Models\ConsultTicket;
 use App\Models\HabitLog;
 use App\Models\MedicalRecord;
 use App\Models\User;
+use App\Services\TicketLifecycleService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -81,12 +82,11 @@ class SystemController extends Controller
         return back()->with('success', 'Cache tampilan dan aplikasi berhasil dibersihkan.');
     }
 
-    public function expireOverdueTickets(Request $request): RedirectResponse
-    {
-        $expiredCount = ConsultTicket::where('status', 'requested')
-            ->whereNotNull('expired_at')
-            ->where('expired_at', '<', now())
-            ->update(['status' => 'expired']);
+    public function expireOverdueTickets(
+        Request $request,
+        TicketLifecycleService $lifecycle
+    ): RedirectResponse {
+        $expiredCount = $lifecycle->expireStaleTickets();
 
         AuditLog::create([
             'actor_id' => $request->user()->id,
@@ -98,6 +98,6 @@ class SystemController extends Controller
             'created_at' => now(),
         ]);
 
-        return back()->with('success', "{$expiredCount} tiket melewati batas waktu 30 menit diperbarui menjadi kedaluwarsa.");
+        return back()->with('success', "{$expiredCount} tiket melewati batas waktu respons diperbarui menjadi kedaluwarsa.");
     }
 }

@@ -72,12 +72,12 @@ class DoctorAdminDemoSeeder extends Seeder
         UserProfile::updateOrCreate(
             ['user_id' => $studentRisk->id],
             [
-                'p1_gastric_history' => 'ya',
-                'p2_smoking' => 'tidak',
-                'p3_nsaid_usage' => 'kadang',
-                'p5_ulcer_history' => 'tidak',
-                'p6_corticosteroid_usage' => 'tidak',
-                'p7_alcohol_usage' => 'tidak',
+                'p1_gastric_history' => 'Ya',
+                'p2_smoking' => 'Tidak',
+                'p3_nsaid_usage' => 'Kadang',
+                'p5_ulcer_history' => 'Tidak',
+                'p6_corticosteroid_usage' => 'Tidak',
+                'p7_alcohol_usage' => 'Tidak',
                 'consent_at' => now()->subDays(7),
             ]
         );

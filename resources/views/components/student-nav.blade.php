@@ -4,7 +4,7 @@
             'label' => 'Beranda',
             'route' => 'student.home',
             'active' => request()->routeIs('student.home'),
-            'icon' => 'home',
+            'icon' => 'heart-pulse',
         ],
         [
             'label' => 'Riwayat',

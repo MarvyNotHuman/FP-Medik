@@ -59,6 +59,10 @@ class UserManagementController extends Controller
 
     public function approve(Request $request, User $user): RedirectResponse
     {
+        if (! $user->isStudent() || $user->verification_status !== 'pending') {
+            return back()->with('error', 'Hanya akun mahasiswa yang menunggu verifikasi yang dapat disetujui.');
+        }
+
         $user->update(['verification_status' => 'verified']);
 
         AuditLog::create([
@@ -88,6 +92,7 @@ class UserManagementController extends Controller
         ]);
 
         $affected = User::whereIn('id', $validated['user_ids'])
+            ->where('role', 'student')
             ->where('verification_status', 'pending')
             ->update(['verification_status' => 'verified']);
 

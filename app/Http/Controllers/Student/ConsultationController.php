@@ -10,6 +10,7 @@ use App\Models\ChatMessage;
 use App\Models\ConsultTicket;
 use App\Models\Doctor;
 use App\Models\HabitLog;
+use App\Models\User;
 use App\Services\CdsEvaluatorService;
 use App\Services\TicketLifecycleService;
 use Illuminate\Contracts\View\View;
@@ -142,7 +143,29 @@ class ConsultationController extends Controller
                 ->value('id');
         }
 
-        $ticket = DB::transaction(function () use ($user, $doctor, $validated, $evaluationId, $lifecycle, $request): ConsultTicket {
+        $createdNewTicket = true;
+        $ticket = DB::transaction(function () use (
+            $user,
+            $doctor,
+            $validated,
+            $evaluationId,
+            $lifecycle,
+            $request,
+            &$createdNewTicket
+        ): ConsultTicket {
+            User::query()->whereKey($user->id)->lockForUpdate()->firstOrFail();
+
+            $existingActive = ConsultTicket::query()
+                ->where('student_id', $user->id)
+                ->whereIn('status', ['requested', 'accepted', 'active'])
+                ->first();
+
+            if ($existingActive !== null) {
+                $createdNewTicket = false;
+
+                return $existingActive;
+            }
+
             $now = now();
             $ticketNumber = 'TKT-'.$now->format('Ymd').'-'.strtoupper(substr(bin2hex(random_bytes(3)), 0, 6));
 
@@ -187,6 +210,17 @@ class ConsultationController extends Controller
             return $created;
         });
 
+        if (! $createdNewTicket) {
+            return redirect()
+                ->route(
+                    $ticket->status === 'requested'
+                        ? 'student.consultations.waiting'
+                        : 'student.consultations.show',
+                    $ticket
+                )
+                ->with('info', 'Kamu sudah memiliki satu tiket konsultasi yang aktif.');
+        }
+
         return redirect()->route('student.consultations.waiting', $ticket);
     }
 
@@ -198,6 +232,12 @@ class ConsultationController extends Controller
 
         if (in_array($ticket->status, ['accepted', 'active', 'closed'], true)) {
             return redirect()->route('student.consultations.show', $ticket);
+        }
+
+        if (in_array($ticket->status, ['declined', 'expired'], true)) {
+            return redirect()
+                ->route('student.consultation')
+                ->with('info', 'Tiket konsultasi ini tidak lagi aktif.');
         }
 
         return view('student.consultation-waiting', [

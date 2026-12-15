@@ -35,6 +35,10 @@
                class="px-4 py-2 rounded-full text-xs font-semibold transition-colors shrink-0 {{ $tab === 'learning' ? 'bg-ink text-white' : 'bg-surface border border-line text-ink-soft hover:text-ink' }}">
                 Kasus Pembelajaran Dokter ({{ $ruleStats['learning_cases_count'] }})
             </a>
+            <a href="{{ route('admin.cds-rules', ['tab' => 'config']) }}"
+               class="px-4 py-2 rounded-full text-xs font-semibold transition-colors shrink-0 {{ $tab === 'config' ? 'bg-ink text-white' : 'bg-surface border border-line text-ink-soft hover:text-ink' }}">
+                Konfigurasi & Versioning
+            </a>
         </div>
 
         @if($tab === 'rules')
@@ -114,11 +118,15 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                         <div class="p-3.5 rounded-control bg-surface-soft border border-line space-y-1">
                             <span class="font-semibold text-ink block">Cooldown Modal Alert</span>
-                            <p class="text-ink-soft">Modal risiko yang sama ditekan selama 24 jam setelah ditutup/di-snooze mahasiswa (kecuali muncul Red Flag baru).</p>
+                            <p class="text-ink-soft">
+                                Penolakan pertama menunda modal selama {{ $alertPolicy['snooze_days'][0] ?? 3 }} hari;
+                                penolakan kedua selama {{ $alertPolicy['snooze_days'][1] ?? 7 }} hari.
+                                Memburuk atau Red Flag baru tetap menembus cooldown.
+                            </p>
                         </div>
                         <div class="p-3.5 rounded-control bg-surface-soft border border-line space-y-1">
                             <span class="font-semibold text-ink block">Batas Waktu Respons Tiket</span>
-                            <p class="text-ink-soft">Permintaan konsultasi langsung memiliki batas waktu respons dokter 30 menit sebelum dialihkan/kedaluwarsa.</p>
+                            <p class="text-ink-soft">Dokter Online memiliki batas respons 30 menit; dokter Offline bertahan sampai jam praktik berikutnya.</p>
                         </div>
                         <div class="p-3.5 rounded-control bg-surface-soft border border-line space-y-1">
                             <span class="font-semibold text-ink block">Disclaimer Skrining Awal</span>
@@ -127,6 +135,64 @@
                     </div>
                 </x-card>
             </div>
+        @elseif($tab === 'config')
+            <x-card :bordered="true" rounded="card-sm" class="space-y-4">
+                <div>
+                    <h3 class="text-sm font-semibold text-ink">Versi Konfigurasi CDS Aktif</h3>
+                    <p class="text-xs text-ink-mute mt-1">
+                        Perubahan disimpan sebagai versi baru dan langsung menjadi konfigurasi aktif. Gunakan JSON valid dan pertahankan struktur kontrak v2.2.
+                    </p>
+                </div>
+
+                <form method="POST" action="{{ route('admin.cds-rules.update') }}" class="space-y-4">
+                    @csrf
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="config-version" class="block text-xs font-semibold text-ink mb-1">Versi baru</label>
+                            <input
+                                id="config-version"
+                                name="version"
+                                value="{{ old('version', $activeVersion) }}"
+                                class="w-full h-11 rounded-control border border-line bg-surface px-3 text-sm text-ink"
+                                required
+                            >
+                            @error('version')
+                                <p class="text-xs text-status-risk-fg mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        <div>
+                            <label for="config-notes" class="block text-xs font-semibold text-ink mb-1">Catatan perubahan</label>
+                            <input
+                                id="config-notes"
+                                name="notes"
+                                value="{{ old('notes') }}"
+                                class="w-full h-11 rounded-control border border-line bg-surface px-3 text-sm text-ink"
+                            >
+                            @error('notes')
+                                <p class="text-xs text-status-risk-fg mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="config-json" class="block text-xs font-semibold text-ink mb-1">Konfigurasi JSON</label>
+                        <textarea
+                            id="config-json"
+                            name="config_json"
+                            rows="24"
+                            class="w-full rounded-control border border-line bg-ink text-white font-mono text-xs p-4"
+                            required
+                        >{{ old('config_json', $configJson) }}</textarea>
+                        @error('config_json')
+                            <p class="text-xs text-status-risk-fg mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <button type="submit" class="inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-5 text-xs font-semibold text-white">
+                        Simpan & Aktifkan Versi
+                    </button>
+                </form>
+            </x-card>
         @else
             @if($learningCases->isEmpty())
                 <x-card :bordered="true" rounded="card-sm" class="text-center py-12">

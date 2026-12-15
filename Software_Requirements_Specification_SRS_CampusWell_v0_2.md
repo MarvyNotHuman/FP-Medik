@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS) CampusWell
 
-Platform Pemantauan Kebiasaan Sehat, Skrining Risiko (CDSS), dan Tele-konsultasi Klinik Kampus · Versi 0.2 · 9 Desember 2026
+Platform Pemantauan Kebiasaan Sehat, Skrining Risiko (CDSS), dan Tele-konsultasi Klinik Kampus · Versi 0.7 · 15 Desember 2026
 
 > Dokumen ini merangkum kebutuhan sistem berdasarkan keputusan tim: stack Laravel, tiga peran pengguna, CDS hibrida (RBR inti, CBR pendukung opsional), dan **Spesifikasi CDS v2.2** yang final. Aturan CDS yang bersifat normatif ada di Spesifikasi CDS v2.2; bila ada selisih, dokumen itu yang berlaku. Koreksi tertulis ahli telah diadopsi dan **tidak ada putaran validasi ahli lanjutan**; ambang dan bobot adalah keputusan tim yang disimpan di konfigurasi dan dapat diubah. **Demo: 16 Desember 2026.**
 
@@ -39,7 +39,7 @@ CampusWell adalah aplikasi web responsif berbahasa Indonesia yang:
 
 ### 1.4 Dokumen Terkait
 
-Konsep Proyek CampusWell · **Spesifikasi CDS v2.2** · `UrutanPengerjaan.md` · `DesainUI.md` · `cds_v2_2_reference.py` (implementasi referensi untuk skenario uji).
+Ringkasan proyek di `README.md` · **Spesifikasi CDS v2.2** · `UrutanPengerjaan.md` · `DesainUI.md` · `cds_v2_2_reference.py` (implementasi referensi untuk skenario uji).
 
 ## 2. Deskripsi Umum
 
@@ -71,7 +71,7 @@ Aplikasi web satu codebase **Laravel (Blade + Alpine.js; Livewire opsional)** de
 - Minimal satu dokter klinik bersedia menjadi pengguna uji.
 - Nomor klinik kampus, nomor darurat untuk layar keselamatan, dan rujukan layanan konseling disediakan sebelum fitur terkait dinyalakan.
 - Mahasiswa memiliki akses ke peramban modern di ponsel atau komputer.
-- Kasus CBR awal (bila CBR dinyalakan) berasal dari kasus sintetis atau dataset publik, bukan data pasien nyata.
+- CBR nonaktif secara default. Seed sintetis hanya untuk demonstrasi dan tidak dianggap validasi klinis; pencocokan klinis hanya boleh memakai kasus konsultasi yang telah ditinjau dokter.
 
 ## 3. Kebutuhan Fungsional
 
@@ -127,8 +127,8 @@ Aplikasi web satu codebase **Laravel (Blade + Alpine.js; Livewire opsional)** de
 | FR-CDS-09 | Setiap evaluasi `PERLU_PERHATIAN` dan setiap pemicuan tanda bahaya harus dicatat di log audit: waktu, input, skor komponen, `rule_ids`, hasil CBR, dan `rules_version` | P1 |
 | FR-CDS-10 | **`AlertPolicyService`** harus mengelola keadaan alert per tipe (`FATIGUE`, `GASTRIC`): modal hanya saat masuk atau memburuk (skor ≥ +2), banner tetap selama aktif, pulih setelah 3 hari terisi di bawah ambang, snooze 3 hari (7 hari pada penolakan kedua), penekanan selama tiket aktif dan 7 hari setelah tiket ditutup, satu modal per hari | P0 |
 | FR-CDS-11 | **CBR (pendukung):** bila aktif, sistem menghitung vektor 8 fitur ternormalisasi, similarity berbobot dengan k = 5 tetangga, hasil `RISIKO` bila ≥ 3 tetangga berisiko dengan similarity ≥ 0,80 | P2 |
-| FR-CDS-12 | CBR hanya berjalan bila hasil RBR `PERHATIAN_MANDIRI`, hanya boleh menaikkan ke `PERLU_PERHATIAN` dengan bukti minimum yang sama, dan tidak pernah menurunkan hasil RBR | P2 |
-| FR-CDS-13 | CBR harus nonaktif otomatis bila kasus `approved` kurang dari 30 atau `cbr.enabled` bernilai false; sistem tetap berfungsi penuh tanpa CBR | P2 |
+| FR-CDS-12 | CBR hanya berjalan bila hasil RBR `PERHATIAN_MANDIRI`, hanya boleh menaikkan ke `PERLU_PERHATIAN` dengan bukti minimum tepat satu kelompok risiko yang jelas, dan tidak pernah menurunkan hasil RBR | P2 |
+| FR-CDS-13 | CBR nonaktif secara default; di luar demo, matcher hanya memakai ≥30 kasus konsultasi `approved`. Seed sintetis hanya boleh dipakai pada demo bila `demo_mode` dan `include_synthetic_cases` sama-sama aktif eksplisit. Kegagalan CBR tidak boleh menggagalkan evaluasi RBR | P2 |
 
 ### 3.5 Lapisan Keselamatan (SAF)
 
@@ -186,7 +186,7 @@ Aplikasi web satu codebase **Laravel (Blade + Alpine.js; Livewire opsional)** de
 | FR-REK-01 | Catatan penutupan sesi harus tersimpan sebagai rekam medis tertaut tiket | P0 |
 | FR-REK-02 | Dokter hanya dapat mengakses rekam medis pasien yang memiliki tiket dengannya | P0 |
 | FR-REK-03 | Dokter dapat menandai kasus "valid untuk pembelajaran"; sistem membuat kasus berstatus `pending_review` dengan snapshot fitur 7 hari | P2 |
-| FR-REK-04 | Kasus `pending_review` hanya menjadi `approved` (dipakai CBR) setelah ditinjau dokter | P2 |
+| FR-REK-04 | Dokter meninjau kasus `pending_review` dan memilih outcome skrining (`NORMAL`, `PERHATIAN_MANDIRI`, atau `PERLU_PERHATIAN`) secara eksplisit sebelum kasus konsultasi menjadi `approved`; diagnosis medis dokter disimpan terpisah dari outcome skrining | P2 |
 
 ### 3.10 Administrasi (ADM)
 
@@ -215,7 +215,35 @@ Antarmuka mobile-first, bahasa Indonesia, dan dapat dipakai dengan satu tangan p
 - Basis data: MySQL melalui Eloquent; kolom JSON untuk kasus CBR, hasil alert, dan detail keluhan.
 - `CdsEvaluatorService`, `AlertPolicyService`, dan (opsional) `CbrMatcherService` dipanggil oleh service layer; konfigurasi dibaca dari `cds_config.json` atau tabel versi konfigurasi.
 
-### 4.3 Kontrak Keluaran CDS (ringkas)
+### 4.3 Status Implementasi Fitur
+
+Status berikut direkonsiliasi terhadap `main` (`8834652`) dan perubahan audit lokal per 15 Desember 2026. Perubahan lokal yang belum masuk `main` disebutkan terpisah; konfigurasi CDS efektif di database belum diverifikasi.
+
+| Fitur | Status pada kode | Keterangan |
+| --- | --- | --- |
+| Autentikasi, profil, dan persetujuan | Tersedia | Registrasi, login, RBAC, verifikasi, profil wajib, profil klinis opsional, dan consent telah diimplementasikan serta diuji. |
+| Habit Tracker, CDS berbasis RBR, dan keselamatan | Tersedia | Log harian, evaluator RBR v2.2, alert policy, dan layar tanda bahaya tersedia. |
+| Riwayat dan grafik | Tersedia | Riwayat rentang Hari/Minggu/Bulan dan grafik metrik tersedia. |
+| Telekomunikasi | Tersedia | Pengajuan tiket, consent, penunggahan, polling chat, riwayat, dan notifikasi tersedia. |
+| Halaman dokter dan admin | Sebagian tersedia | Dashboard, permintaan, konsultasi, pasien, jadwal, pengguna, audit, serta halaman status sistem dan kedaluwarsa tiket tersedia. Templat balasan cepat (DR-04), profil dokter (DR-08), dan pencadangan (bagian dari AD-05) belum tersedia. |
+| Pengaturan aturan CDS oleh admin | Tersedia | Admin dapat menyimpan konfigurasi JSON sebagai versi baru dan mengaktifkannya setelah validasi kontrak. |
+| Check-in mingguan dan berat badan | Tersedia | Kartu Beranda, K1–K5, tunda 3 hari, aturan M-W1/W2/W3, kartu arahan konseling informatif, dan berat badan bulanan tersedia. Rujukan nyata dan instrumen tervalidasi harus dikonfirmasi sebelum dipakai pada produksi. |
+| Case-Based Reasoning | Dasar tersedia; audit Fase 9 belum masuk `main` | Matcher weighted Euclidean k=5 tersedia. Perubahan normalisasi/gating, pemisahan outcome skrining dari diagnosis, dan fallback aman tersedia di worktree lokal tetapi belum masuk `main`; konfigurasi runtime database belum terverifikasi. Jangan gunakan hasil CBR sebagai keputusan klinis. |
+
+Status ini membedakan implementasi di `main` dari perubahan lokal. Fitur P2 yang belum tersedia tidak boleh diperlakukan sebagai selesai.
+
+### 4.3.1 Hasil Audit Kualitas 15 Desember 2026
+
+- Minimum runtime ditetapkan PHP 8.4.0; Laravel 12.77 digunakan agar kompatibel dan bebas advisori Composer.
+- Transisi tiket kini memakai status `requested` → `accepted` → `active` → `closed`, dengan pemeriksaan kedaluwarsa dan penguncian transaksi.
+- Verifikasi akun mahasiswa dibatasi pada mahasiswa; akun dokter tidak dapat disetujui melalui alur verifikasi mahasiswa.
+- Daftar red flag dan kebijakan alert ditampilkan dari konfigurasi aktif, bukan nilai hardcoded.
+- Percobaan login dibatasi, data evaluasi aman saat disisipkan ke JavaScript, dan ekspor CSV menetralkan formula spreadsheet.
+- Pemeriksaan browser desktop/mobile dilakukan pada halaman login, mahasiswa, dokter, dan admin; ikon, drawer, dan responsif dinilai layak.
+- Pada worktree lokal setelah audit Fase 9, 100 tes PHPUnit/850 assertion dan Pint lulus. Hasil ini belum berasal dari commit `main`; build Vite, Composer validate/audit, dan pemeriksaan route lulus pada audit kualitas sebelumnya.
+- Pemeriksaan browser yang tercatat mencakup halaman terpilih pada desktop dan lebar 390 px. Kriteria lebar 320 px, zoom 200%, keyboard-only, serta screen reader belum memiliki hasil terperinci di dokumen ini.
+
+### 4.4 Kontrak Keluaran CDS (ringkas)
 
 | Field | Isi |
 | --- | --- |
@@ -230,7 +258,7 @@ Antarmuka mobile-first, bahasa Indonesia, dan dapat dipakai dengan satu tangan p
 
 Kontrak lengkap ada di Spesifikasi CDS v2.2 bagian 9.
 
-### 4.4 Antarmuka Komunikasi
+### 4.5 Antarmuka Komunikasi
 
 Semua lalu lintas melalui HTTPS. Pembaruan chat memakai permintaan berkala (polling) ke endpoint pesan per tiket.
 
@@ -293,7 +321,7 @@ Kedaluwarsa 30 menit hanya berlaku bila dokter yang dipilih berstatus Online; un
 | UC-03 | Konsultasi dari menu | Mahasiswa membuka Konsultasi Dokter dari beranda → memilih dokter → consent → tiket dibuat | Tiket tanpa tautan evaluasi |
 | UC-04 | Dokter memproses tiket | Dokter melihat antrean → membuka detail (ringkasan 7 hari, alert, tanda bahaya) → menerima → chat → menutup dengan diagnosis akhir dan catatan | Rekam medis tersimpan; opsional kasus `pending_review` |
 | UC-05 | Verifikasi akun | Mahasiswa mendaftar → admin memverifikasi NIM → akun aktif → mahasiswa melengkapi profil wajib dan consent | Akun aktif dan profil lengkap |
-| UC-06 | Peninjauan kasus CBR | Dokter membuka daftar `pending_review` → menyetujui atau menolak | Kasus `approved` masuk pustaka CBR |
+| UC-06 | Peninjauan kasus CBR | Dokter membuka daftar `pending_review` → memilih outcome skrining dan menyetujui, atau menolak | Outcome skrining terpisah dari diagnosis dokter; hanya kasus konsultasi yang disetujui dapat masuk matcher |
 | UC-07 | Tanda bahaya | Mahasiswa memilih keluhan lambung → mencentang tanda bahaya → layar keselamatan tampil → arahan ke IGD atau klinik; tanda tercatat dan dikirim ke dokter bila ada tiket | Evaluasi dan log audit tersimpan; tanda tidak ditekan oleh cooldown |
 | UC-08 | Check-in mingguan | Kartu muncul di Beranda → mahasiswa mengisi K1–K5 → aturan mingguan berjalan → bila perlu kartu konseling tampil | Check-in tersimpan |
 
@@ -311,8 +339,8 @@ Kedaluwarsa 30 menit hanya berlaku bila dokter yang dipilih berstatus Online; un
 | Keamanan akses | Uji RBAC: mahasiswa tidak dapat melihat data mahasiswa lain; dokter tidak dapat melihat pasien tanpa tiket; nol kebocoran |
 | Privasi | Ringkasan dan profil tidak terlihat dokter tanpa consent |
 | Kegunaan | UAT 3–5 mahasiswa dan satu dokter: form harian pada hari tanpa keluhan selesai rata-rata < 60 detik |
-| Ketahanan | CBR dimatikan: seluruh alur RBR tetap berfungsi |
-| CBR (P2) | Bila CBR dinyalakan: kasus sintetis jelas menghasilkan label sesuai dan hasil kasus abu-abu tercatat |
+| Ketahanan | CBR dimatikan atau gagal: seluruh alur RBR tetap berfungsi |
+| CBR (P2) | Default CBR nonaktif; kasus sintetis terisolasi kecuali dua flag demo eksplisit aktif; tes membuktikan pagar bukti, pemilihan outcome dokter, dan fallback RBR |
 
 ## 10. Keterlacakan terhadap Jadwal
 
@@ -328,18 +356,21 @@ Jadwal rinci per hari dan per peran ada di `UrutanPengerjaan.md`. Ringkasan:
 
 Bila terlambat, pemotongan mengikuti urutan: seluruh P2 (CBR, profil klinis lengkap, berat badan, konfigurasi lewat UI) → P1 dari paling belakang. Seluruh P0, termasuk lapisan keselamatan dan `AlertPolicyService`, tidak boleh dipotong.
 
-## 11. Isu Terbuka
+## 11. Isu Terbuka dan Keputusan
 
-| No | Isu | Pemilik/Keterangan |
+| Isu | Status | Pemilik/Keterangan |
 | --- | --- | --- |
-| 1 | Hosting demo (lokal, VPS, Railway, atau Render) | Tim, putuskan paling lambat 11 Des |
-| 2 | Nomor klinik kampus dan nomor darurat untuk layar keselamatan | Tim |
-| 3 | Rujukan layanan konseling nyata untuk jalur PHQ-2/GAD-2 | Tim; check-in baru dinyalakan setelah ada |
-| 4 | Pemetaan kategori pemicu makanan ke daftar jurnal rujukan tim | Tim; ubah lewat konfigurasi |
-| 5 | Isi pesan edukasi `PERHATIAN_MANDIRI` dan teks disclaimer | Tim |
-| 6 | Kalibrasi ambang alert (beban alert) setelah ada data uji coba | Tim |
-| 7 | Dataset Kaggle dan seed CBR | Tim; setelah demo |
-| 8 | Nilai awal sesi tidak aktif (2 jam) | Tim |
+| Hosting demo | Ditutup | Demo diputuskan berjalan di laptop lokal (DEM-01). |
+| Nomor klinik kampus dan nomor darurat | Ditutup untuk lingkungan demo | Nilai sudah diisi di `safety_texts` pada 15 Desember; verifikasi lagi sebelum rilis di fasilitas sebenarnya. |
+| Rujukan konseling nyata dan instrumen PHQ-2/GAD-2 Indonesia | Terbuka untuk produksi | Kartu saat ini bersifat informatif; jangan mengaktifkan alur klinis sebelum rujukan dan instrumen tervalidasi tersedia. |
+| Pemetaan kategori pemicu makanan ke jurnal rujukan | Terbuka | Perbarui `trigger_foods` melalui konfigurasi setelah daftar rujukan tim tersedia. |
+| Isi edukasi `PERHATIAN_MANDIRI` dan disclaimer | Terbuka sebelum rilis | Tinjau kesesuaian dengan fasilitas dan lingkungan rilis. |
+| Kalibrasi ambang alert dengan data nyata | Ditunda | Metrik tersedia di AD-01; nilai awal bukan hasil kalibrasi klinis. |
+| Dataset Kaggle | Ditutup untuk MVP | Tidak diperlukan; kasus sintetis hanya fixture demo, bukan data klinis atau validasi. |
+| Kebijakan sesi tidak aktif (usulan 2 jam) | Belum diputuskan | Konfirmasi durasi dan perilaku logout sebelum menganggap angka 2 jam sebagai kebijakan. |
+| Verifikasi aksesibilitas penuh | Bukti belum lengkap | Hasil yang tercatat terbatas pada desktop dan 390 px; lengkapi bukti untuk kriteria di `DesainUI.md` bagian 9 sebelum menyatakan seluruh matriks lulus. |
+| Fitur P2 dokter/admin | Terbuka | DR-04 templat balasan, DR-08 profil dokter, dan bagian pencadangan AD-05 belum tersedia; lihat `UrutanPengerjaan.md`. |
+| Konfigurasi CDS aktif | Terbuka | Koneksi MySQL lokal menolak koneksi saat audit; periksa versi aktif sebelum demo dan pastikan `cbr.enabled=false` bila CBR tidak didemonstrasikan. |
 
 **Diputuskan sejak v0.1:** kedaluwarsa tiket (7.1), pengisian terlambat tidak diizinkan, deskripsi level stres (D5) dipakai seperti di Spesifikasi CDS v2.2, penghapusan checklist gejala bahaya **dibatalkan** (digantikan lapisan keselamatan), check-in mingguan masuk MVP sebagai P1, database MySQL, chat dengan polling.
 
@@ -349,3 +380,8 @@ Bila terlambat, pemotongan mengikuti urutan: seluruh P2 (CBR, profil klinis leng
 | --- | --- | --- |
 | 0.1 | 13 November 2026 | Draf awal berdasarkan keputusan tim dan Spesifikasi CDS v2.1 |
 | 0.2 | 9 Desember 2026 | Disesuaikan dengan Spesifikasi CDS v2.2 (koreksi ahli diadopsi): lapisan keselamatan, cabang keluhan, `AlertPolicyService`, profil wajib P1–P3 + P5–P7 dan profil lengkap, check-in mingguan, kategori makanan dan catatan harian baru; prioritas P0/P1/P2; demo 16 Desember; isu terbuka diperbarui; ketidakkonsistenan dengan implementasi (login email, polling, MySQL) diselaraskan |
+| 0.3 | 15 Desember 2026 | Ditambahkan tabel status implementasi yang memisahkan fitur tersedia, halaman lihat saja, dan fitur belum tersedia; duplikasi route dokter diperbaiki. |
+| 0.4 | 15 Desember 2026 | Audit menyeluruh: lifecycle tiket, status konsultasi, consent tiket terbaru, pembatasan login, keamanan output/CSV, sinkronisasi aturan CDS, dan pemeriksaan browser responsif diperbaiki; hasil pengujian dicatat. |
+| 0.5 | 15 Desember 2026 | Check-in mingguan, berat badan bulanan, CBR dengan 30 kasus sintetis, review kasus dokter, dan konfigurasi CDS ber-versioning diselesaikan. |
+| 0.6 | 15 Desember 2026 | Audit Fase 9: CBR nonaktif secara default, data sintetis dibatasi ke demo eksplisit, outcome dokter dipisahkan dari diagnosis, fitur dan bukti minimum diselaraskan, serta fallback RBR ditegaskan. |
+| 0.7 | 15 Desember 2026 | Rekonsiliasi status dokter/admin dan CBR terhadap `main` vs worktree, pemutakhiran isu terbuka, dan pencatatan batas bukti uji aksesibilitas. |

@@ -27,10 +27,7 @@ class TicketLifecycleService
             return $from->copy()->addMinutes($this->onlineExpiryMinutes());
         }
 
-        // Dokter Offline: bertahan sampai jam praktik berikutnya (default besok pukul 08:00 WIB).
-        $nextPractice = $from->copy()->addDay()->setTime(8, 0, 0);
-
-        return $nextPractice;
+        return $this->nextScheduledPractice($doctor, $from);
     }
 
     /**
@@ -54,32 +51,92 @@ class TicketLifecycleService
             return 0;
         }
 
-        DB::transaction(function () use ($expiredTickets): void {
-            foreach ($expiredTickets as $ticket) {
-                $ticket->update(['status' => 'expired']);
-
-                AppNotification::create([
-                    'user_id' => $ticket->student_id,
-                    'type' => 'ticket_expired',
-                    'title' => 'Tiket Konsultasi Kedaluwarsa',
-                    'body' => "Permintaan {$ticket->ticket_number} melewati batas waktu respons. Silakan pilih dokter lain yang tersedia.",
-                    'action_url' => route('student.consultation', [], false),
-                ]);
-
-                AuditLog::create([
-                    'actor_id' => $ticket->student_id,
-                    'action' => 'TICKET_EXPIRED',
-                    'object_type' => 'consult_tickets',
-                    'object_id' => $ticket->id,
-                    'details' => [
-                        'ticket_number' => $ticket->ticket_number,
-                        'doctor_id' => $ticket->doctor_id,
-                    ],
-                    'created_at' => now(),
-                ]);
-            }
-        });
+        foreach ($expiredTickets as $ticket) {
+            $this->expireTicket($ticket);
+        }
 
         return $expiredTickets->count();
+    }
+
+    public function expireTicket(ConsultTicket $ticket): bool
+    {
+        return DB::transaction(function () use ($ticket): bool {
+            $lockedTicket = ConsultTicket::query()
+                ->whereKey($ticket->id)
+                ->where('status', 'requested')
+                ->lockForUpdate()
+                ->first();
+
+            if (
+                $lockedTicket === null
+                || $lockedTicket->expired_at === null
+                || $lockedTicket->expired_at->isAfter(now())
+            ) {
+                return false;
+            }
+
+            $lockedTicket->update(['status' => 'expired']);
+
+            AppNotification::create([
+                'user_id' => $lockedTicket->student_id,
+                'type' => 'ticket_expired',
+                'title' => 'Tiket Konsultasi Kedaluwarsa',
+                'body' => "Permintaan {$lockedTicket->ticket_number} melewati batas waktu respons. Silakan pilih dokter lain yang tersedia.",
+                'action_url' => route('student.consultation', [], false),
+            ]);
+
+            AuditLog::create([
+                'actor_id' => $lockedTicket->student_id,
+                'action' => 'TICKET_EXPIRED',
+                'object_type' => 'consult_tickets',
+                'object_id' => $lockedTicket->id,
+                'details' => [
+                    'ticket_number' => $lockedTicket->ticket_number,
+                    'doctor_id' => $lockedTicket->doctor_id,
+                ],
+                'created_at' => now(),
+            ]);
+
+            return true;
+        });
+    }
+
+    private function nextScheduledPractice(Doctor $doctor, Carbon $from): Carbon
+    {
+        $schedule = $doctor->practiceScheduleMap();
+
+        if (! is_array($schedule)) {
+            return $from->copy()->addDay()->setTime(8, 0, 0);
+        }
+
+        $dayNames = [
+            'Monday' => 'Senin',
+            'Tuesday' => 'Selasa',
+            'Wednesday' => 'Rabu',
+            'Thursday' => 'Kamis',
+            'Friday' => 'Jumat',
+            'Saturday' => 'Sabtu',
+            'Sunday' => 'Minggu',
+        ];
+
+        for ($offset = 0; $offset < 7; $offset++) {
+            $candidate = $from->copy()->addDays($offset)->startOfDay();
+            $entry = $schedule[$dayNames[$candidate->format('l')]] ?? null;
+
+            if (! is_string($entry) || ! preg_match('/^(\d{2}:\d{2})\s+-\s+(\d{2}:\d{2})$/', $entry, $matches)) {
+                continue;
+            }
+
+            [$hours, $minutes] = array_map('intval', explode(':', $matches[1]));
+            $practiceStart = $candidate->copy()->setTime($hours, $minutes);
+
+            if ($offset === 0 && $practiceStart->lessThanOrEqualTo($from)) {
+                continue;
+            }
+
+            return $practiceStart;
+        }
+
+        return $from->copy()->addDay()->setTime(8, 0, 0);
     }
 }

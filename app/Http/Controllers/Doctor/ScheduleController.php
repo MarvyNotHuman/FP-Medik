@@ -8,6 +8,7 @@ use App\Models\Doctor;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class ScheduleController extends Controller
 {
@@ -33,9 +34,7 @@ class ScheduleController extends Controller
             ]
         );
 
-        $raw = is_string($doctorProfile->practice_schedule)
-            ? json_decode($doctorProfile->practice_schedule, true)
-            : (is_array($doctorProfile->practice_schedule) ? $doctorProfile->practice_schedule : []);
+        $raw = $doctorProfile->practiceScheduleMap();
 
         $weeklyRows = [];
         foreach (self::DAYS as $day) {
@@ -93,13 +92,23 @@ class ScheduleController extends Controller
         ]);
 
         $scheduleMap = [];
+        $validationErrors = [];
+
         foreach (self::DAYS as $day) {
             $item = $validated['days'][$day] ?? null;
             if ($item && ! empty($item['active'])) {
+                if ($item['end'] <= $item['start']) {
+                    $validationErrors["days.{$day}.end"] = "Jam selesai {$day} harus setelah jam mulai.";
+                }
+
                 $scheduleMap[$day] = "{$item['start']} - {$item['end']}";
             } else {
                 $scheduleMap[$day] = 'Libur';
             }
+        }
+
+        if ($validationErrors !== []) {
+            throw ValidationException::withMessages($validationErrors);
         }
 
         $doctorProfile->update([

@@ -299,7 +299,7 @@
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2 min-w-0">
                                 <div class="w-7 h-7 rounded-full {{ $todayLog ? 'bg-status-normal-bg text-status-normal-fg' : 'bg-ink text-white' }} flex items-center justify-center shrink-0">
-                                    <i data-lucide="{{ $todayLog ? 'check' : 'clipboard-list' }}" class="w-4 h-4" aria-hidden="true"></i>
+                                    <i data-lucide="{{ $todayLog ? 'check' : 'check-circle' }}" class="w-4 h-4" aria-hidden="true"></i>
                                 </div>
                                 <h3 class="text-sm font-bold text-ink truncate">
                                     {{ $todayLog ? 'Log Hari Ini Selesai' : 'Log Kebiasaan Hari Ini' }}
@@ -340,6 +340,105 @@
                             </button>
                         @endif
                     </div>
+                </x-card>
+
+                @if($weeklyCheckinDue)
+                    <x-card tone="sage" class="md:col-span-2 md:order-5 lg:order-none space-y-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-ink-mute">Check-in mingguan</p>
+                                <h3 class="text-sm font-bold text-ink mt-1">Bagaimana aktivitasmu minggu ini?</h3>
+                                <p class="text-xs text-ink-soft mt-1">Tidak memblokir log harian dan dapat ditunda 3 hari.</p>
+                            </div>
+                            <i data-lucide="check-circle" class="h-5 w-5 text-sage-strong" aria-hidden="true"></i>
+                        </div>
+
+                        <form method="POST" action="{{ route('student.weekly-checkins.store') }}" class="space-y-3">
+                            @csrf
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="text-xs font-semibold text-ink">
+                                    K1. Keluhan mengganggu aktivitas
+                                    <select name="interference" required class="mt-1 w-full h-10 rounded-control border border-line bg-surface px-3 text-xs">
+                                        <option value="0">0 hari</option>
+                                        <option value="1-2">1–2 hari</option>
+                                        <option value=">=3">≥ 3 hari</option>
+                                    </select>
+                                </label>
+                                <label class="text-xs font-semibold text-ink">
+                                    K2. Obat maag bebas
+                                    <select name="otc_use" required class="mt-1 w-full h-10 rounded-control border border-line bg-surface px-3 text-xs">
+                                        <option value="Tidak">Tidak</option>
+                                        <option value="Kadang">Kadang</option>
+                                        <option value="Rutin">Rutin</option>
+                                    </select>
+                                </label>
+                                <label class="text-xs font-semibold text-ink">
+                                    K3. Apakah keluhan membaik?
+                                    <select name="otc_improved" class="mt-1 w-full h-10 rounded-control border border-line bg-surface px-3 text-xs">
+                                        <option value="">Tidak berlaku</option>
+                                        <option value="Ya">Ya</option>
+                                        <option value="Belum">Belum</option>
+                                        <option value="Tidak">Tidak</option>
+                                    </select>
+                                </label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <label class="text-xs font-semibold text-ink">
+                                        K4. PHQ-2
+                                        <input name="phq2" type="number" min="0" max="6" required class="mt-1 w-full h-10 rounded-control border border-line bg-surface px-3 text-xs">
+                                    </label>
+                                    <label class="text-xs font-semibold text-ink">
+                                        K5. GAD-2
+                                        <input name="gad2" type="number" min="0" max="6" required class="mt-1 w-full h-10 rounded-control border border-line bg-surface px-3 text-xs">
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="submit" class="h-10 rounded-full bg-ink px-4 text-xs font-semibold text-white">Simpan check-in</button>
+                                <button
+                                    type="submit"
+                                    formaction="{{ route('student.weekly-checkins.snooze') }}"
+                                    class="h-10 rounded-full border border-line bg-surface px-4 text-xs font-semibold text-ink"
+                                >
+                                    Tunda 3 hari
+                                </button>
+                            </div>
+                        </form>
+                    </x-card>
+                @endif
+
+                @if($counselingReferral)
+                    <section role="status" class="md:col-span-2 md:order-5 lg:order-none rounded-card border border-status-self-fg/30 bg-status-self-bg p-4">
+                        <h3 class="text-sm font-bold text-ink">Arahan layanan konseling kampus</h3>
+                        <p class="text-xs leading-relaxed text-ink-soft mt-1">
+                            Skor PHQ-2 atau GAD-2 menunjukkan perlu dukungan tambahan. Hasil ini bukan diagnosis kondisi jiwa.
+                        </p>
+                        <p class="text-xs font-semibold text-ink mt-2">Hubungi layanan konseling kampus yang tersedia untuk dukungan lebih lanjut.</p>
+                    </section>
+                @endif
+
+                <x-card tone="lavender" class="md:col-span-2 md:order-5 lg:order-none space-y-3">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-ink-mute">Berat badan bulanan</p>
+                            <h3 class="text-sm font-bold text-ink mt-1">Catatan opsional tanpa target berat badan</h3>
+                            <p class="text-xs text-ink-soft mt-1">
+                                {{ $latestBodyWeight ? 'Terakhir: ' . number_format((float) $latestBodyWeight->weight_kg, 1) . ' kg pada ' . $latestBodyWeight->recorded_on->translatedFormat('d M Y') : 'Belum ada catatan berat badan.' }}
+                            </p>
+                        </div>
+                        <i data-lucide="activity" class="h-5 w-5 text-lavender-strong" aria-hidden="true"></i>
+                    </div>
+                    <form method="POST" action="{{ route('student.body-weights.store') }}" class="flex flex-wrap items-end gap-2">
+                        @csrf
+                        <label class="text-xs font-semibold text-ink flex-1 min-w-[150px]">
+                            Berat badan (kg)
+                            <input name="weight_kg" type="number" step="0.1" min="1" max="400" required class="mt-1 w-full h-10 rounded-control border border-line bg-surface px-3 text-xs">
+                        </label>
+                        <label class="text-xs font-semibold text-ink">
+                            Tanggal
+                            <input name="recorded_on" type="date" value="{{ today()->toDateString() }}" max="{{ today()->toDateString() }}" class="mt-1 h-10 rounded-control border border-line bg-surface px-3 text-xs">
+                        </label>
+                        <button type="submit" class="h-10 rounded-full bg-ink px-4 text-xs font-semibold text-white">Simpan</button>
+                    </form>
                 </x-card>
 
                 <!-- 5. Kartu Konsultasi Klinik Kampus (Lavender) -->
@@ -1121,7 +1220,7 @@
                     red_flags: {{ \Illuminate\Support\Js::from($habitRedFlags) }},
                 },
                 fieldErrors: {},
-                evaluationResult: {!! json_encode($todayEvaluation ? [
+                evaluationResult: {{ \Illuminate\Support\Js::from($todayEvaluation ? [
                     'final_level' => $todayEvaluation->final_level,
                     'fatigue_score' => $todayEvaluation->fatigue_score,
                     'fatigue_level' => $todayEvaluation->fatigue_level,
@@ -1133,7 +1232,7 @@
                     'safety' => $todayEvaluation->safety ?? [],
                     'ui' => $todayEvaluation->ui ?? [],
                     'cooldown_suppressed' => $todayEvaluation->cooldown_suppressed,
-                ] : null) !!},
+                ] : null) }},
                 safetyTexts: {{ \Illuminate\Support\Js::from($safetyTexts) }},
 
                 get safetyContent() {

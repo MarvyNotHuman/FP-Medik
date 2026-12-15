@@ -68,7 +68,7 @@ class AuditLogController extends Controller
             'created_at' => now(),
         ]);
 
-        $filename = 'campuswell-audit-cds-' . now()->format('Ymd-His') . '.csv';
+        $filename = 'campuswell-audit-cds-'.now()->format('Ymd-His').'.csv';
 
         return response()->streamDownload(function () use ($rows) {
             $handle = fopen('php://output', 'w');
@@ -92,16 +92,16 @@ class AuditLogController extends Controller
                 $ruleIds = is_array($eval->rule_ids) ? implode('; ', $eval->rule_ids) : '';
 
                 fputcsv($handle, [
-                    $eval->created_at?->toDateTimeString() ?? '-',
-                    $eval->user?->nim ?? ('User#' . $eval->user_id),
-                    $eval->final_level,
-                    $eval->fatigue_score,
-                    $eval->gastric_score,
-                    $ruleIds,
-                    $triggered,
-                    $urgency,
-                    $eval->rules_version ?? '2.2.0',
-                    $eval->cooldown_suppressed ? 'Ya' : 'Tidak',
+                    $this->neutralizeCsvFormula($eval->created_at?->toDateTimeString() ?? '-'),
+                    $this->neutralizeCsvFormula($eval->user?->nim ?? ('User#'.$eval->user_id)),
+                    $this->neutralizeCsvFormula($eval->final_level),
+                    $this->neutralizeCsvFormula($eval->fatigue_score),
+                    $this->neutralizeCsvFormula($eval->gastric_score),
+                    $this->neutralizeCsvFormula($ruleIds),
+                    $this->neutralizeCsvFormula($triggered),
+                    $this->neutralizeCsvFormula($urgency),
+                    $this->neutralizeCsvFormula($eval->rules_version ?? '2.2.0'),
+                    $this->neutralizeCsvFormula($eval->cooldown_suppressed ? 'Ya' : 'Tidak'),
                 ]);
             }
 
@@ -129,5 +129,14 @@ class AuditLogController extends Controller
             ->when($dateTo, fn ($q) => $q->whereDate('date', '<=', $dateTo))
             ->when($ruleFilter !== '', fn ($q) => $q->where('rule_ids', 'like', "%{$ruleFilter}%"))
             ->orderByDesc('created_at');
+    }
+
+    private function neutralizeCsvFormula(mixed $value): mixed
+    {
+        if (! is_string($value) || preg_match('/^[=+\-@\t\r]/', $value) !== 1) {
+            return $value;
+        }
+
+        return "'".$value;
     }
 }
