@@ -174,7 +174,19 @@ class CdsEvaluatorService
      */
     public function cbrConfig(): array
     {
-        return is_array($this->config['cbr'] ?? null) ? $this->config['cbr'] : [];
+        $cbr = is_array($this->config['cbr'] ?? null) ? $this->config['cbr'] : [];
+        $specificComplaints = $this->configValue(['gastric', 'complaint', 'specific_chips'], []);
+        $nonspecificComplaints = $this->configValue(['gastric', 'complaint', 'nonspecific_chips'], []);
+
+        return array_merge($cbr, [
+            'trigger_foods' => $this->configValue(['gastric', 'trigger_foods'], []),
+            'trigger_flags' => $this->configValue(['gastric', 'trigger_flags'], []),
+            'specific_complaints' => $specificComplaints,
+            'gastric_complaints' => array_values(array_unique(array_merge(
+                $specificComplaints,
+                $nonspecificComplaints
+            ))),
+        ]);
     }
 
     /**
@@ -196,6 +208,8 @@ class CdsEvaluatorService
         $derived = $this->deriveFeatures($timeline, $profile);
         $fatigue = $this->scoreFatigue($today, $derived);
         $gastricScore = $this->scoreGastric($today, $profile);
+        $derived['fatigue_minimum_evidence'] = $fatigue['has_evidence'];
+        $derived['gastric_specific_complaint_today'] = $gastricScore['specific_complaint'];
         $gastricLevel = $this->levelForScore(
             $gastricScore['score'],
             'gastric'
@@ -467,6 +481,7 @@ class CdsEvaluatorService
         return [
             'score' => $score,
             'level' => $level,
+            'has_evidence' => $hasEvidence,
             'rules' => $rules,
             'reasons' => $reasons,
         ];

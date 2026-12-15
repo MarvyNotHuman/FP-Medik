@@ -119,6 +119,7 @@ class DoctorPhaseCoverageTest extends TestCase
             'source' => 'consultation',
             'status' => 'pending_review',
             'outcome' => 'NORMAL',
+            'doctor_diagnosis' => 'Dispepsia',
         ]);
     }
 
@@ -201,22 +202,77 @@ class DoctorPhaseCoverageTest extends TestCase
                 'avg_freshness' => 0.3,
             ],
             'outcome' => 'PERLU_PERHATIAN',
+            'doctor_diagnosis' => 'Diagnosis dokter sebelumnya',
             'rules_version' => '2.2.0',
         ]);
 
         $this->actingAs($doctor)
             ->post(route('doctor.cbr-cases.approve', $case), [
                 'expert_label' => 'Kasus sesuai',
+                'outcome' => 'PERHATIAN_MANDIRI',
             ])
             ->assertRedirect();
 
         $this->assertSame('approved', $case->fresh()->status);
+        $this->assertSame('PERHATIAN_MANDIRI', $case->fresh()->outcome);
+        $this->assertSame('Diagnosis dokter sebelumnya', $case->fresh()->doctor_diagnosis);
         $this->assertSame($doctor->id, $case->fresh()->validated_by);
         $this->assertDatabaseHas('audit_logs', [
             'actor_id' => $doctor->id,
             'action' => 'CBR_CASE_APPROVED',
             'object_id' => $case->id,
         ]);
+    }
+
+    public function test_doctor_cannot_approve_a_cbr_case_without_an_outcome(): void
+    {
+        $doctor = $this->createDoctor();
+        $case = CdsCase::create([
+            'case_id' => 'CONS-TKT-CBR-MISSING-OUTCOME',
+            'source' => 'consultation',
+            'status' => 'pending_review',
+            'features' => [],
+            'outcome' => 'NORMAL',
+            'rules_version' => '2.2.0',
+        ]);
+
+        $this->actingAs($doctor)
+            ->post(route('doctor.cbr-cases.approve', $case), [])
+            ->assertSessionHasErrors('outcome');
+
+        $this->assertSame('pending_review', $case->fresh()->status);
+    }
+
+    public function test_cbr_cases_screen_distinguishes_synthetic_data_and_shows_explicit_outcome_choice(): void
+    {
+        $doctor = $this->createDoctor();
+        CdsCase::create([
+            'case_id' => 'SYNTHETIC-DEMO-CASE',
+            'source' => 'synthetic',
+            'status' => 'approved',
+            'features' => [],
+            'outcome' => 'PERLU_PERHATIAN',
+            'expert_label' => 'Label sintetis: risiko simulasi; bukan hasil tinjauan klinis',
+            'rules_version' => '2.2.0',
+        ]);
+        CdsCase::create([
+            'case_id' => 'CONS-PENDING-CASE',
+            'source' => 'consultation',
+            'status' => 'pending_review',
+            'features' => [],
+            'outcome' => 'NORMAL',
+            'doctor_diagnosis' => 'Dispepsia',
+            'rules_version' => '2.2.0',
+        ]);
+
+        $this->actingAs($doctor)
+            ->get(route('doctor.cbr-cases'))
+            ->assertOk()
+            ->assertSee('Data sintetis — bukan data klinis')
+            ->assertSee('Label sintetis (demo)')
+            ->assertSeeText('Diagnosis dokter: Dispepsia')
+            ->assertSee('Klasifikasi hasil skrining setelah tinjauan dokter')
+            ->assertSee('Pilih klasifikasi skrining');
     }
 
     private function createDoctor(): User

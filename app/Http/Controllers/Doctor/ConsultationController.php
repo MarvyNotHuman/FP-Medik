@@ -10,6 +10,7 @@ use App\Models\ConsultTicket;
 use App\Models\HabitLog;
 use App\Models\MedicalRecord;
 use App\Services\CbrMatcherService;
+use App\Services\CdsEvaluatorService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -105,7 +106,8 @@ class ConsultationController extends Controller
     public function closeSession(
         Request $request,
         ConsultTicket $ticket,
-        CbrMatcherService $cbrMatcher
+        CbrMatcherService $cbrMatcher,
+        CdsEvaluatorService $evaluator
     ): RedirectResponse {
         $doctorUser = $request->user();
         abort_unless($ticket->doctor_id === $doctorUser->id, 403);
@@ -145,7 +147,7 @@ class ConsultationController extends Controller
             .(! empty($validated['follow_up_date']) ? " (Jadwal Kontrol: {$validated['follow_up_date']})" : '')
             ."\n".trim($validated['recommendation_notes']);
 
-        DB::transaction(function () use ($ticket, $doctorUser, $validated, $finalDiagnosis, $recLabel, $formattedNotes, $formattedRecommendations, $request, $cbrMatcher) {
+        DB::transaction(function () use ($ticket, $doctorUser, $validated, $finalDiagnosis, $recLabel, $formattedNotes, $formattedRecommendations, $request, $cbrMatcher, $evaluator) {
             $lockedTicket = ConsultTicket::query()
                 ->whereKey($ticket->id)
                 ->where('status', 'active')
@@ -192,8 +194,9 @@ class ConsultationController extends Controller
                     [
                         'source' => 'consultation',
                         'status' => 'pending_review',
-                        'features' => $cbrMatcher->featureVector($timeline),
+                        'features' => $cbrMatcher->featureVector($timeline, $evaluator->cbrConfig()),
                         'outcome' => $evaluation?->final_level ?? 'NORMAL',
+                        'doctor_diagnosis' => $finalDiagnosis,
                         'validated_by' => null,
                         'rules_version' => $evaluation?->rules_version ?? '2.2.0',
                     ]
