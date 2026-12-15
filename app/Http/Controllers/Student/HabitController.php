@@ -276,8 +276,9 @@ class HabitController extends Controller
         // Ambil riwayat 7 hari sebelumnya
         $historyLogs = HabitLog::where('user_id', $user->id)
             ->where('date', '<', $todayDate)
+            ->whereDate('date', '>=', $today->copy()->subDays(6)->toDateString())
             ->orderBy('date', 'desc')
-            ->take(7)
+            ->take(6)
             ->get();
 
         // Profil risiko
@@ -289,13 +290,12 @@ class HabitController extends Controller
             $historyLogs->all(),
             $profile
         );
-        $evaluationResult = $this->applyCbr(
+        $evaluationResult = $cbrMatcher->evaluate(
             $evaluationResult,
             array_merge(array_reverse($historyLogs->take(6)->all()), [
                 array_merge($validated, ['date' => $todayDate]),
             ]),
-            $cbrMatcher,
-            $evaluator
+            $evaluator->cbrConfig()
         );
 
         $habitLog = null;
@@ -589,58 +589,5 @@ class HabitController extends Controller
             'active_types' => array_values(array_unique($activeTypes)),
             'suppressed_until' => $suppressedUntil,
         ];
-    }
-
-    /**
-     * @param  array<string, mixed>  $evaluation
-     * @param  array<int, array<string, mixed>|object>  $timeline
-     * @return array<string, mixed>
-     */
-    private function applyCbr(
-        array $evaluation,
-        array $timeline,
-        CbrMatcherService $cbrMatcher,
-        CdsEvaluatorService $evaluator
-    ): array {
-        $evaluation['cbr'] = $cbrMatcher->match(
-            $cbrMatcher->featureVector($timeline),
-            $evaluator->cbrConfig()
-        );
-
-        if (
-            $evaluation['final_level'] !== 'PERHATIAN_MANDIRI'
-            || $evaluation['cbr']['result'] !== 'RISIKO'
-        ) {
-            return $evaluation;
-        }
-
-        $evaluation['final_level'] = 'PERLU_PERHATIAN';
-        $evaluation['rules_triggered'][] = 'CBR-01';
-        $evaluation['reasons'][] = 'Pola 7 hari menyerupai kasus berisiko yang telah disetujui.';
-        $type = $this->levelValue($evaluation['gastric_level']) >= $this->levelValue($evaluation['fatigue_level'])
-            ? 'GASTRIC'
-            : 'FATIGUE';
-        $evaluation['alerts'][] = [
-            'type' => $type,
-            'title' => $type === 'GASTRIC'
-                ? 'Risiko Gangguan Asam Lambung / Maag'
-                : 'Risiko Kelelahan Ekstrem & Burnout',
-            'score' => $type === 'GASTRIC'
-                ? $evaluation['gastric_score']
-                : $evaluation['fatigue_score'],
-            'rule_ids' => ['CBR-01'],
-            'reasons' => ['Pola 7 hari menyerupai kasus berisiko yang telah disetujui.'],
-        ];
-
-        return $evaluation;
-    }
-
-    private function levelValue(string $level): int
-    {
-        return match ($level) {
-            'PERHATIAN_MANDIRI' => 1,
-            'PERLU_PERHATIAN' => 2,
-            default => 0,
-        };
     }
 }

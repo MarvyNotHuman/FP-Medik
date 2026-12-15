@@ -15,9 +15,9 @@ class CbrCasesSeeder extends Seeder
         foreach (range(1, 30) as $index) {
             $risk = $index <= 15;
             $features = [
-                'avg_sleep' => $risk ? 0.35 + (($index % 4) * 0.02) : 0.72 + (($index % 3) * 0.02),
+                'avg_sleep' => $risk ? 0.65 + (($index % 4) * 0.02) : 0.22 + (($index % 3) * 0.02),
                 'max_sleep_streak' => $risk ? 0.55 + (($index % 3) * 0.05) : 0.10,
-                'avg_meal_freq' => $risk ? 0.30 + (($index % 3) * 0.03) : 0.58,
+                'avg_meal_freq' => $risk ? 0.65 + (($index % 3) * 0.03) : 0.10,
                 'trigger_day_ratio' => $risk ? 0.65 : 0.10,
                 'late_eating_ratio' => $risk ? 0.70 : 0.15,
                 'avg_stress' => $risk ? 0.78 : 0.35,
@@ -32,7 +32,9 @@ class CbrCasesSeeder extends Seeder
                     'status' => 'approved',
                     'features' => $features,
                     'outcome' => $risk ? 'PERLU_PERHATIAN' : 'NORMAL',
-                    'expert_label' => $risk ? 'Risiko' : 'Tidak berisiko',
+                    'expert_label' => $risk
+                        ? 'Label sintetis: risiko simulasi; bukan hasil tinjauan klinis'
+                        : 'Label sintetis: normal simulasi; bukan hasil tinjauan klinis',
                     'rules_version' => '2.2.0',
                 ]
             );

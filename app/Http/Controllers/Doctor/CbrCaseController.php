@@ -31,11 +31,13 @@ class CbrCaseController extends Controller
         }
 
         $validated = $request->validate([
+            'outcome' => ['required', 'in:NORMAL,PERHATIAN_MANDIRI,PERLU_PERHATIAN'],
             'expert_label' => ['nullable', 'string', 'max:80'],
         ]);
 
         $case->update([
             'status' => 'approved',
+            'outcome' => $validated['outcome'],
             'expert_label' => $validated['expert_label'] ?? 'Disetujui dokter',
             'validated_by' => $request->user()->id,
         ]);
@@ -72,6 +74,7 @@ class CbrCaseController extends Controller
             'details' => [
                 'case_id' => $case->case_id,
                 'status' => $case->status,
+                'outcome' => $case->outcome,
                 'rules_version' => $case->rules_version,
             ],
             'ip_address' => $request->ip(),

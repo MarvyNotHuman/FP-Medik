@@ -198,7 +198,9 @@
     "mandiri_card_repeat_days": 7
   },
   "cbr": {
-    "enabled": true,
+    "enabled": false,
+    "demo_mode": false,
+    "include_synthetic_cases": false,
     "k": 5,
     "similarity_min": 0.80,
     "min_supporting": 3,

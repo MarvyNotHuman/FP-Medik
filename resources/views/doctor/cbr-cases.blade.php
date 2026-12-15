@@ -20,14 +20,14 @@
                             <div>
                                 <p class="font-mono text-xs font-semibold text-ink">{{ $case->case_id }}</p>
                                 <p class="text-xs text-ink-mute mt-1">
-                                    {{ $case->source === 'consultation' ? 'Konsultasi' : 'Sintetis' }} ·
+                                    {{ $case->source === 'consultation' ? 'Konsultasi' : 'Data sintetis — bukan data klinis' }} ·
                                     {{ $case->created_at?->translatedFormat('d M Y H:i') }} ·
                                     Versi {{ $case->rules_version }}
                                 </p>
                             </div>
                             <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold
                                 {{ $case->status === 'approved' ? 'bg-status-normal-bg text-status-normal-fg' : ($case->status === 'rejected' ? 'bg-status-risk-bg text-status-risk-fg' : 'bg-status-self-bg text-status-self-fg') }}">
-                                {{ $case->status === 'pending_review' ? 'Menunggu tinjauan' : ucfirst($case->status) }}
+                                {{ $case->source === 'synthetic' ? 'Label sintetis (demo)' : ($case->status === 'pending_review' ? 'Menunggu tinjauan dokter' : ucfirst($case->status)) }}
                             </span>
                         </div>
 
@@ -41,7 +41,10 @@
                         </div>
 
                         <p class="text-xs text-ink-soft">
-                            Hasil: <span class="font-semibold text-ink">{{ $case->outcome }}</span>
+                            Hasil CDS awal: <span class="font-semibold text-ink">{{ $case->outcome }}</span>
+                            @if($case->doctor_diagnosis)
+                                · Diagnosis dokter: <span class="font-semibold text-ink">{{ $case->doctor_diagnosis }}</span>
+                            @endif
                             @if($case->expert_label)
                                 · {{ $case->expert_label }}
                             @endif
@@ -51,6 +54,13 @@
                             <div class="flex flex-wrap gap-2">
                                 <form method="POST" action="{{ route('doctor.cbr-cases.approve', $case) }}" class="flex flex-wrap items-center gap-2">
                                     @csrf
+                                    <label class="sr-only" for="outcome-{{ $case->id }}">Klasifikasi hasil skrining setelah tinjauan dokter</label>
+                                    <select id="outcome-{{ $case->id }}" name="outcome" required class="h-10 rounded-control border border-line bg-surface px-3 text-xs">
+                                        <option value="">Pilih klasifikasi skrining</option>
+                                        <option value="NORMAL">Normal</option>
+                                        <option value="PERHATIAN_MANDIRI">Perhatian Mandiri</option>
+                                        <option value="PERLU_PERHATIAN">Perlu Perhatian</option>
+                                    </select>
                                     <input name="expert_label" maxlength="80" placeholder="Label dokter (opsional)" class="h-10 rounded-control border border-line bg-surface px-3 text-xs">
                                     <button type="submit" class="h-10 rounded-full bg-ink px-4 text-xs font-semibold text-white">Setujui</button>
                                 </form>
