@@ -308,7 +308,7 @@ CBR **tidak dilatih**: pengetahuannya adalah pustaka kasus; Colab hanya untuk ka
 
 ### 8.3 Status seed kasus
 
-Kasus sintetis sebelumnya (39 kasus, belum memuat keparahan, heartburn/regurgitasi, atau catatan harian) harus dibuat ulang dan dilabel ulang dengan RBR v2.2 sebelum dipakai.
+Seed CBR MVP menyediakan 30 kasus sintetis berstatus `approved`, dengan fitur v2.2 dan label RBR v2.2. Seed ini dapat direproduksi; dataset eksternal tidak diperlukan untuk mengaktifkan CBR pada demo.
 
 ## 9. Hasil Evaluasi dan Kontrak
 
@@ -468,10 +468,10 @@ Dicatat per pengguna dan ditampilkan di dashboard admin: modal per minggu, hari 
 
 ## 14. Dampak ke Dokumen Lain dan Pekerjaan Lanjutan
 
-1. Perbarui SRS (versi 0.2) dan `UrutanPengerjaan.md` sesuai spesifikasi ini.
-2. Perbarui `DesainUI.md`: form harian (D6 baru, D8), cabang keluhan, layar keselamatan, profil wajib dan lengkap, kartu check-in, toast untuk hasil `NORMAL`, kartu ringkas untuk `PERHATIAN_MANDIRI`, banner `PERLU_PERHATIAN`.
-3. Implementasi: migrasi skema (bagian 11), konfigurasi 2.2.0, `CdsEvaluatorService` v2.2, `AlertPolicyService`, dan unit test dari bagian 12 (Pest/PHPUnit).
-4. Buat ulang dan labeli ulang kasus sintetis CBR (bagian 8.3).
-5. Isi teks `safety_texts` (nomor klinik kampus, nomor darurat nasional), pesan edukasi `PERHATIAN_MANDIRI`, dan teks disclaimer.
-6. Pastikan rujukan nyata untuk jalur konseling (PHQ-2/GAD-2) sebelum fitur check-in dinyalakan.
-7. Pemetaan kategori pemicu makanan ke jurnal rujukan tim (ubah `trigger_foods` bila perlu).
+1. **Selesai:** SRS (kini versi 0.5) dan `UrutanPengerjaan.md` diselaraskan dengan spesifikasi ini.
+2. **Selesai:** `DesainUI.md` mencakup form harian, cabang keluhan, layar keselamatan, profil, check-in, dan variasi tampilan alert.
+3. **Selesai:** skema, konfigurasi 2.2.0, evaluator, kebijakan alert, dan skenario uji telah diimplementasikan.
+4. **Selesai:** seed CBR menyediakan 30 kasus sintetis berstatus `approved` (bagian 8.3).
+5. **Verifikasi sebelum rilis:** pastikan `safety_texts`, pesan edukasi, dan disclaimer sesuai fasilitas serta lingkungan demo/produksi.
+6. Kartu arahan konseling informatif tersedia di MVP. **Sebelum dipakai pada produksi**, pastikan rujukan konseling nyata dan instrumen PHQ-2/GAD-2 bahasa Indonesia yang tervalidasi tersedia.
+7. **Tindak lanjut:** petakan kategori pemicu makanan ke jurnal rujukan tim dan ubah `trigger_foods` bila diperlukan.

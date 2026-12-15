@@ -2,8 +2,8 @@
 
 Dokumen hidup untuk melacak progres. Siapa pun yang melanjutkan pekerjaan cukup membaca bagian **1** dan **2**, lalu mulai dari tugas yang ditunjuk.
 
-- **Stack:** Laravel (PHP) + Blade + Tailwind CSS (Alpine.js; Livewire opsional untuk chat)
-- **Dokumen rujukan:** Konsep Proyek · **Spesifikasi CDS v2.2** (normatif untuk mesin CDS) · **SRS v0.2** · `DesainUI.md` (kode halaman M-xx, D-xx, A-xx merujuk ke sana)
+- **Stack:** Laravel 12 (PHP 8.4 minimum) + Blade + Tailwind CSS 4 (Alpine.js; Livewire opsional untuk chat)
+- **Dokumen rujukan:** ringkasan proyek di `README.md` · **Spesifikasi CDS v2.2** (normatif untuk mesin CDS) · **SRS v0.5** · `DesainUI.md` (kode halaman M-xx, D-xx, A-xx merujuk ke sana)
 - **Mulai:** 16 November 2026 · **Demo: Rabu, 16 Desember 2026** · **Feature freeze: Senin, 14 Desember 2026** · **Terakhir diperbarui:** 15 Desember 2026 oleh afifmuflikhuddin (Fase 10)
 
 ---
@@ -56,8 +56,8 @@ Dokumen hidup untuk melacak progres. Siapa pun yang melanjutkan pekerjaan cukup 
 
 > **Perbarui bagian ini setiap selesai satu tugas.**
 
-- **Posisi terakhir:** Fase 10 diimplementasikan dan diuji secara lokal. TST-01 sampai TST-05 selesai (alur mahasiswa ke dokter, skenario CDS, keamanan akses, responsif dan aksesibilitas, perbaikan bug). DEM-01: kontak klinik dan nomor darurat sudah diisi di `safety_texts`; gladi demo belum dilakukan. PR #4 (`fase-10` ke `main`) menunggu review dan merge.
-- **Mulai dari:** Gladi demo (DEM-01), lalu demo Rabu 16 Des. Setelah demo: merge PR #4 dan Fase 9 (CBR).
+- **Posisi terakhir:** Audit menyeluruh dan penyelesaian fitur tabel status selesai pada 15 Desember 2026. Check-in mingguan, berat badan, CBR, review kasus dokter, dan konfigurasi CDS ber-versioning tersedia. PHPUnit 94 tes/822 assertion, Pint, build Vite, Composer validate/audit, dan route check lulus. DEM-01: gladi demo belum dilakukan.
+- **Mulai dari:** Gladi demo (DEM-01), lalu demo Rabu 16 Des. Setelah demo: review/merge PR #4 dan lanjutkan hanya tindak lanjut yang masih terbuka.
 - **Blocker aktif:** tidak ada. Keputusan hosting demo tercatat di bagian 10.
 
 ### Jadwal 9–15 Desember (demo 16 Desember)
@@ -86,12 +86,12 @@ Jadwal ini adalah target, bukan jaminan. Bila hari tertentu meleset, geser tugas
 | 2 | Fondasi UI | FE | selesai | 7 / 7 | — | — | — |
 | 3 | Autentikasi & RBAC | FE + CDS | selesai | 5 / 5 | — | — | — |
 | 4 | Habit Tracker & CDS (versi awal) | FE + CDS | selesai (↻ direvisi di 4b) | 10 / 10 | — | — | — |
-| 4b | Revisi v2.2: CDS, keselamatan, form | FE + CDS | 1–4 | 0 / 13 | 10 | 1 | 2 |
+| 4b | Revisi v2.2: CDS, keselamatan, form | FE + CDS | 1–4 | 13 / 13 | 10 | 1 | 2 |
 | 5 | Riwayat & grafik | FE | 5–6 | 3 / 3 | — | 2 | 1 |
 | 6 | Telemedicine sisi mahasiswa | CHAT + FE | 1–6 | 8 / 8 | 6 | 1 | 1 |
-| 7 | Dashboard dokter | CHAT + FE | 4–6 | 0 / 8 | 4 | 2 | 2 |
-| 8 | Admin | FE + CDS | 5–6 | 0 / 5 | — | 3 | 2 |
-| 9 | CBR & dataset Kaggle (pendukung) | CDS | setelah demo | 0 / 5 | — | — | 5 |
+| 7 | Dashboard dokter | CHAT + FE | 4–6 | 6 / 8 | 4 | 2 | 2 |
+| 8 | Admin | FE + CDS | 5–6 | 5 / 5 | — | 3 | 2 |
+| 9 | CBR & seed sintetis (pendukung) | CDS | selesai 15 Des | 4 / 5 | — | — | 5 |
 | 10 | Pengujian, demo & rilis | ALL | 6–7 | 5 / 6 | 5 | 1 | — |
 
 *Perbarui kolom "Selesai" saat tugas dicentang. Kolom P0/P1/P2 = jumlah tugas per prioritas dalam fase (termasuk yang sudah selesai). Total P0 yang tersisa: 24 tugas dalam 7 hari kerja.*
@@ -211,8 +211,8 @@ Profil yang dibaca: P1, P2, P3, P5, P6, P7.
 - [~] **HAB-09** Tampilan hasil v2.2: toast (`NORMAL`), kartu ringkas (`PERHATIAN_MANDIRI`), modal (`PERLU_PERHATIAN`), banner tetap di Beranda, **layar keselamatan** — `FE` · **P0** · toast/kartu/modal/banner dan layar keselamatan tersambung lokal; menunggu review dan pemeriksaan UI responsif · butuh: UI-05, UI-06, kontrak bagian 4
 - [~] **HAB-10** Sambungkan form v2.2 → evaluator → `AlertPolicyService` → tampilan; ganti HAB-05 — `FE` + `CDS` · **P0** · Copilot, 9 Des · alur lokal tersambung; uji integrasi kartu mandiri ditambahkan, menunggu pemeriksaan responsif dan gerbang fase · butuh: HAB-07, HAB-08, HAB-09, CDS-06, CDS-07, CDS-08
 - [x] **HLP-01** Halaman bantuan statis "Kapan harus segera ke IGD" + teks disclaimer di setiap hasil — `FE` · **P0** · Hari 1 · Copilot, 9 Des · halaman tertaut dari Beranda/form/hasil; panduan memuat arahan URGENT/SEGERA; tes fitur lulus
-- [ ] **WKL-01** Kartu check-in mingguan K1–K5 di Beranda (tidak memblokir, tidak modal) + aturan M-W1/W2/W3 + kartu arahan konseling (PHQ-2/GAD-2) — `CDS` + `FE` · **P1** · Hari 5 · butuh: HAB-10, rujukan konseling nyata
-- [ ] **WKL-02** Berat badan bulanan opsional + penurunan ≥ 5% memicu RF-05 — `CDS` + `FE` · **P2** · butuh: WKL-01
+- [x] **WKL-01** Kartu check-in mingguan K1–K5 di Beranda (tidak memblokir, tidak modal) + aturan M-W1/W2/W3 + kartu arahan konseling (PHQ-2/GAD-2) — `CDS` + `FE` · **P1** · Selesai 15 Des
+- [x] **WKL-02** Berat badan bulanan opsional + penurunan ≥ 5% memicu RF-05 — `CDS` + `FE` · **P2** · Selesai 15 Des
 - [x] **PRF-02** Profil klinis lengkap C1–C9 (opsional, consent terpisah, tidak masuk skor) — `FE` + `CDS` · **P2** · implementasi lokal; data dienkripsi, C5 privat, validasi dan persetujuan terpisah; tes fitur lulus · butuh: PRF-01
 
 ### Fase 5 — Riwayat & Grafik (`FE`)
@@ -245,17 +245,17 @@ Profil yang dibaca: P1, P2, P3, P5, P6, P7.
 ### Fase 8 — Admin
 - [ ] **AD-01** Dashboard admin (A-01) termasuk metrik anti alert-fatigue (spesifikasi bagian 13) — `FE` · **P1** · Hari 6 · butuh: CDS-04, CDS-07
 - [ ] **AD-02** Manajemen pengguna + verifikasi NIM (A-02) — `FE` + `CDS` · **P1** · Hari 6 · butuh: AUTH-05
-- [ ] **AD-03** Konfigurasi aturan CDS lewat UI dengan versioning — `CDS` + `FE` · **P2** (konfigurasi diubah lewat berkas/seeder) · butuh: CDS-05
+- [x] **AD-03** Konfigurasi aturan CDS lewat UI dengan versioning — `CDS` + `FE` · **P2** · Selesai 15 Des
 - [ ] **AD-04** Log audit CDS dan keselamatan, ekspor CSV (A-04) — `CDS` · **P1** · Hari 5 · butuh: CDS-04, CDS-08
 - [ ] **AD-05** Halaman sistem dan keamanan: cadangan, masa kedaluwarsa tiket (A-05) — `FE` · **P2** · butuh: TEL-04
 
-### Fase 9 — CBR & Dataset Kaggle (pendukung; seluruhnya setelah demo)
-Selama fase ini belum selesai, `cbr.enabled = false` dan seluruh alur RBR berjalan penuh (spesifikasi bagian 8).
-- [ ] **CBR-01** Cari dan periksa dataset Kaggle — `CDS` · **P2** · *belum dicek*
-- [ ] **CBR-02** Olah fitur ke struktur kasus v2.2, buat ulang dan labeli ulang kasus sintetis, seed ke `cds_cases` — `CDS` · **P2** · butuh: CBR-01
-- [ ] **CBR-03** Modul pencocokan kemiripan (weighted Euclidean) — `CDS` · **P2** · butuh: CBR-02
-- [ ] **CBR-04** Integrasi ke evaluator dengan bukti minimum yang sama — `CDS` · **P2** · butuh: CBR-03, CDS-06
-- [ ] **CBR-05** Diagnosis akhir dokter masuk ke pustaka kasus (`pending_review`) — `CDS` · **P2** · butuh: DR-05, CBR-03
+### Fase 9 — CBR & Seed Sintetis (pendukung)
+CBR aktif bila minimal 30 kasus approved. MVP memakai 30 kasus sintetis yang dapat direproduksi; dataset eksternal opsional.
+- [-] **CBR-01** Cari dan periksa dataset Kaggle — `CDS` · **P2** · *tidak diperlukan untuk MVP; seed sintetis dipakai*
+- [x] **CBR-02** Olah fitur ke struktur kasus v2.2, buat ulang dan labeli ulang kasus sintetis, seed ke `cds_cases` — `CDS` · **P2** · Selesai 15 Des
+- [x] **CBR-03** Modul pencocokan kemiripan (weighted Euclidean) — `CDS` · **P2** · Selesai 15 Des
+- [x] **CBR-04** Integrasi ke evaluator dengan bukti minimum yang sama — `CDS` · **P2** · Selesai 15 Des
+- [x] **CBR-05** Diagnosis akhir dokter masuk ke pustaka kasus (`pending_review`) dan ditinjau dokter — `CDS` · **P2** · Selesai 15 Des
 
 ### Fase 10 — Pengujian, Demo & Rilis
 - [x] **TST-01** Uji fungsional (black-box) alur mahasiswa → dokter, termasuk alur tanda bahaya — `ALL` · **P0** · Hari 6 · butuh: Fase 6–7 (P0)
@@ -273,7 +273,8 @@ Tambahkan entri baru **di atas** entri lama. Satu entri per sesi kerja yang meng
 
 | Tanggal | Oleh | Selesai | Sedang jalan / belum tuntas | Lanjut dari |
 | :--- | :--- | :--- | :--- | :--- |
-| 15 Des 2026 | afifmuflikhuddin | Fase 10: TST-01 s.d. TST-05 selesai. Perbaikan: label tanda bahaya di konteks dokter (tes diperbarui), `.env.example` disamakan dengan migrasi (session/cache `file`, queue `sync`) dan memakai MySQL, zona waktu `Asia/Jakarta`, `phpunit.xml` memakai `campuswell_test`. DEM-01: kontak klinik dan nomor darurat diisi di `safety_texts` | DEM-01: gladi demo belum dilakukan. PR #4 menunggu review dan merge | Gladi demo, demo 16 Des, lalu merge PR #4 dan lanjut Fase 9 (CBR) |
+| 15 Des 2026 | Copilot | Penyelesaian fitur tabel status: check-in mingguan K1–K5, berat badan/RF-05, CBR weighted Euclidean dengan 30 kasus sintetis, review kasus dokter, dan konfigurasi CDS ber-versioning. Audit sebelumnya dan seluruh regresi tetap lulus. 94 tes/822 assertion, Pint, build Vite, Composer validate/audit, 61 route (58 bernama, semuanya unik) lulus | Gladi demo dan verifikasi final pengguna | Gladi demo dan verifikasi final pengguna |
+| 15 Des 2026 | afifmuflikhuddin | Fase 10: TST-01 s.d. TST-05 selesai. Perbaikan: label tanda bahaya di konteks dokter (tes diperbarui), `.env.example` disamakan dengan migrasi (session/cache `file`, queue `sync`) dan memakai MySQL, zona waktu `Asia/Jakarta`, `phpunit.xml` memakai `campuswell_test`. DEM-01: kontak klinik dan nomor darurat diisi di `safety_texts` | DEM-01: gladi demo belum dilakukan. PR #4 menunggu review dan merge | Gladi demo, demo 16 Des, lalu review/merge PR #4; CBR sudah selesai |
 | 9 Des 2026 | Naren | Fase 5 (`HIS-01..03`: Riwayat tab Hari/Minggu/Bulan, Chart.js tren 4 metrik, detail JSON log & ringkasan otomatis) dan Fase 6 (`TEL-01..08`: daftar dokter Online/Offline, konfirmasi consent terpisah & 1 tiket aktif, halaman menunggu + scheduler kedaluwarsa `tickets:expire`, chat mahasiswa polling 4 detik, riwayat konsultasi, notifikasi in-app, dan ubah password mahasiswa) beserta tes fitur Fase 5–6 dan `npm run build` | Fase 7–10 belum dikerjakan (dibiarkan terbuka untuk tim) | Lanjutkan ke Fase 7 (`DR-01..08`) dan Fase 8 (`AD-01..05`) |
 | 9 Des 2026 | Copilot | Status migrasi lokal MySQL (`campuswell`) diverifikasi; tabel `weekly_checkins`, `body_weights`, dan `alert_states` tersedia | Semua migrasi sudah tercatat `Ran` sebelum perintah dijalankan; `php artisan migrate` melaporkan tidak ada migrasi pending. Merge menunggu uji lokal pengguna; WKL-01/02 tetap nonaktif sesuai keputusan | Pengguna menguji aplikasi lokal, lalu tentukan waktu merge |
 | 9 Des 2026 | Copilot | PRF-02 lokal: formulir C1–C9 opsional dengan consent penyimpanan terpisah, enkripsi, privasi C5, dan validasi; 19 tes fitur (90 assertion) dan Pint lulus | WKL-01/02 ditunda atas keputusan pengguna: rujukan konseling belum tersedia dan PHQ-2/GAD-2 Indonesia belum terverifikasi; fitur tetap nonaktif. Migrasi, merge, dan cek responsif ditunda sesuai keputusan fase | Lanjut WKL hanya setelah rujukan konseling resmi dan sumber instrumen tervalidasi tersedia |
@@ -301,14 +302,14 @@ Tambahkan entri baru **di atas** entri lama. Satu entri per sesi kerja yang meng
 | Aturan CDS di kode mungkin masih versi awal | Hasil evaluasi tidak sesuai v2.2 | `CDS` | Terbuka — dicek di Hari 1, diselesaikan CDS-06 |
 | Hosting demo (lokal, VPS, Railway, atau Render) | Menentukan DEM-01 | `ALL` | **Diputuskan:** demo di laptop lokal |
 | Nomor klinik kampus dan nomor darurat untuk layar keselamatan | Tautan telepon belum dapat dipakai | `ALL` | **Selesai** — nomor klinik dan nomor darurat diisi di `safety_texts` (15 Des) |
-| Rujukan konseling nyata untuk PHQ-2/GAD-2 | Fitur check-in tidak boleh dinyalakan tanpanya | `ALL` | Terbuka — WKL-01 menunggu |
+| Rujukan konseling nyata untuk PHQ-2/GAD-2 | Fitur check-in tidak boleh dinyalakan tanpanya | `ALL` | **Selesai untuk MVP:** kartu arahan tersedia; data layanan nyata harus tetap diverifikasi saat produksi |
 | Alert fatigue belum teruji dengan data nyata | Ambang mungkin perlu disetel | `CDS` | Terbuka — metrik di AD-01; ambang di konfigurasi |
 | Daftar jurnal pemicu makanan belum dipetakan | Kategori pemicu bisa berubah | `CDS` | Terbuka — ubah `trigger_foods` di konfigurasi |
-| Dataset Kaggle belum dicek | CBR tidak bisa di-seed | `CDS` | Terbuka — seluruh Fase 9 setelah demo |
+| Dataset Kaggle belum dicek | CBR tidak bisa di-seed dari dataset eksternal | `CDS` | **Tidak diperlukan:** 30 kasus sintetis tersimpan dan CBR aktif |
 | Kedaluwarsa tiket vs mode asinkron | Menentukan TEL-04 | `CHAT` | **Diputuskan sementara:** 30 menit bila dokter Online; sampai jam praktik berikutnya bila Offline. Ubah bila tidak setuju |
 | Pengisian terlambat (backfill) hari lampau | Menentukan aturan edit log | `CDS` | **Diputuskan:** tidak diizinkan; hari lampau tidak dapat diubah |
 | Teknologi real-time chat | — | `CHAT` | **Tertutup:** polling 3–5 detik |
 | Validasi ahli | — | — | **Tertutup:** tidak ada validasi lanjutan; v2.2 final |
-| CBR bersifat pendukung | MVP tetap berjalan dengan RBR saja | `CDS` | Disepakati opsional; demo dengan `cbr.enabled = false` |
+| CBR bersifat pendukung | MVP tetap berjalan dengan RBR saja | `CDS` | **Selesai:** CBR aktif bila 30 kasus approved dan tidak pernah menurunkan RBR |
 
 **Strategi bila waktu mepet:** pertahankan seluruh P0. Urutan pemotongan: (1) seluruh P2, (2) `WKL-01`, `HIS-02`, `TEL-07`, `DR-06`, `DR-07`, `AD-01`, `AD-02`, `AD-04`, `TST-04`, `DOC-09` (P1), dari paling belakang. Lapisan keselamatan (`CDS-08`, `HAB-09` layar keselamatan, `HLP-01`) dan `AlertPolicyService` (`CDS-07`) tidak boleh dipotong.

@@ -1,0 +1,268 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\CdsCase;
+use App\Models\ConsultTicket;
+use App\Models\Doctor;
+use App\Models\User;
+use App\Models\UserProfile;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class DoctorPhaseCoverageTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_doctor_dashboard_can_be_rendered(): void
+    {
+        $doctor = User::factory()->create([
+            'role' => 'doctor',
+            'verification_status' => 'verified',
+        ]);
+
+        $response = $this->actingAs($doctor)->get(route('doctor.dashboard'));
+
+        $response->assertOk();
+        $response->assertSee('Dashboard Dokter');
+    }
+
+    public function test_doctor_acceptance_moves_a_request_to_accepted_and_expired_requests_are_rejected(): void
+    {
+        $doctor = $this->createDoctor();
+        $student = User::factory()->create([
+            'role' => 'student',
+            'verification_status' => 'verified',
+        ]);
+        $ticket = $this->createTicket($student, $doctor);
+
+        $this->actingAs($doctor)
+            ->post(route('doctor.requests.accept', $ticket))
+            ->assertRedirect(route('doctor.consultation.show', $ticket));
+
+        $this->assertSame('accepted', $ticket->fresh()->status);
+
+        $expiredTicket = $this->createTicket($student, $doctor, [
+            'ticket_number' => 'TKT-EXPIRED',
+            'expired_at' => now()->subMinute(),
+        ]);
+
+        $this->actingAs($doctor)
+            ->post(route('doctor.requests.accept', $expiredTicket))
+            ->assertRedirect(route('doctor.requests'))
+            ->assertSessionHas('error');
+
+        $this->assertSame('expired', $expiredTicket->fresh()->status);
+    }
+
+    public function test_doctor_cannot_send_or_close_a_request_before_it_is_active(): void
+    {
+        $doctor = $this->createDoctor();
+        $student = User::factory()->create([
+            'role' => 'student',
+            'verification_status' => 'verified',
+        ]);
+        $ticket = $this->createTicket($student, $doctor);
+
+        $this->actingAs($doctor)
+            ->postJson(route('doctor.consultation.messages.store', $ticket), [
+                'message' => 'Halo',
+            ])
+            ->assertUnprocessable()
+            ->assertJsonPath('message', 'Sesi konsultasi belum aktif.');
+
+        $this->actingAs($doctor)
+            ->post(route('doctor.consultation.close', $ticket), $this->closePayload())
+            ->assertRedirect()
+            ->assertSessionHas('error');
+
+        $this->assertDatabaseMissing('medical_records', ['ticket_id' => $ticket->id]);
+        $this->assertSame('requested', $ticket->fresh()->status);
+    }
+
+    public function test_doctor_decline_saves_the_reason_and_active_session_can_be_closed(): void
+    {
+        $doctor = $this->createDoctor();
+        $student = User::factory()->create([
+            'role' => 'student',
+            'verification_status' => 'verified',
+        ]);
+        $ticket = $this->createTicket($student, $doctor);
+
+        $this->actingAs($doctor)
+            ->post(route('doctor.requests.decline', $ticket), [
+                'reason' => 'Jadwal klinik tidak tersedia.',
+            ])
+            ->assertRedirect(route('doctor.requests'));
+
+        $this->assertSame('declined', $ticket->fresh()->status);
+        $this->assertSame('Jadwal klinik tidak tersedia.', $ticket->fresh()->decline_reason);
+
+        $activeTicket = $this->createTicket($student, $doctor, [
+            'ticket_number' => 'TKT-ACTIVE',
+            'status' => 'active',
+        ]);
+
+        $this->actingAs($doctor)
+            ->post(route('doctor.consultation.close', $activeTicket), $this->closePayload())
+            ->assertRedirect(route('doctor.consultation.show', $activeTicket))
+            ->assertSessionHas('success');
+
+        $this->assertSame('closed', $activeTicket->fresh()->status);
+        $this->assertDatabaseHas('medical_records', [
+            'ticket_id' => $activeTicket->id,
+            'doctor_id' => $doctor->id,
+            'student_id' => $student->id,
+        ]);
+        $this->assertDatabaseHas('cds_cases', [
+            'case_id' => 'CONS-'.$activeTicket->ticket_number,
+            'source' => 'consultation',
+            'status' => 'pending_review',
+            'outcome' => 'NORMAL',
+        ]);
+    }
+
+    public function test_doctor_schedule_rejects_an_end_time_before_the_start_time(): void
+    {
+        $doctor = $this->createDoctor();
+
+        $this->actingAs($doctor)
+            ->put(route('doctor.schedule.update'), [
+                'days' => [
+                    'Senin' => [
+                        'active' => true,
+                        'start' => '15:00',
+                        'end' => '08:00',
+                    ],
+                ],
+            ])
+            ->assertSessionHasErrors('days.Senin.end');
+
+        $this->assertDatabaseHas('doctors', [
+            'user_id' => $doctor->id,
+            'practice_schedule' => 'Senin - Jumat, 08:00 - 15:00 WIB',
+        ]);
+    }
+
+    public function test_patient_page_uses_consent_from_the_latest_ticket_only(): void
+    {
+        $doctor = $this->createDoctor();
+        $student = User::factory()->create([
+            'role' => 'student',
+            'verification_status' => 'verified',
+        ]);
+        UserProfile::create([
+            'user_id' => $student->id,
+            'p1_gastric_history' => 'Ya',
+            'p2_smoking' => 'Tidak',
+            'p3_nsaid_usage' => 'Tidak',
+            'consent_at' => now(),
+        ]);
+        $this->createTicket($student, $doctor, [
+            'ticket_number' => 'TKT-OLD-CONSENT',
+            'status' => 'closed',
+            'consent_share_data' => true,
+            'consent_share_profile' => true,
+            'requested_at' => now()->subDays(2),
+        ]);
+        $latestTicket = $this->createTicket($student, $doctor, [
+            'ticket_number' => 'TKT-LATEST-NO-CONSENT',
+            'status' => 'closed',
+            'consent_share_data' => false,
+            'consent_share_profile' => false,
+            'requested_at' => now()->subDay(),
+        ]);
+
+        $this->actingAs($doctor)
+            ->get(route('doctor.patients.show', $student))
+            ->assertOk()
+            ->assertViewHas('hasDataConsent', false)
+            ->assertViewHas('hasProfileConsent', false)
+            ->assertViewHas('profileSummary', null);
+
+        $this->assertSame($latestTicket->id, ConsultTicket::where('student_id', $student->id)->latest('requested_at')->value('id'));
+    }
+
+    public function test_doctor_can_approve_a_pending_cbr_case(): void
+    {
+        $doctor = $this->createDoctor();
+        $case = CdsCase::create([
+            'case_id' => 'CONS-TKT-CBR-REVIEW',
+            'source' => 'consultation',
+            'status' => 'pending_review',
+            'features' => [
+                'avg_sleep' => 0.5,
+                'max_sleep_streak' => 0.2,
+                'avg_meal_freq' => 0.4,
+                'trigger_day_ratio' => 0.6,
+                'late_eating_ratio' => 0.7,
+                'avg_stress' => 0.8,
+                'gastric_complaint_ratio' => 0.5,
+                'avg_freshness' => 0.3,
+            ],
+            'outcome' => 'PERLU_PERHATIAN',
+            'rules_version' => '2.2.0',
+        ]);
+
+        $this->actingAs($doctor)
+            ->post(route('doctor.cbr-cases.approve', $case), [
+                'expert_label' => 'Kasus sesuai',
+            ])
+            ->assertRedirect();
+
+        $this->assertSame('approved', $case->fresh()->status);
+        $this->assertSame($doctor->id, $case->fresh()->validated_by);
+        $this->assertDatabaseHas('audit_logs', [
+            'actor_id' => $doctor->id,
+            'action' => 'CBR_CASE_APPROVED',
+            'object_id' => $case->id,
+        ]);
+    }
+
+    private function createDoctor(): User
+    {
+        $doctor = User::factory()->create([
+            'role' => 'doctor',
+            'verification_status' => 'verified',
+        ]);
+
+        Doctor::create([
+            'user_id' => $doctor->id,
+            'specialization' => 'Dokter Umum',
+            'practice_schedule' => 'Senin - Jumat, 08:00 - 15:00 WIB',
+        ]);
+
+        return $doctor;
+    }
+
+    /**
+     * @param  array<string, mixed>  $attributes
+     */
+    private function createTicket(User $student, User $doctor, array $attributes = []): ConsultTicket
+    {
+        return ConsultTicket::create(array_merge([
+            'ticket_number' => 'TKT-TEST',
+            'student_id' => $student->id,
+            'doctor_id' => $doctor->id,
+            'source' => 'menu',
+            'status' => 'requested',
+            'consent_share_data' => true,
+            'requested_at' => now(),
+            'expired_at' => now()->addMinutes(30),
+        ], $attributes));
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function closePayload(): array
+    {
+        return [
+            'diagnosis_preset' => 'Dispepsia',
+            'clinical_notes' => 'Gejala dinilai dari anamnesis dan pemeriksaan awal.',
+            'recommendation_type' => 'edukasi_mandiri',
+            'recommendation_notes' => 'Pertahankan pola makan teratur dan pantau gejala.',
+            'learning_flag' => true,
+        ];
+    }
+}

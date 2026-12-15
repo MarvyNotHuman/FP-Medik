@@ -77,6 +77,9 @@ class DatabaseSeeder extends Seeder
             'p1_gastric_history' => 'Ya',
             'p2_smoking' => 'Tidak',
             'p3_nsaid_usage' => 'Kadang',
+            'p5_ulcer_history' => 'Tidak',
+            'p6_corticosteroid_usage' => 'Tidak',
+            'p7_alcohol_usage' => 'Tidak',
             'c4_comorbidities' => null,
             'consent_at' => now(),
         ]);
@@ -103,6 +106,8 @@ class DatabaseSeeder extends Seeder
                 'notes' => 'Konfigurasi bawaan sistem CDS v2.2.0 final',
             ]);
         }
+
+        $this->call(CbrCasesSeeder::class);
 
         // 5. Data Habit Log Contoh (7 Hari Terakhir untuk Ahmad Fauzi)
         $sampleLogs = [

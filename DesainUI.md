@@ -533,7 +533,7 @@ resources/views/
 
 ## 12. Urutan Pengerjaan UI (usulan)
 
-1. Siapkan `tailwind.config.js`, font, dan layout (`student`, `staff`, `guest`); layout `student` dengan `x-student-nav` tiga bentuk dan `x-page-grid` langsung dibuat responsif sejak awal.
+1. Siapkan tema CSS-first Tailwind 4 di `resources/css/app.css`, font, dan layout (`student`, `staff`, `guest`); layout `student` dengan `x-student-nav` tiga bentuk dan `x-page-grid` langsung dibuat responsif sejak awal.
 2. Bangun komponen dasar: card, button, badge-status, alert-cds, slider, segmented, chip.
 3. Halaman mahasiswa inti: Beranda → Modal Habit Tracker (M-04) → toast Normal / kartu Perhatian Mandiri / modal Perlu Perhatian (M-05) → Riwayat. Bangun layar keselamatan penuh dan bantuan statis sebagai jalur terpisah. Setiap halaman dicek di tiga kelas layar sebelum lanjut.
 4. Tambahkan kartu check-in mingguan di Beranda dan alurnya tanpa modal.
@@ -552,3 +552,10 @@ resources/views/
 - Tidak ada panggilan video/suara pada MVP; tombol serupa tidak ditampilkan.
 - Logo, ilustrasi, dan foto dokter belum ditentukan (gunakan inisial sebagai pengganti). Panel kiri login (≥ `lg`) sementara memakai blok `sage` + ikon.
 - Rail ikon pada layar menengah perlu dicoba di tablet nyata; bila terasa sempit, alternatifnya top tab bar.
+
+## 14. Hasil Pemeriksaan Responsif 15 Desember 2026
+
+- Login, Beranda mahasiswa, form Habit Tracker, Dashboard dokter, Dashboard admin, dan drawer navigasi admin diperiksa pada lebar desktop dan 390 px.
+- Navigasi mobile, drawer staf, kartu ringkasan, form modal, dan tombol aksi tetap dapat diakses tanpa galat konsol baru.
+- Ikon yang tidak tersedia pada bundle Lucide diganti dengan ikon yang terverifikasi agar tidak menampilkan placeholder kosong.
+- Kartu check-in mingguan, berat badan bulanan, arahan konseling, dan konfigurasi CDS ditampilkan pada layout responsif mahasiswa/admin.

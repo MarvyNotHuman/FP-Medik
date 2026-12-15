@@ -190,6 +190,29 @@ class AlertPolicyService
     }
 
     /**
+     * @return array{
+     *     recovery_days: int,
+     *     snooze_days: array<int, int>,
+     *     consultation_suppression_days: int,
+     *     max_modal_per_day: int
+     * }
+     */
+    public function policySummary(): array
+    {
+        $policy = $this->config['alert_policy'] ?? [];
+
+        return [
+            'recovery_days' => max(1, (int) ($policy['recovery_days'] ?? 3)),
+            'snooze_days' => array_values(array_map(
+                static fn (mixed $days): int => max(1, (int) $days),
+                $policy['snooze_days'] ?? [3, 7]
+            )),
+            'consultation_suppression_days' => $this->consultationSuppressionDaysAfterClose(),
+            'max_modal_per_day' => max(1, (int) ($policy['max_modal_per_day'] ?? 1)),
+        ];
+    }
+
+    /**
      * @param  array<string, array<string, mixed>>  $alertStates
      */
     private function modalCountForDate(array $alertStates, Carbon $today): int

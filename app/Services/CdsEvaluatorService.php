@@ -2,11 +2,13 @@
 
 namespace App\Services;
 
+use App\Models\CdsConfigVersion;
 use App\Models\UserProfile;
 use Carbon\Carbon;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Schema;
 use RuntimeException;
 use Traversable;
 
@@ -30,12 +32,15 @@ class CdsEvaluatorService
             throw new RuntimeException("CDS configuration file not found: {$configPath}");
         }
 
-        $this->config = json_decode(
-            file_get_contents($configPath),
-            true,
-            512,
-            JSON_THROW_ON_ERROR
-        );
+        $activeConfig = function_exists('app')
+            && app()->bound('path.config')
+            && Schema::hasTable('cds_config_versions')
+            ? CdsConfigVersion::query()->latest('id')->value('config_json')
+            : null;
+
+        $this->config = is_array($activeConfig)
+            ? $activeConfig
+            : json_decode(file_get_contents($configPath), true, 512, JSON_THROW_ON_ERROR);
     }
 
     /**
@@ -84,6 +89,46 @@ class CdsEvaluatorService
     }
 
     /**
+     * @return array<int, array{code: string, symptom: string, urgency: string, action: string}>
+     */
+    public function safetyRules(): array
+    {
+        $texts = $this->safetyTexts();
+        $safety = $this->config['safety'] ?? null;
+
+        if (! is_array($safety) || ! is_array($safety['urgent'] ?? null) || ! is_array($safety['soon'] ?? null)) {
+            throw new RuntimeException('CDS safety rule configuration is missing urgency lists.');
+        }
+
+        $rules = [];
+
+        foreach ($texts['red_flag_labels'] as $code => $symptom) {
+            if (! is_string($code) || ! is_string($symptom)) {
+                throw new RuntimeException('CDS safety rule labels must use string keys and values.');
+            }
+
+            $urgency = in_array($code, $safety['urgent'], true)
+                ? 'URGENT'
+                : (in_array($code, $safety['soon'], true) ? 'SEGERA' : null);
+
+            if ($urgency === null) {
+                throw new RuntimeException("CDS safety rule {$code} is not assigned to an urgency.");
+            }
+
+            $rules[] = [
+                'code' => $code,
+                'symptom' => $symptom,
+                'urgency' => $urgency,
+                'action' => $urgency === 'URGENT'
+                    ? 'Layar keselamatan penuh; arahkan segera ke IGD atau fasilitas darurat terdekat.'
+                    : 'Layar keselamatan penuh; arahkan untuk pemeriksaan langsung hari ini atau besok.',
+            ];
+        }
+
+        return $rules;
+    }
+
+    /**
      * @return array<string, list<string>>
      */
     public function habitInputOptions(): array
@@ -122,6 +167,22 @@ class CdsEvaluatorService
         }
 
         return $options;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function cbrConfig(): array
+    {
+        return is_array($this->config['cbr'] ?? null) ? $this->config['cbr'] : [];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function safetyConfig(): array
+    {
+        return is_array($this->config['safety'] ?? null) ? $this->config['safety'] : [];
     }
 
     public function evaluate(

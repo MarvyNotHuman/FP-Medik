@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS) CampusWell
 
-Platform Pemantauan Kebiasaan Sehat, Skrining Risiko (CDSS), dan Tele-konsultasi Klinik Kampus · Versi 0.2 · 9 Desember 2026
+Platform Pemantauan Kebiasaan Sehat, Skrining Risiko (CDSS), dan Tele-konsultasi Klinik Kampus · Versi 0.5 · 15 Desember 2026
 
 > Dokumen ini merangkum kebutuhan sistem berdasarkan keputusan tim: stack Laravel, tiga peran pengguna, CDS hibrida (RBR inti, CBR pendukung opsional), dan **Spesifikasi CDS v2.2** yang final. Aturan CDS yang bersifat normatif ada di Spesifikasi CDS v2.2; bila ada selisih, dokumen itu yang berlaku. Koreksi tertulis ahli telah diadopsi dan **tidak ada putaran validasi ahli lanjutan**; ambang dan bobot adalah keputusan tim yang disimpan di konfigurasi dan dapat diubah. **Demo: 16 Desember 2026.**
 
@@ -39,7 +39,7 @@ CampusWell adalah aplikasi web responsif berbahasa Indonesia yang:
 
 ### 1.4 Dokumen Terkait
 
-Konsep Proyek CampusWell · **Spesifikasi CDS v2.2** · `UrutanPengerjaan.md` · `DesainUI.md` · `cds_v2_2_reference.py` (implementasi referensi untuk skenario uji).
+Ringkasan proyek di `README.md` · **Spesifikasi CDS v2.2** · `UrutanPengerjaan.md` · `DesainUI.md` · `cds_v2_2_reference.py` (implementasi referensi untuk skenario uji).
 
 ## 2. Deskripsi Umum
 
@@ -215,7 +215,32 @@ Antarmuka mobile-first, bahasa Indonesia, dan dapat dipakai dengan satu tangan p
 - Basis data: MySQL melalui Eloquent; kolom JSON untuk kasus CBR, hasil alert, dan detail keluhan.
 - `CdsEvaluatorService`, `AlertPolicyService`, dan (opsional) `CbrMatcherService` dipanggil oleh service layer; konfigurasi dibaca dari `cds_config.json` atau tabel versi konfigurasi.
 
-### 4.3 Kontrak Keluaran CDS (ringkas)
+### 4.3 Status Implementasi Fitur
+
+| Fitur | Status pada kode | Keterangan |
+| --- | --- | --- |
+| Autentikasi, profil, dan persetujuan | Tersedia | Registrasi, login, RBAC, verifikasi, profil wajib, profil klinis opsional, dan consent telah diimplementasikan serta diuji. |
+| Habit Tracker, CDS berbasis RBR, dan keselamatan | Tersedia | Log harian, evaluator RBR v2.2, alert policy, dan layar tanda bahaya tersedia. |
+| Riwayat dan grafik | Tersedia | Riwayat rentang Hari/Minggu/Bulan dan grafik metrik tersedia. |
+| Telekomunikasi | Tersedia | Pengajuan tiket, consent, penunggahan, polling chat, riwayat, dan notifikasi tersedia. |
+| Halaman dokter dan admin | Tersedia | Dashboard, permintaan, konsultasi, pasien, jadwal, pengguna, audit, dan sistem tersedia. |
+| Pengaturan aturan CDS oleh admin | Tersedia | Admin dapat menyimpan konfigurasi JSON sebagai versi baru dan mengaktifkannya setelah validasi kontrak. |
+| Check-in mingguan dan berat badan | Tersedia | Kartu Beranda, K1–K5, tunda 3 hari, aturan M-W1/W2/W3, kartu arahan konseling informatif, dan berat badan bulanan tersedia. Rujukan nyata dan instrumen tervalidasi harus dikonfirmasi sebelum dipakai pada produksi. |
+| Case-Based Reasoning | Tersedia | Weighted Euclidean k=5 aktif bila minimal 30 kasus approved; dokter dapat menyetujui/menolak kasus pending_review. |
+
+Status ini mengacu pada route, controller, view, migrasi, dan pengujian yang ada pada versi dokumen ini. Fitur dengan status “belum” tidak boleh diperlakukan sebagai selesai.
+
+### 4.3.1 Hasil Audit Kualitas 15 Desember 2026
+
+- Minimum runtime ditetapkan PHP 8.4.0; Laravel 12.77 digunakan agar kompatibel dan bebas advisori Composer.
+- Transisi tiket kini memakai status `requested` → `accepted` → `active` → `closed`, dengan pemeriksaan kedaluwarsa dan penguncian transaksi.
+- Verifikasi akun mahasiswa dibatasi pada mahasiswa; akun dokter tidak dapat disetujui melalui alur verifikasi mahasiswa.
+- Daftar red flag dan kebijakan alert ditampilkan dari konfigurasi aktif, bukan nilai hardcoded.
+- Percobaan login dibatasi, data evaluasi aman saat disisipkan ke JavaScript, dan ekspor CSV menetralkan formula spreadsheet.
+- Pemeriksaan browser desktop/mobile dilakukan pada halaman login, mahasiswa, dokter, dan admin; ikon, drawer, dan responsif dinilai layak.
+- Validasi akhir: 94 tes, 822 assertion, Pint, build Vite, Composer validate/audit, dan pemeriksaan route lulus.
+
+### 4.4 Kontrak Keluaran CDS (ringkas)
 
 | Field | Isi |
 | --- | --- |
@@ -230,7 +255,7 @@ Antarmuka mobile-first, bahasa Indonesia, dan dapat dipakai dengan satu tangan p
 
 Kontrak lengkap ada di Spesifikasi CDS v2.2 bagian 9.
 
-### 4.4 Antarmuka Komunikasi
+### 4.5 Antarmuka Komunikasi
 
 Semua lalu lintas melalui HTTPS. Pembaruan chat memakai permintaan berkala (polling) ke endpoint pesan per tiket.
 
@@ -349,3 +374,6 @@ Bila terlambat, pemotongan mengikuti urutan: seluruh P2 (CBR, profil klinis leng
 | --- | --- | --- |
 | 0.1 | 13 November 2026 | Draf awal berdasarkan keputusan tim dan Spesifikasi CDS v2.1 |
 | 0.2 | 9 Desember 2026 | Disesuaikan dengan Spesifikasi CDS v2.2 (koreksi ahli diadopsi): lapisan keselamatan, cabang keluhan, `AlertPolicyService`, profil wajib P1–P3 + P5–P7 dan profil lengkap, check-in mingguan, kategori makanan dan catatan harian baru; prioritas P0/P1/P2; demo 16 Desember; isu terbuka diperbarui; ketidakkonsistenan dengan implementasi (login email, polling, MySQL) diselaraskan |
+| 0.3 | 15 Desember 2026 | Ditambahkan tabel status implementasi yang memisahkan fitur tersedia, halaman lihat saja, dan fitur belum tersedia; duplikasi route dokter diperbaiki. |
+| 0.4 | 15 Desember 2026 | Audit menyeluruh: lifecycle tiket, status konsultasi, consent tiket terbaru, pembatasan login, keamanan output/CSV, sinkronisasi aturan CDS, dan pemeriksaan browser responsif diperbaiki; hasil pengujian dicatat. |
+| 0.5 | 15 Desember 2026 | Check-in mingguan, berat badan bulanan, CBR dengan 30 kasus sintetis, review kasus dokter, dan konfigurasi CDS ber-versioning diselesaikan. |

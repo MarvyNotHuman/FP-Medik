@@ -90,4 +90,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(AppNotification::class)->latest();
     }
+
+    public function weeklyCheckins(): HasMany
+    {
+        return $this->hasMany(WeeklyCheckin::class);
+    }
+
+    public function bodyWeights(): HasMany
+    {
+        return $this->hasMany(BodyWeight::class);
+    }
 }
