@@ -162,16 +162,16 @@
     "URGENT": {
       "title": "Segera cari bantuan medis",
       "message": "Tanda bahaya terdeteksi. Segera ke IGD atau fasilitas kesehatan terdekat. Jangan menunggu balasan chat.",
-      "clinic_name": "",
-      "clinic_phone": "",
-      "emergency_phone": ""
+      "clinic_name": "Klinik Pratama Soedirman",
+      "clinic_phone": "0281 7773532",
+      "emergency_phone": "112"
     },
     "SEGERA": {
       "title": "Perlu pemeriksaan langsung",
       "message": "Tanda bahaya terdeteksi. Periksa langsung ke klinik kampus atau dokter hari ini atau besok. Konsultasi chat hanya pelengkap, bukan pengganti pemeriksaan langsung.",
-      "clinic_name": "",
-      "clinic_phone": "",
-      "emergency_phone": ""
+      "clinic_name": "Klinik Pratama Soedirman",
+      "clinic_phone": "0281 7773532",
+      "emergency_phone": "112"
     },
     "red_flag_labels": {
       "RF-01": "BAB hitam seperti aspal atau berdarah",
@@ -215,4 +215,3 @@
     }
   }
 }
-
