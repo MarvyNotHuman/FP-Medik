@@ -65,20 +65,25 @@ class DashboardController extends Controller
             ->take(7)
             ->get();
 
-        $currentWeek = Carbon::today()->startOfWeek(Carbon::MONDAY);
         $latestWeeklyCheckin = WeeklyCheckin::query()
             ->where('user_id', $user->id)
-            ->latest('week_start')
+            ->latest('created_at')
+            ->latest('id')
             ->first();
+        $weeklyCheckinReferenceAt = $latestWeeklyCheckin?->created_at ?? $user->created_at;
         $weeklyCheckinSnoozedUntil = session('weekly_checkin_snooze_until');
-        $weeklyCheckinDue = ($latestWeeklyCheckin === null
-                || $latestWeeklyCheckin->week_start->lt($currentWeek))
+        $weeklyCheckinDue = $weeklyCheckinReferenceAt !== null
+            && $weeklyCheckinReferenceAt->lte(Carbon::now()->subDays(7))
             && ($weeklyCheckinSnoozedUntil === null
                 || Carbon::parse($weeklyCheckinSnoozedUntil)->startOfDay()->lt(Carbon::today()));
         $latestBodyWeight = BodyWeight::query()
             ->where('user_id', $user->id)
-            ->latest('recorded_on')
+            ->latest('created_at')
+            ->latest('id')
             ->first();
+        $bodyWeightReferenceAt = $latestBodyWeight?->created_at ?? $user->created_at;
+        $bodyWeightDue = $bodyWeightReferenceAt !== null
+            && $bodyWeightReferenceAt->lte(Carbon::now()->subDays(7));
         $counselingReferral = (bool) session('counseling_referral', false);
 
         // 3. Profil risiko
@@ -205,6 +210,7 @@ class DashboardController extends Controller
             'latestWeeklyCheckin',
             'weeklyCheckinDue',
             'latestBodyWeight',
+            'bodyWeightDue',
             'counselingReferral',
             'profile',
             'derived',

@@ -381,7 +381,7 @@
                                         <option value="Tidak">Tidak</option>
                                     </select>
                                 </label>
-                                <div class="grid grid-cols-2 gap-2">
+                                <!-- <div class="grid grid-cols-2 gap-2">
                                     <label class="text-xs font-semibold text-ink">
                                         K4. PHQ-2
                                         <input name="phq2" type="number" min="0" max="6" required class="mt-1 w-full h-10 rounded-control border border-line bg-surface px-3 text-xs">
@@ -390,7 +390,7 @@
                                         K5. GAD-2
                                         <input name="gad2" type="number" min="0" max="6" required class="mt-1 w-full h-10 rounded-control border border-line bg-surface px-3 text-xs">
                                     </label>
-                                </div>
+                                </div> -->
                             </div>
                             <div class="flex flex-wrap gap-2">
                                 <button type="submit" class="h-10 rounded-full bg-ink px-4 text-xs font-semibold text-white">Simpan check-in</button>
@@ -416,30 +416,33 @@
                     </section>
                 @endif
 
-                <x-card tone="lavender" class="md:col-span-2 md:order-5 lg:order-none space-y-3">
-                    <div class="flex items-start justify-between gap-3">
-                        <div>
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-ink-mute">Berat badan bulanan</p>
-                            <h3 class="text-sm font-bold text-ink mt-1">Catatan opsional tanpa target berat badan</h3>
-                            <p class="text-xs text-ink-soft mt-1">
-                                {{ $latestBodyWeight ? 'Terakhir: ' . number_format((float) $latestBodyWeight->weight_kg, 1) . ' kg pada ' . $latestBodyWeight->recorded_on->translatedFormat('d M Y') : 'Belum ada catatan berat badan.' }}
-                            </p>
+                @if($bodyWeightDue)
+                    <x-card tone="lavender" class="md:col-span-2 md:order-5 lg:order-none space-y-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-ink-mute">Berat badan mingguan</p>
+                                <h3 class="text-sm font-bold text-ink mt-1">Catatan opsional tanpa target berat badan</h3>
+                                <p class="text-xs text-ink-soft mt-1">
+                                    {{ $latestBodyWeight ? 'Terakhir: ' . number_format((float) $latestBodyWeight->weight_kg, 1) . ' kg pada ' . $latestBodyWeight->recorded_on->translatedFormat('d M Y') : 'Belum ada catatan berat badan.' }}
+                                </p>
+                                <p class="text-xs text-ink-soft mt-1">Pencatatan tersedia setiap 7 hari.</p>
+                            </div>
+                            <i data-lucide="activity" class="h-5 w-5 text-lavender-strong" aria-hidden="true"></i>
                         </div>
-                        <i data-lucide="activity" class="h-5 w-5 text-lavender-strong" aria-hidden="true"></i>
-                    </div>
-                    <form method="POST" action="{{ route('student.body-weights.store') }}" class="flex flex-wrap items-end gap-2">
-                        @csrf
-                        <label class="text-xs font-semibold text-ink flex-1 min-w-[150px]">
-                            Berat badan (kg)
-                            <input name="weight_kg" type="number" step="0.1" min="1" max="400" required class="mt-1 w-full h-10 rounded-control border border-line bg-surface px-3 text-xs">
-                        </label>
-                        <label class="text-xs font-semibold text-ink">
-                            Tanggal
-                            <input name="recorded_on" type="date" value="{{ today()->toDateString() }}" max="{{ today()->toDateString() }}" class="mt-1 h-10 rounded-control border border-line bg-surface px-3 text-xs">
-                        </label>
-                        <button type="submit" class="h-10 rounded-full bg-ink px-4 text-xs font-semibold text-white">Simpan</button>
-                    </form>
-                </x-card>
+                        <form method="POST" action="{{ route('student.body-weights.store') }}" class="flex flex-wrap items-end gap-2">
+                            @csrf
+                            <label class="text-xs font-semibold text-ink flex-1 min-w-[150px]">
+                                Berat badan (kg)
+                                <input name="weight_kg" type="number" step="0.1" min="1" max="400" required class="mt-1 w-full h-10 rounded-control border border-line bg-surface px-3 text-xs">
+                            </label>
+                            <label class="text-xs font-semibold text-ink">
+                                Tanggal
+                                <input name="recorded_on" type="date" value="{{ today()->toDateString() }}" max="{{ today()->toDateString() }}" class="mt-1 h-10 rounded-control border border-line bg-surface px-3 text-xs">
+                            </label>
+                            <button type="submit" class="h-10 rounded-full bg-ink px-4 text-xs font-semibold text-white">Simpan</button>
+                        </form>
+                    </x-card>
+                @endif
 
                 <!-- 5. Kartu Konsultasi Klinik Kampus (Lavender) -->
                 <x-card tone="lavender" class="md:col-span-1 md:order-5 lg:order-none space-y-3 flex flex-col justify-between">

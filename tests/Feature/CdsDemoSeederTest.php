@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\CdsEvaluation;
 use App\Models\HabitLog;
 use App\Models\User;
+use App\Models\WeeklyCheckin;
 use App\Services\ComplaintEpisodeService;
 use Carbon\Carbon;
 use Database\Seeders\CdsDemoSeeder;
@@ -46,6 +47,29 @@ class CdsDemoSeederTest extends TestCase
         }
 
         $this->assertTrue($evaluations['demo.mandiri@student.ac.id']->ui['card']);
+        $mandiriStudent = User::query()
+            ->where('email', 'demo.mandiri@student.ac.id')
+            ->firstOrFail();
+        $mandiriCheckin = WeeklyCheckin::query()
+            ->where('user_id', $mandiriStudent->id)
+            ->firstOrFail();
+        $this->assertSame('PERHATIAN_MANDIRI', $evaluations['demo.mandiri@student.ac.id']->weekly_level);
+        $this->assertContains('M-W3', $evaluations['demo.mandiri@student.ac.id']->rule_ids);
+        $this->assertSame(
+            Carbon::today()->startOfWeek(Carbon::MONDAY)->subWeek()->toDateString(),
+            $mandiriCheckin->week_start->toDateString()
+        );
+        $this->assertSame(
+            Carbon::today()->startOfWeek(Carbon::MONDAY)->subWeek()->toDateString(),
+            $mandiriCheckin->created_at->toDateString()
+        );
+        $this->assertSame('Rutin', $mandiriCheckin->otc_use);
+        $this->assertSame(0, $mandiriCheckin->phq2);
+        $this->assertSame(0, $mandiriCheckin->gad2);
+        $this->actingAs($mandiriStudent)
+            ->get(route('student.home'))
+            ->assertOk()
+            ->assertSee('Check-in mingguan');
         $this->assertSame(['FATIGUE'], $evaluations['demo.fatigue@student.ac.id']->ui['modal']);
         $safetyEvaluation = $evaluations['demo.safety@student.ac.id'];
         $this->assertSame('SEGERA', $safetyEvaluation->safety['urgency']);
@@ -92,5 +116,6 @@ class CdsDemoSeederTest extends TestCase
         $this->seed(CdsDemoSeeder::class);
 
         $this->assertDatabaseCount('complaint_episodes', 1);
+        $this->assertDatabaseCount('weekly_checkins', 1);
     }
 }

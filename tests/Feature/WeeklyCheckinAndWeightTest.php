@@ -38,6 +38,89 @@ class WeeklyCheckinAndWeightTest extends TestCase
         ]);
     }
 
+    public function test_new_student_does_not_see_weekly_checkin_card_until_seven_days_after_registration(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-16 12:00:00'));
+        $this->student->forceFill(['created_at' => Carbon::now()->subDay()])->save();
+
+        $this->actingAs($this->student)
+            ->get(route('student.home'))
+            ->assertOk()
+            ->assertDontSee('Check-in mingguan');
+    }
+
+    public function test_weekly_checkin_card_is_hidden_before_seven_days_since_last_submission(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-16 12:00:00'));
+        $this->createWeeklyCheckinAt(Carbon::now()->subDays(6));
+
+        $this->actingAs($this->student)
+            ->get(route('student.home'))
+            ->assertOk()
+            ->assertDontSee('Check-in mingguan');
+    }
+
+    public function test_weekly_checkin_card_is_shown_after_seven_days_since_last_submission(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-16 12:00:00'));
+        $this->createWeeklyCheckinAt(Carbon::now()->subDays(7));
+
+        $this->actingAs($this->student)
+            ->get(route('student.home'))
+            ->assertOk()
+            ->assertSee('Check-in mingguan');
+    }
+
+    public function test_new_student_does_not_see_body_weight_card_until_seven_days_after_registration(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-16 12:00:00'));
+        $this->student->forceFill(['created_at' => Carbon::now()->subDays(6)])->save();
+
+        $this->actingAs($this->student)
+            ->get(route('student.home'))
+            ->assertOk()
+            ->assertDontSee('Berat badan mingguan');
+    }
+
+    public function test_first_body_weight_card_is_shown_after_seven_days_since_registration(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-16 12:00:00'));
+        $this->student->forceFill(['created_at' => Carbon::now()->subDays(7)])->save();
+
+        $this->actingAs($this->student)
+            ->get(route('student.home'))
+            ->assertOk()
+            ->assertSee('Berat badan mingguan');
+    }
+
+    public function test_body_weight_card_is_hidden_before_seven_days_since_last_submission(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-16 12:00:00'));
+        $this->createBodyWeightAt(
+            Carbon::now()->subDays(6),
+            Carbon::today()->subDays(30)->toDateString()
+        );
+
+        $this->actingAs($this->student)
+            ->get(route('student.home'))
+            ->assertOk()
+            ->assertDontSee('Berat badan mingguan');
+    }
+
+    public function test_body_weight_card_is_shown_after_seven_days_since_last_submission(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-16 12:00:00'));
+        $this->createBodyWeightAt(
+            Carbon::now()->subDays(7),
+            Carbon::today()->subDays(30)->toDateString()
+        );
+
+        $this->actingAs($this->student)
+            ->get(route('student.home'))
+            ->assertOk()
+            ->assertSee('Berat badan mingguan');
+    }
+
     public function test_weekly_checkin_applies_m_w2_and_counseling_referral(): void
     {
         Carbon::setTestNow(Carbon::parse('2026-12-15 12:00:00'));
@@ -95,7 +178,7 @@ class WeeklyCheckinAndWeightTest extends TestCase
         Carbon::setTestNow();
     }
 
-    public function test_monthly_weight_drop_triggers_rf_05_and_is_not_exposed_as_bmi(): void
+    public function test_weight_drop_triggers_rf_05_and_is_not_exposed_as_bmi(): void
     {
         Carbon::setTestNow(Carbon::parse('2026-12-15 12:00:00'));
 
@@ -124,5 +207,34 @@ class WeeklyCheckinAndWeightTest extends TestCase
         );
 
         Carbon::setTestNow();
+    }
+
+    private function createWeeklyCheckinAt(Carbon $submittedAt): void
+    {
+        $weeklyCheckin = WeeklyCheckin::create([
+            'user_id' => $this->student->id,
+            'week_start' => Carbon::today()->startOfWeek(Carbon::MONDAY)->subWeek()->toDateString(),
+            'interference' => '0',
+            'otc_use' => 'Tidak',
+            'phq2' => 0,
+            'gad2' => 0,
+        ]);
+        $weeklyCheckin->forceFill([
+            'created_at' => $submittedAt,
+            'updated_at' => $submittedAt,
+        ])->save();
+    }
+
+    private function createBodyWeightAt(Carbon $submittedAt, string $recordedOn): void
+    {
+        $bodyWeight = BodyWeight::create([
+            'user_id' => $this->student->id,
+            'recorded_on' => $recordedOn,
+            'weight_kg' => 65,
+        ]);
+        $bodyWeight->forceFill([
+            'created_at' => $submittedAt,
+            'updated_at' => $submittedAt,
+        ])->save();
     }
 }

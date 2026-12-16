@@ -7,6 +7,7 @@ use App\Models\CdsEvaluation;
 use App\Models\HabitLog;
 use App\Models\User;
 use App\Models\UserProfile;
+use App\Models\WeeklyCheckin;
 use App\Services\AlertPolicyService;
 use App\Services\CdsEvaluatorService;
 use Carbon\Carbon;
@@ -47,26 +48,33 @@ class CdsDemoSeeder extends Seeder
 
             foreach ($scenario['logs'] as $log) {
                 $date = $today->copy()->subDays($log['days_ago']);
-                $habitLog = HabitLog::updateOrCreate(
-                    [
+                $habitLog = HabitLog::query()
+                    ->where('user_id', $student->id)
+                    ->whereDate('date', $date->toDateString())
+                    ->first();
+
+                if ($habitLog === null) {
+                    $habitLog = new HabitLog([
                         'user_id' => $student->id,
                         'date' => $date->toDateString(),
-                    ],
-                    array_merge([
-                        'sleep_hours' => 7.5,
-                        'meal_freq' => 3,
-                        'food_categories' => ['Netral'],
-                        'late_eating_hours' => 3,
-                        'stress_level' => 2,
-                        'complaints' => ['tidak_ada'],
-                        'freshness' => 4,
-                        'severity' => null,
-                        'daily_flags' => [],
-                        'complaint_detail' => [],
-                        'infection_hints' => [],
-                        'red_flags' => [],
-                    ], $log['data'])
-                );
+                    ]);
+                }
+
+                $habitLog->fill(array_merge([
+                    'sleep_hours' => 7.5,
+                    'meal_freq' => 3,
+                    'food_categories' => ['Netral'],
+                    'late_eating_hours' => 3,
+                    'stress_level' => 2,
+                    'complaints' => ['tidak_ada'],
+                    'freshness' => 4,
+                    'severity' => null,
+                    'daily_flags' => [],
+                    'complaint_detail' => [],
+                    'infection_hints' => [],
+                    'red_flags' => [],
+                ], $log['data']));
+                $habitLog->save();
 
                 if ($log['days_ago'] === 0) {
                     $todayLog = $habitLog;
@@ -99,13 +107,39 @@ class CdsDemoSeeder extends Seeder
                 );
             }
 
+            $weeklyCheckin = $scenario['weekly_checkin'] ?? null;
+
+            if ($weeklyCheckin !== null) {
+                $checkinDate = $today->copy()
+                    ->startOfWeek(Carbon::MONDAY)
+                    ->subWeek();
+                $weekStart = $checkinDate->toDateString();
+                $weeklyCheckinRecord = WeeklyCheckin::query()
+                    ->where('user_id', $student->id)
+                    ->whereDate('week_start', $weekStart)
+                    ->first();
+
+                if ($weeklyCheckinRecord === null) {
+                    $weeklyCheckinRecord = new WeeklyCheckin([
+                        'user_id' => $student->id,
+                        'week_start' => $weekStart,
+                    ]);
+                }
+
+                $weeklyCheckinRecord->fill($weeklyCheckin);
+                $weeklyCheckinRecord->created_at = $checkinDate;
+                $weeklyCheckinRecord->updated_at = $checkinDate;
+                $weeklyCheckinRecord->save();
+            }
+
             $evaluation = $evaluator->evaluate(
                 $todayLog->toArray(),
                 array_map(
                     static fn (HabitLog $historyLog): array => $historyLog->toArray(),
                     $historyLogs
                 ),
-                $profile
+                $profile,
+                $weeklyCheckin
             );
 
             $alertStates = [];
@@ -171,6 +205,13 @@ class CdsDemoSeeder extends Seeder
      *         started_days_ago: int,
      *         details_asked_days_ago: int,
      *         duration_band: string
+     *     },
+     *     weekly_checkin?: array{
+     *         interference: string,
+     *         otc_use: string,
+     *         otc_improved: ?string,
+     *         phq2: int,
+     *         gad2: int
      *     }
      * }>
      */
@@ -196,6 +237,13 @@ class CdsDemoSeeder extends Seeder
                         'days_ago' => 0,
                         'data' => ['sleep_hours' => 5.5, 'freshness' => 3],
                     ],
+                ],
+                'weekly_checkin' => [
+                    'interference' => '0',
+                    'otc_use' => 'Rutin',
+                    'otc_improved' => null,
+                    'phq2' => 0,
+                    'gad2' => 0,
                 ],
             ],
             [

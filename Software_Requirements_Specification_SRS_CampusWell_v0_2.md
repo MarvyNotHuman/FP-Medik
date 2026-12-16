@@ -148,7 +148,7 @@ Aplikasi web satu codebase **Laravel (Blade + Alpine.js; Livewire opsional)** de
 | FR-WKL-02 | Check-in memuat: K1 hari keluhan mengganggu aktivitas (0 / 1–2 / ≥ 3 hari), K2 obat maag bebas (tidak/kadang/rutin), K3 apakah membaik, K4 PHQ-2, K5 GAD-2; hari keluhan per minggu diturunkan dari log harian | P1 |
 | FR-WKL-03 | Sistem harus menerapkan aturan M-W1, M-W2, M-W3 saat check-in disimpan | P1 |
 | FR-WKL-04 | Skor PHQ-2 ≥ 3 atau GAD-2 ≥ 3 hanya menampilkan kartu arahan ke layanan konseling kampus dan masuk konteks dokter (dengan persetujuan); tidak mengubah level dan tidak menyimpulkan kondisi jiwa. Fitur hanya dinyalakan setelah rujukan konseling nyata tersedia | P1 |
-| FR-WKL-05 | Mahasiswa dapat mengisi berat badan bulanan (opsional); penurunan ≥ 5% terhadap entri terawal dalam 180 hari memicu tanda bahaya RF-05; antarmuka tidak menampilkan target atau kategori berat badan | P2 |
+| FR-WKL-05 | Mahasiswa dapat mengisi berat badan mingguan (opsional), dengan kartu/form tersedia setiap ≥ 7 hari sejak pencatatan terakhir atau sejak akun dibuat untuk pencatatan pertama; penurunan ≥ 5% terhadap entri terawal dalam 180 hari memicu tanda bahaya RF-05; antarmuka tidak menampilkan target atau kategori berat badan | P2 |
 
 ### 3.7 Tampilan Hasil dan Edukasi (ALR)
 
@@ -227,7 +227,7 @@ Status berikut direkonsiliasi terhadap `main` (`8834652`) dan perubahan audit lo
 | Telekomunikasi | Tersedia | Pengajuan tiket, consent, penunggahan, polling chat, riwayat, dan notifikasi tersedia. |
 | Halaman dokter dan admin | Sebagian tersedia | Dashboard, permintaan, konsultasi, pasien, jadwal, pengguna, audit, serta halaman status sistem dan kedaluwarsa tiket tersedia. Templat balasan cepat (DR-04), profil dokter (DR-08), dan pencadangan (bagian dari AD-05) belum tersedia. |
 | Pengaturan aturan CDS oleh admin | Tersedia | Admin dapat menyimpan konfigurasi JSON sebagai versi baru dan mengaktifkannya setelah validasi kontrak. |
-| Check-in mingguan dan berat badan | Tersedia | Kartu Beranda, K1–K5, tunda 3 hari, aturan M-W1/W2/W3, kartu arahan konseling informatif, dan berat badan bulanan tersedia. Rujukan nyata dan instrumen tervalidasi harus dikonfirmasi sebelum dipakai pada produksi. |
+| Check-in mingguan dan berat badan | Tersedia | Kartu Beranda, K1–K5, tunda 3 hari, aturan M-W1/W2/W3, kartu arahan konseling informatif, dan pencatatan berat badan mingguan tersedia. Rujukan nyata dan instrumen tervalidasi harus dikonfirmasi sebelum dipakai pada produksi. |
 | Case-Based Reasoning | Dasar tersedia; audit Fase 9 belum masuk `main` | Matcher weighted Euclidean k=5 tersedia. Perubahan normalisasi/gating, pemisahan outcome skrining dari diagnosis, dan fallback aman tersedia di worktree lokal tetapi belum masuk `main`; konfigurasi runtime database belum terverifikasi. Jangan gunakan hasil CBR sebagai keputusan klinis. |
 
 Status ini membedakan implementasi di `main` dari perubahan lokal. Fitur P2 yang belum tersedia tidak boleh diperlakukan sebagai selesai.

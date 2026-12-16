@@ -351,7 +351,7 @@ Tampilan ditentukan oleh level dan state `AlertPolicyService`, bukan oleh skor s
 #### M-13 · Profil dan Pengaturan
 - Data akun, profil kesehatan dasar (dapat diperbarui), pengaturan notifikasi/pengingat, ubah kata sandi, keluar, informasi privasi dan disclaimer klinis.
 - Profil wajib memuat P1–P3 dan P5–P7; perubahan dipakai pada evaluasi berikutnya. Profil klinis C1–C9 opsional, memiliki consent terpisah, tidak masuk skor, dan hanya dibagikan kepada dokter bila disetujui. Data kemungkinan hamil bersifat privat.
-- Berat badan bulanan opsional (fitur P2/pasca-demo) dapat dicatat tanpa target atau kategori berat badan.
+- Berat badan mingguan opsional (fitur P2/pasca-demo), tersedia setiap 7 hari, dapat dicatat tanpa target atau kategori berat badan.
 - **Responsif:** ringkas = daftar menu lalu subhalaman. Menengah dan luas = dua kolom: navigasi bagian (Akun, Profil kesehatan, Notifikasi, Keamanan, Privasi) di kiri 240 px, form di kanan, maks 960 px terpusat.
 
 ### 5.3 Aturan Responsif Umum (Mahasiswa)
@@ -558,5 +558,5 @@ resources/views/
 - Login, Beranda mahasiswa, form Habit Tracker, Dashboard dokter, Dashboard admin, dan drawer navigasi admin diperiksa pada lebar desktop dan 390 px.
 - Navigasi mobile, drawer staf, kartu ringkasan, form modal, dan tombol aksi tetap dapat diakses tanpa galat konsol baru.
 - Ikon yang tidak tersedia pada bundle Lucide diganti dengan ikon yang terverifikasi agar tidak menampilkan placeholder kosong.
-- Kartu check-in mingguan, berat badan bulanan, arahan konseling, dan konfigurasi CDS ditampilkan pada layout responsif mahasiswa/admin.
+- Kartu check-in mingguan, pencatatan berat badan mingguan, arahan konseling, dan konfigurasi CDS ditampilkan pada layout responsif mahasiswa/admin.
 - Bukti yang dicatat di atas belum mencakup setiap kriteria aksesibilitas bagian 9 atau seluruh matriks ukuran bagian 2.2; khususnya 320 px, zoom 200%, keyboard-only, dan screen reader belum memiliki hasil terperinci.

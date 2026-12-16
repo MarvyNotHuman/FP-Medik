@@ -19,7 +19,7 @@ Revisi dari Spesifikasi CDS v2.1 · 9 Desember 2026 · Status: **FINAL (keputusa
 | Kebijakan alert | Cooldown 3 hari | **State machine** (modal hanya saat masuk atau memburuk), satu modal per hari |
 | Isian harian | D1–D7 | + **D8 catatan hari ini** (sarapan terlewat, puasa, porsi besar, rebahan, merokok, obat nyeri); kategori makanan diperluas |
 | Profil | P1–P3 wajib, P4 opsional | P1–P3 + **P5–P7 wajib**; **profil klinis lengkap** opsional (C1–C9) |
-| Check-in mingguan | Tahap 2 | **MVP**: kendala aktivitas, obat maag bebas, PHQ-2, GAD-2; berat badan bulanan |
+| Check-in mingguan | Tahap 2 | **MVP**: kendala aktivitas, obat maag bebas, PHQ-2, GAD-2; pencatatan berat badan mingguan |
 | Puasa | Tidak ada | Frekuensi makan tidak dinilai saat berpuasa |
 | Infeksi akut | Tidak ada | Penanda gejala baru/kontak sakit/makan di tempat baru mengubah teks alert |
 | Level tampilan | Modal untuk semua hasil | `NORMAL` = toast, `PERHATIAN_MANDIRI` = kartu ringkas, `PERLU_PERHATIAN` = modal |
@@ -85,7 +85,7 @@ Agar form tidak membebani pengguna dengan keluhan berkepanjangan, **episode** di
 | RF-07 | Nyeri perut hebat dan mendadak | URGENT |
 | RF-03 | Sulit menelan atau nyeri saat menelan | SEGERA |
 | RF-04 | Muntah berulang (diturunkan dari B1.5 = berulang, tidak dicentang terpisah) | SEGERA |
-| RF-05 | Berat badan turun tanpa sebab (> 5% dalam 6 bulan); dapat juga diturunkan dari data berat badan bulanan | SEGERA |
+| RF-05 | Berat badan turun tanpa sebab (> 5% dalam 6 bulan); dapat juga diturunkan dari data pencatatan berat badan | SEGERA |
 | RF-08 | Demam, mata/kulit kuning, atau diare berat | SEGERA |
 
 Keterbatasan yang diterima tim: cabang ini tidak muncul bila mahasiswa tidak memilih chip lambung (misalnya nyeri dada tanpa keluhan lambung). Mitigasi: disclaimer di setiap hasil dan halaman bantuan statis "Kapan harus segera ke IGD" (tidak mengganggu, tanpa pop-up).
@@ -119,9 +119,9 @@ Keterbatasan yang diterima tim: cabang ini tidak muncul bila mahasiswa tidak mem
 
 P4 pada v2.1 digantikan oleh C4. Data profil dienkripsi dan dapat diubah kapan saja.
 
-### 3.4 Check-in mingguan dan berat badan bulanan
+### 3.4 Check-in mingguan dan pencatatan berat badan mingguan
 
-Kartu di Beranda bila sudah ≥ 7 hari sejak check-in terakhir. Tidak memblokir, tidak berupa modal, dan dapat ditunda 3 hari. Hari dengan keluhan dalam seminggu **tidak ditanyakan**, melainkan diturunkan dari log harian.
+Kartu check-in di Beranda muncul bila sudah ≥ 7 hari sejak check-in terakhir. Kartu pencatatan berat badan muncul bila sudah ≥ 7 hari sejak pencatatan terakhir. Jika belum pernah ada pencatatan, waktu pembuatan akun menjadi acuan awal. Keduanya tidak memblokir log harian dan tidak berupa modal; check-in dapat ditunda 3 hari. Hari dengan keluhan dalam seminggu **tidak ditanyakan**, melainkan diturunkan dari log harian.
 
 | Kode | Pertanyaan | Pilihan | Peran |
 | --- | --- | --- | --- |
@@ -130,7 +130,7 @@ Kartu di Beranda bila sudah ≥ 7 hari sejak check-in terakhir. Tidak memblokir,
 | K3 | Bila memakai: apakah keluhan membaik | Ya / Belum / Tidak | M-W2 |
 | K4 | PHQ-2 (2 butir, skor 0–3 per butir) | | Jalur konseling |
 | K5 | GAD-2 (2 butir, skor 0–3 per butir) | | Jalur konseling |
-| BB | Berat badan (opsional, bulanan) | Angka | Konteks dokter, RF-05 |
+| BB | Berat badan (opsional, minimal setiap 7 hari) | Angka | Konteks dokter, RF-05 |
 
 PHQ-2 dan GAD-2 tidak menyimpulkan kondisi jiwa. Skor PHQ-2 ≥ 3 atau GAD-2 ≥ 3 hanya menampilkan **kartu arahan ke layanan konseling kampus** dan masuk konteks dokter (bila disetujui). Tidak mengubah level. Gunakan versi bahasa Indonesia yang tervalidasi dan pastikan rujukan konseling nyata tersedia sebelum fitur dinyalakan. Berat badan: tanpa target, tanpa pujian penurunan, dan tidak menampilkan kategori IMT. Penurunan ≥ 5% terhadap entri terawal dalam 180 hari memicu RF-05.
 

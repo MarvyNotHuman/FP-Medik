@@ -62,7 +62,7 @@ Audit terakhir pada 15 Desember 2026 menggunakan PHP 8.4.28:
 
 Angka audit Fase 9 berasal dari worktree lokal per 15 Desember 2026; perubahan audit CBR belum masuk ke `main` (`8834652`) dan konfigurasi CDS aktif di database belum diverifikasi. Jangan menganggap perilaku CBR terbaru sudah tersedia di `main` atau mengaktifkannya untuk keputusan klinis.
 
-Check-in mingguan, berat badan bulanan, dan konfigurasi CDS berversi tersedia. Matcher CBR dasar tersedia, tetapi pengamanan Fase 9 masih menunggu masuk `main`; seed 30 kasus sintetis hanya untuk demo eksplisit dan bukan validasi klinis. Fitur P2 yang belum tersedia: templat balasan cepat dokter (DR-04), profil dokter (DR-08), dan pencadangan admin (AD-05).
+Check-in mingguan, pencatatan berat badan mingguan, dan konfigurasi CDS berversi tersedia. Form berat badan tersedia setiap 7 hari sejak pencatatan terakhir; untuk pencatatan pertama, waktu pembuatan akun menjadi acuan. Matcher CBR dasar tersedia, tetapi pengamanan Fase 9 masih menunggu masuk `main`; seed 30 kasus sintetis hanya untuk demo eksplisit dan bukan validasi klinis. Fitur P2 yang belum tersedia: templat balasan cepat dokter (DR-04), profil dokter (DR-08), dan pencadangan admin (AD-05).
 
 ## Dokumentasi
 
