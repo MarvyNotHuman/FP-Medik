@@ -255,13 +255,26 @@ class AuthTest extends TestCase
             'p3_nsaid_usage' => 'Tidak',
             'consent_at' => $consentAt,
             'consent_clinical_at' => $clinicalConsentAt,
+            'c2_h_pylori_history' => ['history' => 'positif'],
+            'c4_comorbidities' => ['asma'],
         ]);
 
         $this->actingAs($student)
             ->get(route('student.profile'))
             ->assertOk()
+            ->assertSee("activeSection: 'bagian-akun'", false)
+            ->assertSee("x-show=\"activeSection === 'bagian-akun'\"", false)
+            ->assertSee("x-show=\"activeSection === 'bagian-risiko'\"", false)
+            ->assertSee("x-show=\"activeSection === 'bagian-klinis'\"", false)
+            ->assertSee("x-show=\"activeSection === 'bagian-keamanan'\"", false)
+            ->assertSee("x-show=\"activeSection === 'bagian-privasi'\"", false)
             ->assertSee('P7. Konsumsi alkohol')
-            ->assertSee('Pilih jawaban');
+            ->assertSee('Pilih jawaban')
+            ->assertSee('Edit Profil Faktor Risiko')
+            ->assertSee('Edit Profil Klinis')
+            ->assertSee('Pernah dites positif')
+            ->assertSee('Asma')
+            ->assertDontSee('<details open', false);
 
         $response = $this->put(route('student.profile.update'), [
             'p1_gastric_history' => 'Ya',
@@ -309,23 +322,27 @@ class AuthTest extends TestCase
             'consent_at' => now(),
         ]);
 
-        $response = $this->actingAs($student)->put(route('student.profile.update'), [
-            'p1_gastric_history' => 'Ya',
-            'p2_smoking' => 'Kadang',
-            'p3_nsaid_usage' => 'Rutin',
-            'p5_ulcer_history' => 'Tidak tahu',
-            'p7_alcohol_usage' => 'Rutin',
-        ]);
+        $response = $this->actingAs($student)
+            ->from(route('student.profile'))
+            ->followingRedirects()
+            ->put(route('student.profile.update'), [
+                'p1_gastric_history' => 'Ya',
+                'p2_smoking' => 'Kadang',
+                'p3_nsaid_usage' => 'Rutin',
+                'p5_ulcer_history' => 'Tidak tahu',
+                'p7_alcohol_usage' => 'Rutin',
+            ]);
 
-        $response->assertSessionHasErrors([
-            'p6_corticosteroid_usage' => 'Pilih pemakaian kortikosteroid.',
-            'consent' => 'Persetujuan pemrosesan data kesehatan wajib dicentang.',
-        ]);
+        $response->assertSee('Pilih pemakaian kortikosteroid.')
+            ->assertSee('Persetujuan pemrosesan data kesehatan wajib dicentang.')
+            ->assertSee("activeSection: 'bagian-risiko'", false);
+
         $this->assertDatabaseHas('user_profiles', [
             'id' => $profile->id,
             'p1_gastric_history' => 'Tidak',
             'p6_corticosteroid_usage' => 'Tidak',
         ]);
+
     }
 
     public function test_clinical_profile_fields_are_encrypted_and_decrypted(): void
