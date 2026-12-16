@@ -16,6 +16,7 @@ class CdsCase extends Model
         'status',
         'features',
         'outcome',
+        'doctor_diagnosis',
         'expert_label',
         'validated_by',
         'rules_version',
@@ -33,4 +34,3 @@ class CdsCase extends Model
         return $this->belongsTo(User::class, 'validated_by');
     }
 }
-

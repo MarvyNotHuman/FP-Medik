@@ -11,6 +11,7 @@ use App\Models\MedicalRecord;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 
 class PatientController extends Controller
 {
@@ -76,8 +77,9 @@ class PatientController extends Controller
                 ->orderByDesc('requested_at')
                 ->get();
 
-            $hasDataConsent = $patientTickets->contains(fn ($t) => (bool) $t->consent_share_data);
-            $hasProfileConsent = $patientTickets->contains(fn ($t) => (bool) $t->consent_share_profile);
+            $latestTicket = $patientTickets->first();
+            $hasDataConsent = (bool) ($latestTicket?->consent_share_data ?? false);
+            $hasProfileConsent = (bool) ($latestTicket?->consent_share_profile ?? false);
 
             $medicalRecords = MedicalRecord::query()
                 ->with('ticket:id,ticket_number,closed_at')
@@ -142,7 +144,7 @@ class PatientController extends Controller
         $map = fn ($val) => match (true) {
             is_null($val) || $val === '' || $val === [] => null,
             is_bool($val) => $val ? 'Ya' : 'Tidak',
-            is_array($val) => implode(', ', array_filter(array_map('strval', \Illuminate\Support\Arr::flatten($val)))),
+            is_array($val) => implode(', ', array_filter(array_map('strval', Arr::flatten($val)))),
             default => ucfirst(str_replace('_', ' ', (string) $val)),
         };
 

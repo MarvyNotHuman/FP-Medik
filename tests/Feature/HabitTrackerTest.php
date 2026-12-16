@@ -57,6 +57,39 @@ class HabitTrackerTest extends TestCase
         $response->assertSee('Skrining awal, bukan diagnosis medis.');
     }
 
+    public function test_home_escapes_stored_evaluation_content_before_embedding_it_in_javascript(): void
+    {
+        $log = HabitLog::create([
+            'user_id' => $this->student->id,
+            'date' => Carbon::today(),
+            'sleep_hours' => 7,
+            'meal_freq' => 3,
+            'food_categories' => ['Netral'],
+            'late_eating_hours' => 3,
+            'stress_level' => 2,
+            'complaints' => ['tidak_ada'],
+            'freshness' => 4,
+        ]);
+        CdsEvaluation::create([
+            'habit_log_id' => $log->id,
+            'user_id' => $this->student->id,
+            'date' => Carbon::today(),
+            'final_level' => 'NORMAL',
+            'fatigue_score' => 0,
+            'fatigue_level' => 'NORMAL',
+            'gastric_score' => 0,
+            'gastric_level' => 'NORMAL',
+            'reasons' => ['</script><script>alert("xss")</script>'],
+            'safety' => ['triggered' => false, 'urgency' => null, 'red_flags' => []],
+            'rules_version' => '2.2.0',
+        ]);
+
+        $this->actingAs($this->student)
+            ->get(route('student.home'))
+            ->assertOk()
+            ->assertDontSee('</script><script>alert("xss")</script>', false);
+    }
+
     public function test_student_can_view_static_safety_help_page(): void
     {
         $response = $this->actingAs($this->student)->get(route('student.help'));
@@ -101,11 +134,11 @@ class HabitTrackerTest extends TestCase
         $response->assertJsonPath('evaluation.ui.toast', true);
         $response->assertJsonPath('evaluation.ui.card', false);
 
-        $this->assertDatabaseHas('habit_logs', [
-            'user_id' => $this->student->id,
-            'date' => Carbon::today()->toDateString(),
-            'sleep_hours' => 7.5,
-        ]);
+        $this->assertTrue(HabitLog::query()
+            ->where('user_id', $this->student->id)
+            ->whereDate('date', Carbon::today())
+            ->where('sleep_hours', 7.5)
+            ->exists());
 
         $this->assertDatabaseHas('cds_evaluations', [
             'user_id' => $this->student->id,
@@ -379,6 +412,41 @@ class HabitTrackerTest extends TestCase
             'user_id' => $this->student->id,
             'started_on' => '2026-12-06',
             'duration_band' => '<1 minggu',
+        ]);
+    }
+
+    public function test_two_symptom_free_days_start_a_new_episode(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-01 12:00:00'));
+        $initialPayload = array_merge($this->riskPayload(), [
+            'complaints' => ['perih'],
+            'severity' => 2,
+            'duration_band' => '1-2 minggu',
+            'complaint_detail' => ['muntah' => 'tidak'],
+        ]);
+        $this->actingAs($this->student)->postJson(
+            route('student.habit-logs.store'),
+            $initialPayload
+        )->assertOk();
+
+        $this->travelTo(Carbon::parse('2026-12-04 12:00:00'));
+        $followUpPayload = array_merge($this->riskPayload(), [
+            'complaints' => ['perih'],
+            'severity' => 2,
+            'complaint_detail' => ['muntah' => 'tidak'],
+        ]);
+        unset($followUpPayload['duration_band']);
+
+        $this->actingAs($this->student)->postJson(
+            route('student.habit-logs.store'),
+            $followUpPayload
+        )->assertUnprocessable()
+            ->assertJsonValidationErrors('duration_band');
+
+        $this->assertDatabaseCount('complaint_episodes', 1);
+        $this->assertDatabaseMissing('habit_logs', [
+            'user_id' => $this->student->id,
+            'date' => '2026-12-04',
         ]);
     }
 

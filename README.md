@@ -1,122 +1,72 @@
 # CampusWell
 
-CampusWell adalah aplikasi web untuk membantu mahasiswa memantau kebiasaan sehat, melakukan skrining risiko awal, dan terhubung dengan dokter klinik kampus.
-
-> Hasil skrining hanya merupakan indikasi awal dan bukan pengganti diagnosis atau konsultasi dokter.
-
-## Fitur
-
-- Registrasi mahasiswa, verifikasi NIM, dan autentikasi berbasis peran (mahasiswa, dokter, dan administrator).
-- Pencatatan kebiasaan sehat harian dan riwayatnya.
-- Skrining risiko kelelahan dan gangguan lambung menggunakan aturan CDS, termasuk peringatan tanda bahaya.
-- Permintaan konsultasi dan chat teks antara mahasiswa dan dokter klinik.
-- Pengelolaan status serta jadwal dokter.
-- Panel administrator untuk mengelola akun, konfigurasi CDS, dan log audit.
+CampusWell adalah aplikasi web berbahasa Indonesia untuk pencatatan kebiasaan sehat mahasiswa, skrining risiko berbasis aturan, dan konsultasi teks dengan dokter klinik kampus. Hasil skrining bukan diagnosis medis.
 
 ## Teknologi
 
-- PHP 8.3 atau lebih baru dan Laravel 13.
-- MySQL.
-- Blade, Alpine.js, Tailwind CSS 4, dan Vite.
-- Node.js dan npm untuk dependensi serta aset frontend.
+- PHP 8.4 dan Laravel 12
+- Blade, Alpine.js, dan Tailwind CSS 4
+- MySQL untuk aplikasi produksi
+- SQLite in-memory untuk pengujian otomatis
+- PHPUnit dan Vite
 
-## Menjalankan Secara Lokal dengan Laragon (Windows)
+## Persyaratan
 
-### Persyaratan
+- PHP 8.4 (minimum; PHP 8.5+ belum menjadi target pengujian)
+- Ekstensi PHP `mbstring`, `openssl`, `pdo_mysql`, dan `pdo_sqlite`
+- Composer
+- Node.js dan npm
+- MySQL untuk lingkungan lokal atau produksi
 
-- Laragon dengan PHP 8.3+ dan MySQL.
-- Composer.
-- Node.js dan npm.
+## Menjalankan lokal
 
-### Instalasi
+1. Salin `.env.example` menjadi `.env`.
+2. Atur koneksi MySQL pada `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`.
+3. Pasang dependensi dan siapkan aplikasi:
 
-1. Buka Laragon dan jalankan MySQL.
-2. Buat database MySQL bernama `campuswell` (misalnya melalui HeidiSQL/phpMyAdmin dari Laragon).
-3. Buka Laragon Terminal (CMD) dan masuk ke folder proyek:
-
-   ```cmd
-   cd /d E:\laragon\www\campuswell
-   ```
-
-4. Pasang dependensi PHP dan JavaScript:
-
-   ```cmd
+   ```powershell
    composer install
-   npm.cmd install
-   ```
-
-5. Jika file `.env` belum ada, salin file contoh dan sesuaikan konfigurasi database:
-
-   ```cmd
-   if not exist .env copy .env.example .env
-   ```
-
-   Pastikan nilai `DB_CONNECTION=mysql`, `DB_DATABASE=campuswell`, `DB_USERNAME`, dan `DB_PASSWORD` di `.env` sesuai dengan pengaturan Laragon. File contoh menggunakan pengguna `root` tanpa kata sandi.
-
-6. Buat application key, tabel database, dan data demo:
-
-   ```cmd
    php artisan key:generate
    php artisan migrate --seed
+   npm install
+   npm run build
    ```
 
-7. Tambahkan skenario demo skrining CDS (normal, perhatian mandiri, risiko kelelahan, dan tanda bahaya):
+4. Jalankan aplikasi dan aset pada terminal terpisah:
 
-   ```cmd
-   php artisan db:seed --class=CdsDemoSeeder
+   ```powershell
+   php artisan serve
+   npm run dev
    ```
 
-### Menjalankan aplikasi
+## Pengujian
 
-Buka dua jendela Laragon Terminal di folder proyek.
-
-Di terminal pertama, jalankan server Laravel:
-
-```cmd
-php artisan serve
-```
-
-Di terminal kedua, jalankan Vite:
-
-```cmd
-npm.cmd run dev
-```
-
-Buka [http://127.0.0.1:8000](http://127.0.0.1:8000) di browser.
-
-## Akun Demo
-
-Perintah `php artisan migrate --seed` membuat akun demo lokal berikut. Kata sandi semua akun adalah `password`.
-
-| Peran | Email |
-| --- | --- |
-| Administrator | `admin@campuswell.ac.id` |
-| Dokter | `dr.sarah@campuswell.ac.id` |
-| Dokter | `dr.budi@campuswell.ac.id` |
-| Mahasiswa terverifikasi | `ahmad.fauzi@student.ac.id` |
-
-Akun ini hanya untuk demo lokal. Jangan gunakan di lingkungan produksi.
-
-Skenario CDS memakai data sintetis. Jalankan `php artisan db:seed --class=CdsDemoSeeder` untuk membuat akun mahasiswa berikut; kata sandi semua akun adalah `password`.
-
-| Skenario | Email |
-| --- | --- |
-| Normal | `demo.normal@student.ac.id` |
-| Perhatian mandiri | `demo.mandiri@student.ac.id` |
-| Risiko kelelahan | `demo.fatigue@student.ac.id` |
-| Tindak lanjut keluhan lambung | `demo.followup@student.ac.id` |
-| Tanda bahaya (SEGERA) | `demo.safety@student.ac.id` |
-
-## Pengujian dan Build Aset
-
-Jalankan pengujian dengan:
-
-```cmd
+```powershell
 php artisan test
+vendor/bin/pint --dirty --format agent
+npm run build
+composer validate
 ```
 
-Build aset frontend untuk produksi dengan:
+Pengujian otomatis menggunakan database SQLite in-memory dan tidak memerlukan server MySQL. Pastikan perintah `php` menunjuk ke PHP 8.4.x.
 
-```cmd
-npm.cmd run build
-```
+## Verifikasi kualitas
+
+Audit terakhir pada 15 Desember 2026 menggunakan PHP 8.4.28:
+
+- 100 tes PHPUnit dan 850 assertion lulus pada verifikasi setelah audit Fase 9.
+- Pint, build Vite, validasi Composer, dan audit dependensi lulus.
+- 61 route aplikasi dapat dimuat; 58 route bernama dan semuanya unik.
+- Pemeriksaan browser desktop/mobile pada halaman login, mahasiswa, dokter, dan admin tidak menemukan galat konsol baru.
+- Tabel status implementasi dan konfigurasi CDS diselaraskan dengan kode aktual.
+
+Angka audit Fase 9 berasal dari worktree lokal per 15 Desember 2026; perubahan audit CBR belum masuk ke `main` (`8834652`) dan konfigurasi CDS aktif di database belum diverifikasi. Jangan menganggap perilaku CBR terbaru sudah tersedia di `main` atau mengaktifkannya untuk keputusan klinis.
+
+Check-in mingguan, berat badan bulanan, dan konfigurasi CDS berversi tersedia. Matcher CBR dasar tersedia, tetapi pengamanan Fase 9 masih menunggu masuk `main`; seed 30 kasus sintetis hanya untuk demo eksplisit dan bukan validasi klinis. Fitur P2 yang belum tersedia: templat balasan cepat dokter (DR-04), profil dokter (DR-08), dan pencadangan admin (AD-05).
+
+## Dokumentasi
+
+- [Spesifikasi kebutuhan](Software_Requirements_Specification_SRS_CampusWell_v0_2.md)
+- [Spesifikasi CDS v2.2](Spesifikasi_CDS_CampusWell_v2_2.md)
+- [Desain UI](DesainUI.md)
+- [Urutan pengerjaan](UrutanPengerjaan.md)

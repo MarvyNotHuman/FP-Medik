@@ -5,7 +5,7 @@ Panduan desain antarmuka untuk platform CampusWell (Habit Tracker + CDSS + Telem
 - **Mode tampilan:** Light mode saja (MVP)
 - **Bahasa antarmuka:** Indonesia
 - **Status dokumen:** v2.0 (penyelarasan antarmuka dengan Spesifikasi CDS v2.2, final 9 Desember 2026).
-- **Acuan normatif:** Spesifikasi CDS v2.2; SRS v0.2 untuk prioritas dan alur sistem. Hasil CDS adalah skrining awal, bukan diagnosis.
+- **Acuan normatif:** Spesifikasi CDS v2.2; SRS v0.7 untuk prioritas dan alur sistem. Hasil CDS adalah skrining awal, bukan diagnosis.
 
 ---
 
@@ -533,7 +533,7 @@ resources/views/
 
 ## 12. Urutan Pengerjaan UI (usulan)
 
-1. Siapkan `tailwind.config.js`, font, dan layout (`student`, `staff`, `guest`); layout `student` dengan `x-student-nav` tiga bentuk dan `x-page-grid` langsung dibuat responsif sejak awal.
+1. Siapkan tema CSS-first Tailwind 4 di `resources/css/app.css`, font, dan layout (`student`, `staff`, `guest`); layout `student` dengan `x-student-nav` tiga bentuk dan `x-page-grid` langsung dibuat responsif sejak awal.
 2. Bangun komponen dasar: card, button, badge-status, alert-cds, slider, segmented, chip.
 3. Halaman mahasiswa inti: Beranda → Modal Habit Tracker (M-04) → toast Normal / kartu Perhatian Mandiri / modal Perlu Perhatian (M-05) → Riwayat. Bangun layar keselamatan penuh dan bantuan statis sebagai jalur terpisah. Setiap halaman dicek di tiga kelas layar sebelum lanjut.
 4. Tambahkan kartu check-in mingguan di Beranda dan alurnya tanpa modal.
@@ -546,9 +546,17 @@ resources/views/
 
 ## 13. Hal Terbuka
 
-- Isi pesan edukasi `PERHATIAN_MANDIRI`, disclaimer klinis, dan `safety_texts` (nomor klinik kampus dan nomor darurat) harus diputuskan sebelum fitur terkait dinyalakan.
+- Nomor klinik dan darurat sudah diisi untuk lingkungan demo; verifikasi kembali sebelum rilis ke fasilitas sebenarnya. Isi edukasi `PERHATIAN_MANDIRI` dan disclaimer klinis tetap perlu ditinjau sebelum fitur terkait dinyalakan.
 - Rujukan layanan konseling nyata harus tersedia sebelum kartu PHQ-2/GAD-2 diaktifkan.
 - Ambang dan teks alert berasal dari konfigurasi CDS berversi, bukan ditulis permanen di view.
 - Tidak ada panggilan video/suara pada MVP; tombol serupa tidak ditampilkan.
 - Logo, ilustrasi, dan foto dokter belum ditentukan (gunakan inisial sebagai pengganti). Panel kiri login (≥ `lg`) sementara memakai blok `sage` + ikon.
 - Rail ikon pada layar menengah perlu dicoba di tablet nyata; bila terasa sempit, alternatifnya top tab bar.
+
+## 14. Hasil Pemeriksaan Responsif 15 Desember 2026
+
+- Login, Beranda mahasiswa, form Habit Tracker, Dashboard dokter, Dashboard admin, dan drawer navigasi admin diperiksa pada lebar desktop dan 390 px.
+- Navigasi mobile, drawer staf, kartu ringkasan, form modal, dan tombol aksi tetap dapat diakses tanpa galat konsol baru.
+- Ikon yang tidak tersedia pada bundle Lucide diganti dengan ikon yang terverifikasi agar tidak menampilkan placeholder kosong.
+- Kartu check-in mingguan, berat badan bulanan, arahan konseling, dan konfigurasi CDS ditampilkan pada layout responsif mahasiswa/admin.
+- Bukti yang dicatat di atas belum mencakup setiap kriteria aksesibilitas bagian 9 atau seluruh matriks ukuran bagian 2.2; khususnya 320 px, zoom 200%, keyboard-only, dan screen reader belum memiliki hasil terperinci.

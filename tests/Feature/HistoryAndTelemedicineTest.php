@@ -148,6 +148,13 @@ class HistoryAndTelemedicineTest extends TestCase
             ->assertJsonPath('success', true);
 
         $this->actingAs($student)
+            ->postJson(route('student.consultations.messages.store', $ticket), [
+                'message' => '   ',
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('message');
+
+        $this->actingAs($student)
             ->getJson(route('student.consultations.messages', $ticket))
             ->assertOk()
             ->assertJsonCount(1, 'messages');
@@ -197,5 +204,9 @@ class HistoryAndTelemedicineTest extends TestCase
             ->assertOk()
             ->assertJson(['status' => 'expired']);
         $this->assertSame('expired', $stale->fresh()->status);
+
+        $this->actingAs($otherStudent)
+            ->get(route('student.consultations.waiting', $stale))
+            ->assertRedirect(route('student.consultation'));
     }
 }

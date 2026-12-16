@@ -4,9 +4,13 @@ namespace App\Http\Controllers\Doctor;
 
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
+use App\Models\CdsCase;
 use App\Models\ChatMessage;
 use App\Models\ConsultTicket;
+use App\Models\HabitLog;
 use App\Models\MedicalRecord;
+use App\Services\CbrMatcherService;
+use App\Services\CdsEvaluatorService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -50,12 +54,12 @@ class ConsultationController extends Controller
         $doctorUser = $request->user();
         abort_unless($ticket->doctor_id === $doctorUser->id, 403);
 
-        if ($ticket->status === 'closed') {
+        if (! in_array($ticket->status, ['accepted', 'active'], true)) {
             if ($request->expectsJson()) {
-                return response()->json(['message' => 'Sesi konsultasi sudah ditutup.'], 422);
+                return response()->json(['message' => 'Sesi konsultasi belum aktif.'], 422);
             }
 
-            return back()->with('error', 'Sesi konsultasi sudah ditutup.');
+            return back()->with('error', 'Sesi konsultasi belum aktif.');
         }
 
         $validated = $request->validate([
@@ -64,17 +68,25 @@ class ConsultationController extends Controller
             'message.required' => 'Pesan tidak boleh kosong.',
         ]);
 
-        if ($ticket->status === 'accepted') {
-            $ticket->update(['status' => 'active']);
-        }
+        $chatMessage = DB::transaction(function () use ($ticket, $doctorUser, $validated): ChatMessage {
+            $lockedTicket = ConsultTicket::query()
+                ->whereKey($ticket->id)
+                ->whereIn('status', ['accepted', 'active'])
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        $chatMessage = ChatMessage::create([
-            'ticket_id' => $ticket->id,
-            'sender_id' => $doctorUser->id,
-            'message' => trim($validated['message']),
-            'is_read' => false,
-            'created_at' => now(),
-        ]);
+            if ($lockedTicket->status === 'accepted') {
+                $lockedTicket->update(['status' => 'active']);
+            }
+
+            return ChatMessage::create([
+                'ticket_id' => $lockedTicket->id,
+                'sender_id' => $doctorUser->id,
+                'message' => trim($validated['message']),
+                'is_read' => false,
+                'created_at' => now(),
+            ]);
+        });
 
         if ($request->expectsJson()) {
             return response()->json([
@@ -91,15 +103,19 @@ class ConsultationController extends Controller
         return redirect()->route('doctor.consultation.show', $ticket);
     }
 
-    public function closeSession(Request $request, ConsultTicket $ticket): RedirectResponse
-    {
+    public function closeSession(
+        Request $request,
+        ConsultTicket $ticket,
+        CbrMatcherService $cbrMatcher,
+        CdsEvaluatorService $evaluator
+    ): RedirectResponse {
         $doctorUser = $request->user();
         abort_unless($ticket->doctor_id === $doctorUser->id, 403);
 
-        if ($ticket->status === 'closed') {
+        if ($ticket->status !== 'active') {
             return redirect()
                 ->route('doctor.consultation.show', $ticket)
-                ->with('error', 'Sesi ini sudah ditutup sebelumnya.');
+                ->with('error', 'Sesi ini belum aktif atau sudah ditutup.');
         }
 
         $validated = $request->validate([
@@ -126,43 +142,74 @@ class ConsultationController extends Controller
             'rujuk_klinik' => 'Rujuk ke Klinik / Pemeriksaan Langsung',
         };
 
-        $formattedNotes = "Diagnosis Akhir: {$finalDiagnosis}\n\nCatatan Medis:\n" . trim($validated['clinical_notes']);
+        $formattedNotes = "Diagnosis Akhir: {$finalDiagnosis}\n\nCatatan Medis:\n".trim($validated['clinical_notes']);
         $formattedRecommendations = "Tindak Lanjut: {$recLabel}"
-            . (! empty($validated['follow_up_date']) ? " (Jadwal Kontrol: {$validated['follow_up_date']})" : '')
-            . "\n" . trim($validated['recommendation_notes']);
+            .(! empty($validated['follow_up_date']) ? " (Jadwal Kontrol: {$validated['follow_up_date']})" : '')
+            ."\n".trim($validated['recommendation_notes']);
 
-        DB::transaction(function () use ($ticket, $doctorUser, $validated, $finalDiagnosis, $recLabel, $formattedNotes, $formattedRecommendations, $request) {
+        DB::transaction(function () use ($ticket, $doctorUser, $validated, $finalDiagnosis, $recLabel, $formattedNotes, $formattedRecommendations, $request, $cbrMatcher, $evaluator) {
+            $lockedTicket = ConsultTicket::query()
+                ->whereKey($ticket->id)
+                ->where('status', 'active')
+                ->lockForUpdate()
+                ->firstOrFail();
+
             MedicalRecord::updateOrCreate(
-                ['ticket_id' => $ticket->id],
+                ['ticket_id' => $lockedTicket->id],
                 [
                     'doctor_id' => $doctorUser->id,
-                    'student_id' => $ticket->student_id,
+                    'student_id' => $lockedTicket->student_id,
                     'clinical_notes' => $formattedNotes,
                     'recommendations' => $formattedRecommendations,
                     'learning_flag' => (bool) ($validated['learning_flag'] ?? false),
                 ]
             );
 
-            $ticket->update([
+            $lockedTicket->update([
                 'status' => 'closed',
                 'closed_at' => now(),
             ]);
 
             ChatMessage::create([
-                'ticket_id' => $ticket->id,
+                'ticket_id' => $lockedTicket->id,
                 'sender_id' => $doctorUser->id,
-                'message' => "[Sesi Ditutup Dokter]\nDiagnosis Akhir: {$finalDiagnosis}\nRekomendasi ({$recLabel}): " . trim($validated['recommendation_notes']),
+                'message' => "[Sesi Ditutup Dokter]\nDiagnosis Akhir: {$finalDiagnosis}\nRekomendasi ({$recLabel}): ".trim($validated['recommendation_notes']),
                 'is_read' => false,
                 'created_at' => now(),
             ]);
+
+            if ((bool) ($validated['learning_flag'] ?? false)) {
+                $timeline = HabitLog::query()
+                    ->where('user_id', $lockedTicket->student_id)
+                    ->orderByDesc('date')
+                    ->take(7)
+                    ->get()
+                    ->reverse()
+                    ->values()
+                    ->all();
+                $evaluation = $lockedTicket->evaluation()->first();
+
+                CdsCase::updateOrCreate(
+                    ['case_id' => 'CONS-'.$lockedTicket->ticket_number],
+                    [
+                        'source' => 'consultation',
+                        'status' => 'pending_review',
+                        'features' => $cbrMatcher->featureVector($timeline, $evaluator->cbrConfig()),
+                        'outcome' => $evaluation?->final_level ?? 'NORMAL',
+                        'doctor_diagnosis' => $finalDiagnosis,
+                        'validated_by' => null,
+                        'rules_version' => $evaluation?->rules_version ?? '2.2.0',
+                    ]
+                );
+            }
 
             AuditLog::create([
                 'actor_id' => $doctorUser->id,
                 'action' => 'SESSION_CLOSED_BY_DOCTOR',
                 'object_type' => 'consult_tickets',
-                'object_id' => $ticket->id,
+                'object_id' => $lockedTicket->id,
                 'details' => [
-                    'ticket_number' => $ticket->ticket_number,
+                    'ticket_number' => $lockedTicket->ticket_number,
                     'final_diagnosis' => $finalDiagnosis,
                     'recommendation_type' => $validated['recommendation_type'],
                     'follow_up_date' => $validated['follow_up_date'] ?? null,

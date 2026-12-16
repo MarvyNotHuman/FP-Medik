@@ -6,15 +6,19 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\ChatMessage;
 use App\Models\ConsultTicket;
+use App\Services\TicketLifecycleService;
+use Carbon\CarbonInterface;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class RequestController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, TicketLifecycleService $lifecycle): View
     {
         $doctorUser = $request->user();
+        $lifecycle->expireStaleTickets();
         $filter = $request->query('filter', 'all'); // all | risk | oldest
 
         $query = ConsultTicket::query()
@@ -78,7 +82,7 @@ class RequestController extends Controller
                     'requested_at' => $ticket->requested_at?->translatedFormat('d M Y, H:i') ?? '-',
                     'waiting_human' => $ticket->requested_at?->diffForHumans() ?? '-',
                     'expiry_label' => $expiresAt
-                        ? ($expiresAt->isPast() ? 'Kedaluwarsa' : 'Sisa ' . now()->diffForHumans($expiresAt, ['syntax' => \Carbon\CarbonInterface::DIFF_ABSOLUTE]))
+                        ? ($expiresAt->isPast() ? 'Kedaluwarsa' : 'Sisa '.now()->diffForHumans($expiresAt, ['syntax' => CarbonInterface::DIFF_ABSOLUTE]))
                         : 'Sampai jam praktik berikutnya',
                     'consent_share_data' => (bool) $ticket->consent_share_data,
                     'consent_share_profile' => (bool) $ticket->consent_share_profile,
@@ -107,33 +111,56 @@ class RequestController extends Controller
         ]);
     }
 
-    public function accept(Request $request, ConsultTicket $ticket): RedirectResponse
-    {
+    public function accept(
+        Request $request,
+        ConsultTicket $ticket,
+        TicketLifecycleService $lifecycle
+    ): RedirectResponse {
         abort_unless($ticket->doctor_id === $request->user()->id, 403);
 
-        if ($ticket->status !== 'requested') {
+        if ($lifecycle->expireTicket($ticket)) {
+            return redirect()
+                ->route('doctor.requests')
+                ->with('error', 'Permintaan konsultasi ini telah kedaluwarsa.');
+        }
+
+        $accepted = DB::transaction(function () use ($ticket, $request): bool {
+            $lockedTicket = ConsultTicket::query()
+                ->whereKey($ticket->id)
+                ->where('status', 'requested')
+                ->lockForUpdate()
+                ->first();
+
+            if ($lockedTicket === null) {
+                return false;
+            }
+
+            $lockedTicket->update([
+                'status' => 'accepted',
+                'accepted_at' => now(),
+            ]);
+
+            AuditLog::create([
+                'actor_id' => $request->user()->id,
+                'action' => 'TICKET_ACCEPTED_BY_DOCTOR',
+                'object_type' => 'consult_tickets',
+                'object_id' => $lockedTicket->id,
+                'details' => [
+                    'ticket_number' => $lockedTicket->ticket_number,
+                    'student_id' => $lockedTicket->student_id,
+                ],
+                'ip_address' => $request->ip(),
+                'created_at' => now(),
+            ]);
+
+            return true;
+        });
+
+        if (! $accepted) {
             return redirect()
                 ->route('doctor.requests')
                 ->with('error', 'Permintaan konsultasi ini sudah diproses atau tidak lagi aktif.');
         }
-
-        $ticket->update([
-            'status' => 'active',
-            'accepted_at' => now(),
-        ]);
-
-        AuditLog::create([
-            'actor_id' => $request->user()->id,
-            'action' => 'TICKET_ACCEPTED_BY_DOCTOR',
-            'object_type' => 'consult_tickets',
-            'object_id' => $ticket->id,
-            'details' => [
-                'ticket_number' => $ticket->ticket_number,
-                'student_id' => $ticket->student_id,
-            ],
-            'ip_address' => $request->ip(),
-            'created_at' => now(),
-        ]);
 
         return redirect()
             ->route('doctor.consultation.show', $ticket)
@@ -157,31 +184,52 @@ class RequestController extends Controller
             'reason.min' => 'Alasan penolakan minimal 5 karakter.',
         ]);
 
-        $ticket->update([
-            'status' => 'declined',
-            'closed_at' => now(),
-        ]);
+        $declined = DB::transaction(function () use ($ticket, $request, $validated): bool {
+            $lockedTicket = ConsultTicket::query()
+                ->whereKey($ticket->id)
+                ->where('status', 'requested')
+                ->lockForUpdate()
+                ->first();
 
-        ChatMessage::create([
-            'ticket_id' => $ticket->id,
-            'sender_id' => $request->user()->id,
-            'message' => '[Permintaan Dialihkan/Ditolak] Alasan: ' . trim($validated['reason']),
-            'is_read' => false,
-            'created_at' => now(),
-        ]);
+            if ($lockedTicket === null) {
+                return false;
+            }
 
-        AuditLog::create([
-            'actor_id' => $request->user()->id,
-            'action' => 'TICKET_DECLINED_BY_DOCTOR',
-            'object_type' => 'consult_tickets',
-            'object_id' => $ticket->id,
-            'details' => [
-                'ticket_number' => $ticket->ticket_number,
-                'reason' => trim($validated['reason']),
-            ],
-            'ip_address' => $request->ip(),
-            'created_at' => now(),
-        ]);
+            $lockedTicket->update([
+                'status' => 'declined',
+                'decline_reason' => trim($validated['reason']),
+                'closed_at' => now(),
+            ]);
+
+            ChatMessage::create([
+                'ticket_id' => $lockedTicket->id,
+                'sender_id' => $request->user()->id,
+                'message' => '[Permintaan Dialihkan/Ditolak] Alasan: '.trim($validated['reason']),
+                'is_read' => false,
+                'created_at' => now(),
+            ]);
+
+            AuditLog::create([
+                'actor_id' => $request->user()->id,
+                'action' => 'TICKET_DECLINED_BY_DOCTOR',
+                'object_type' => 'consult_tickets',
+                'object_id' => $lockedTicket->id,
+                'details' => [
+                    'ticket_number' => $lockedTicket->ticket_number,
+                    'reason' => trim($validated['reason']),
+                ],
+                'ip_address' => $request->ip(),
+                'created_at' => now(),
+            ]);
+
+            return true;
+        });
+
+        if (! $declined) {
+            return redirect()
+                ->route('doctor.requests')
+                ->with('error', 'Permintaan konsultasi ini tidak dapat ditolak.');
+        }
 
         return redirect()
             ->route('doctor.requests')

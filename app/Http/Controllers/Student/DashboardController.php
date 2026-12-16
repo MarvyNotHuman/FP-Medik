@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
 use App\Models\AlertState;
+use App\Models\BodyWeight;
 use App\Models\CdsEvaluation;
 use App\Models\Doctor;
 use App\Models\HabitLog;
+use App\Models\WeeklyCheckin;
 use App\Services\CdsEvaluatorService;
 use App\Services\ComplaintEpisodeService;
 use Carbon\Carbon;
@@ -62,6 +64,22 @@ class DashboardController extends Controller
             ->orderBy('date', 'desc')
             ->take(7)
             ->get();
+
+        $currentWeek = Carbon::today()->startOfWeek(Carbon::MONDAY);
+        $latestWeeklyCheckin = WeeklyCheckin::query()
+            ->where('user_id', $user->id)
+            ->latest('week_start')
+            ->first();
+        $weeklyCheckinSnoozedUntil = session('weekly_checkin_snooze_until');
+        $weeklyCheckinDue = ($latestWeeklyCheckin === null
+                || $latestWeeklyCheckin->week_start->lt($currentWeek))
+            && ($weeklyCheckinSnoozedUntil === null
+                || Carbon::parse($weeklyCheckinSnoozedUntil)->startOfDay()->lt(Carbon::today()));
+        $latestBodyWeight = BodyWeight::query()
+            ->where('user_id', $user->id)
+            ->latest('recorded_on')
+            ->first();
+        $counselingReferral = (bool) session('counseling_referral', false);
 
         // 3. Profil risiko
         $profile = $user->profile;
@@ -184,6 +202,10 @@ class DashboardController extends Controller
             'safetyTexts',
             'displayAlerts',
             'historyLogs',
+            'latestWeeklyCheckin',
+            'weeklyCheckinDue',
+            'latestBodyWeight',
+            'counselingReferral',
             'profile',
             'derived',
             'onlineDoctors'

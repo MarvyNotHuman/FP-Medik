@@ -4,14 +4,16 @@ namespace App\Http\Controllers\Doctor;
 
 use App\Http\Controllers\Controller;
 use App\Models\ConsultTicket;
+use App\Services\TicketLifecycleService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, TicketLifecycleService $lifecycle): View
     {
         $doctorUser = $request->user();
+        $lifecycle->expireStaleTickets();
         $doctorProfile = $doctorUser->doctorProfile;
 
         // 4 Kartu Ringkasan (D-02)

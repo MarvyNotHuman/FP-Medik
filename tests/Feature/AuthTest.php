@@ -29,6 +29,20 @@ class AuthTest extends TestCase
         $response->assertSee('Masuk Staf Klinik');
     }
 
+    public function test_authenticated_student_cannot_create_a_login_page_redirect_loop(): void
+    {
+        $student = User::factory()->create([
+            'role' => 'student',
+            'verification_status' => 'verified',
+        ]);
+
+        $this->actingAs($student)
+            ->followingRedirects()
+            ->get('/login/staff')
+            ->assertOk()
+            ->assertSee('Kesehatanmu hari ini');
+    }
+
     public function test_verified_student_can_login_and_redirects_to_home(): void
     {
         $student = User::factory()->create([
@@ -113,6 +127,59 @@ class AuthTest extends TestCase
             'password' => 'wrong-password',
         ]);
 
+        $this->assertGuest();
+    }
+
+    public function test_login_attempts_are_rate_limited_by_email_and_ip(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'limited@test.com',
+            'password' => bcrypt('password123'),
+        ]);
+
+        for ($attempt = 0; $attempt < 5; $attempt++) {
+            $this->post('/login', [
+                'email' => $user->email,
+                'password' => 'wrong-password',
+            ]);
+        }
+
+        $this->post('/login', [
+            'email' => $user->email,
+            'password' => 'wrong-password',
+        ])->assertStatus(429);
+
+        $this->assertGuest();
+    }
+
+    public function test_rejected_student_and_pending_doctor_cannot_login(): void
+    {
+        $student = User::factory()->create([
+            'email' => 'rejected@test.com',
+            'role' => 'student',
+            'verification_status' => 'rejected',
+            'password' => bcrypt('password123'),
+        ]);
+
+        $this->post('/login', [
+            'email' => $student->email,
+            'password' => 'password123',
+        ])
+            ->assertSessionHasErrors('email');
+        $this->assertGuest();
+
+        $doctor = User::factory()->create([
+            'email' => 'pending-doctor@test.com',
+            'role' => 'doctor',
+            'verification_status' => 'pending',
+            'password' => bcrypt('password123'),
+        ]);
+
+        $this->post('/login', [
+            'email' => $doctor->email,
+            'password' => 'password123',
+        ])
+            ->assertSessionHasErrors('email');
         $this->assertGuest();
     }
 

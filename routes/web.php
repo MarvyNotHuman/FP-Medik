@@ -1,25 +1,57 @@
 <?php
 
+use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\CdsRuleController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\SystemController;
+use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Doctor\CbrCaseController;
+use App\Http\Controllers\Doctor\ConsultationController;
+use App\Http\Controllers\Doctor\DashboardController as DoctorDashboardController;
+use App\Http\Controllers\Doctor\PatientController;
+use App\Http\Controllers\Doctor\RequestController;
 use App\Http\Controllers\Doctor\SafetyContextController;
+use App\Http\Controllers\Doctor\ScheduleController;
+use App\Http\Controllers\Student\BodyWeightController;
 use App\Http\Controllers\Student\ConsultationController as StudentConsultationController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
 use App\Http\Controllers\Student\HabitController as StudentHabitController;
 use App\Http\Controllers\Student\HistoryController as StudentHistoryController;
 use App\Http\Controllers\Student\ProfileController as StudentProfileController;
+use App\Http\Controllers\Student\WeeklyCheckinController;
 use App\Services\CdsEvaluatorService;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// Redirect root to login
-Route::get('/', function () {
+// Redirect root to login or the authenticated user's dashboard.
+Route::get('/', function (Request $request) {
+    $user = $request->user();
+
+    if ($user === null) {
+        return redirect()->route('login');
+    }
+
+    if ($user->isStudent()) {
+        return redirect()->route($user->isVerified() ? 'student.home' : 'verification.notice');
+    }
+
+    if ($user->isDoctor()) {
+        return redirect()->route('doctor.dashboard');
+    }
+
+    if ($user->isAdmin()) {
+        return redirect()->route('admin.dashboard');
+    }
+
     return redirect()->route('login');
 });
 
 // Authentication Routes (AUTH-01, AUTH-02, AUTH-03)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
 
     Route::get('/login/staff', [AuthController::class, 'showStaffLoginForm'])->name('login.staff');
 
@@ -40,6 +72,9 @@ Route::middleware(['auth'])->group(function () {
     Route::prefix('student')->name('student.')->middleware(['role:student', 'verified_student'])->group(function () {
         Route::get('/home', [StudentDashboardController::class, 'index'])->name('home');
         Route::post('/habit-logs', [StudentHabitController::class, 'store'])->name('habit-logs.store');
+        Route::post('/weekly-checkins', [WeeklyCheckinController::class, 'store'])->name('weekly-checkins.store');
+        Route::post('/weekly-checkins/snooze', [WeeklyCheckinController::class, 'snooze'])->name('weekly-checkins.snooze');
+        Route::post('/body-weights', [BodyWeightController::class, 'store'])->name('body-weights.store');
         Route::post('/alerts/dismiss', [StudentHabitController::class, 'dismissAlert'])->name('alerts.dismiss');
 
         Route::get('/help', function (CdsEvaluatorService $evaluator) {
@@ -85,82 +120,87 @@ Route::middleware(['auth'])->group(function () {
 
     // Doctor Routes (Protected by role:doctor)
     Route::prefix('doctor')->name('doctor.')->middleware(['role:doctor'])->group(function () {
-        Route::get('/dashboard', [\App\Http\Controllers\Doctor\DashboardController::class, 'index'])
+        Route::get('/dashboard', [DoctorDashboardController::class, 'index'])
             ->name('dashboard');
 
-        Route::get('/requests', [\App\Http\Controllers\Doctor\RequestController::class, 'index'])
+        Route::get('/requests', [RequestController::class, 'index'])
             ->name('requests');
-        Route::post('/requests/{ticket}/accept', [\App\Http\Controllers\Doctor\RequestController::class, 'accept'])
+        Route::post('/requests/{ticket}/accept', [RequestController::class, 'accept'])
             ->whereNumber('ticket')
             ->name('requests.accept');
-        Route::post('/requests/{ticket}/decline', [\App\Http\Controllers\Doctor\RequestController::class, 'decline'])
+        Route::post('/requests/{ticket}/decline', [RequestController::class, 'decline'])
             ->whereNumber('ticket')
             ->name('requests.decline');
 
-        Route::get('/consultation', [SafetyContextController::class, 'index'])->name('consultation');
-        Route::get('/consultation/{ticket}', [SafetyContextController::class, 'show'])
-            ->whereNumber('ticket')
-            ->name('consultation.show');
-
-        Route::get('/patients', [\App\Http\Controllers\Doctor\PatientController::class, 'index'])
+        Route::get('/patients', [PatientController::class, 'index'])
             ->name('patients');
-        Route::get('/patients/{student}', [\App\Http\Controllers\Doctor\PatientController::class, 'show'])
+        Route::get('/patients/{student}', [PatientController::class, 'show'])
             ->whereNumber('student')
             ->name('patients.show');
 
-        Route::get('/schedule', [\App\Http\Controllers\Doctor\ScheduleController::class, 'edit'])
+        Route::get('/schedule', [ScheduleController::class, 'edit'])
             ->name('schedule');
-        Route::put('/schedule', [\App\Http\Controllers\Doctor\ScheduleController::class, 'update'])
+        Route::put('/schedule', [ScheduleController::class, 'update'])
             ->name('schedule.update');
-        Route::post('/schedule/toggle-online', [\App\Http\Controllers\Doctor\ScheduleController::class, 'toggleOnline'])
+        Route::post('/schedule/toggle-online', [ScheduleController::class, 'toggleOnline'])
             ->name('schedule.toggle-online');
+
+        Route::get('/cbr-cases', [CbrCaseController::class, 'index'])->name('cbr-cases');
+        Route::post('/cbr-cases/{case}/approve', [CbrCaseController::class, 'approve'])
+            ->whereNumber('case')
+            ->name('cbr-cases.approve');
+        Route::post('/cbr-cases/{case}/reject', [CbrCaseController::class, 'reject'])
+            ->whereNumber('case')
+            ->name('cbr-cases.reject');
 
         Route::get('/consultation', [SafetyContextController::class, 'index'])->name('consultation');
         Route::get('/consultation/{ticket}', [SafetyContextController::class, 'show'])
             ->whereNumber('ticket')
             ->name('consultation.show');
-        Route::get('/consultation/{ticket}/messages', [\App\Http\Controllers\Doctor\ConsultationController::class, 'messages'])
+        Route::get('/consultation/{ticket}/messages', [ConsultationController::class, 'messages'])
             ->whereNumber('ticket')
             ->name('consultation.messages');
-        Route::post('/consultation/{ticket}/messages', [\App\Http\Controllers\Doctor\ConsultationController::class, 'sendMessage'])
+        Route::post('/consultation/{ticket}/messages', [ConsultationController::class, 'sendMessage'])
             ->whereNumber('ticket')
             ->name('consultation.messages.store');
-        Route::post('/consultation/{ticket}/close', [\App\Http\Controllers\Doctor\ConsultationController::class, 'closeSession'])
+        Route::post('/consultation/{ticket}/close', [ConsultationController::class, 'closeSession'])
             ->whereNumber('ticket')
             ->name('consultation.close');
     });
 
     // Admin Routes (Protected by role:admin)
     Route::prefix('admin')->name('admin.')->middleware(['role:admin'])->group(function () {
-        Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])
             ->name('dashboard');
 
-        Route::get('/users', [\App\Http\Controllers\Admin\UserManagementController::class, 'index'])
+        Route::get('/users', [UserManagementController::class, 'index'])
             ->name('users');
-        Route::post('/users/bulk-approve', [\App\Http\Controllers\Admin\UserManagementController::class, 'bulkApprove'])
+        Route::post('/users/bulk-approve', [UserManagementController::class, 'bulkApprove'])
             ->name('users.bulk-approve');
-        Route::post('/users/{user}/approve', [\App\Http\Controllers\Admin\UserManagementController::class, 'approve'])
+        Route::post('/users/{user}/approve', [UserManagementController::class, 'approve'])
             ->whereNumber('user')
             ->name('users.approve');
-        Route::post('/users/{user}/reject', [\App\Http\Controllers\Admin\UserManagementController::class, 'reject'])
+        Route::post('/users/{user}/reject', [UserManagementController::class, 'reject'])
             ->whereNumber('user')
             ->name('users.reject');
-        Route::post('/users/doctors', [\App\Http\Controllers\Admin\UserManagementController::class, 'storeDoctor'])
+        Route::post('/users/doctors', [UserManagementController::class, 'storeDoctor'])
             ->name('users.doctors.store');
 
-        Route::get('/cds-rules', [\App\Http\Controllers\Admin\CdsRuleController::class, 'index'])
+        Route::get('/cds-rules', [CdsRuleController::class, 'index'])
             ->name('cds-rules');
+        Route::post('/cds-rules', [CdsRuleController::class, 'update'])
+            ->name('cds-rules.update');
 
-        Route::get('/audit-log', [\App\Http\Controllers\Admin\AuditLogController::class, 'index'])
+        Route::get('/audit-log', [AuditLogController::class, 'index'])
             ->name('audit-log');
-        Route::get('/audit-log/export', [\App\Http\Controllers\Admin\AuditLogController::class, 'exportCsv'])
+        Route::get('/audit-log/export', [AuditLogController::class, 'exportCsv'])
             ->name('audit-log.export');
 
-        Route::get('/system', [\App\Http\Controllers\Admin\SystemController::class, 'index'])
+        Route::get('/system', [SystemController::class, 'index'])
             ->name('system');
-        Route::post('/system/clear-cache', [\App\Http\Controllers\Admin\SystemController::class, 'clearCache'])
+        Route::post('/system/clear-cache', [SystemController::class, 'clearCache'])
             ->name('system.clear-cache');
-        Route::post('/system/expire-tickets', [\App\Http\Controllers\Admin\SystemController::class, 'expireOverdueTickets'])
+        Route::post('/system/expire-tickets', [SystemController::class, 'expireOverdueTickets'])
             ->name('system.expire-tickets');
     });
 });

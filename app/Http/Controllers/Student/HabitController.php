@@ -11,6 +11,7 @@ use App\Models\ConsultTicket;
 use App\Models\HabitLog;
 use App\Models\User;
 use App\Services\AlertPolicyService;
+use App\Services\CbrMatcherService;
 use App\Services\CdsEvaluatorService;
 use App\Services\ComplaintEpisodeService;
 use Carbon\Carbon;
@@ -30,6 +31,7 @@ class HabitController extends Controller
         Request $request,
         CdsEvaluatorService $evaluator,
         AlertPolicyService $alertPolicy,
+        CbrMatcherService $cbrMatcher,
         ComplaintEpisodeService $episodeService
     ): JsonResponse {
         $habitInputOptions = $evaluator->habitInputOptions();
@@ -274,8 +276,9 @@ class HabitController extends Controller
         // Ambil riwayat 7 hari sebelumnya
         $historyLogs = HabitLog::where('user_id', $user->id)
             ->where('date', '<', $todayDate)
+            ->whereDate('date', '>=', $today->copy()->subDays(6)->toDateString())
             ->orderBy('date', 'desc')
-            ->take(7)
+            ->take(6)
             ->get();
 
         // Profil risiko
@@ -286,6 +289,13 @@ class HabitController extends Controller
             array_merge($validated, ['date' => $todayDate]),
             $historyLogs->all(),
             $profile
+        );
+        $evaluationResult = $cbrMatcher->evaluate(
+            $evaluationResult,
+            array_merge(array_reverse($historyLogs->take(6)->all()), [
+                array_merge($validated, ['date' => $todayDate]),
+            ]),
+            $evaluator->cbrConfig()
         );
 
         $habitLog = null;
