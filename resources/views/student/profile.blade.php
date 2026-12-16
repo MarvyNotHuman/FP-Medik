@@ -1,7 +1,43 @@
 <x-layouts.student>
     <x-slot:title>Profil Saya - CampusWell</x-slot:title>
 
-    <div class="max-w-[960px] mx-auto space-y-5">
+    @php
+        $riskProfileErrorFields = [
+            'p1_gastric_history',
+            'p2_smoking',
+            'p3_nsaid_usage',
+            'p5_ulcer_history',
+            'p6_corticosteroid_usage',
+            'p7_alcohol_usage',
+            'consent',
+        ];
+        $clinicalErrors = collect($errors->getMessages())
+            ->filter(fn ($messages, $field) => preg_match('/^c[2-9][_.]/', $field) === 1
+                || in_array($field, ['height_cm', 'weight_kg', 'clinical_consent'], true))
+            ->flatten();
+        $passwordErrorFields = ['current_password', 'password', 'password_confirmation'];
+        $initialProfileSection = match (true) {
+            $errors->hasAny($riskProfileErrorFields) => 'bagian-risiko',
+            $clinicalErrors->isNotEmpty() => 'bagian-klinis',
+            $errors->hasAny($passwordErrorFields) => 'bagian-keamanan',
+            default => 'bagian-akun',
+        };
+    @endphp
+
+    <div
+        x-data="{
+            activeSection: '{{ $initialProfileSection }}',
+            selectSectionFromHash() {
+                const sectionId = window.location.hash.slice(1);
+                if (['bagian-akun', 'bagian-risiko', 'bagian-klinis', 'bagian-keamanan', 'bagian-privasi'].includes(sectionId)) {
+                    this.activeSection = sectionId;
+                }
+            }
+        }"
+        x-init="selectSectionFromHash()"
+        @hashchange.window="selectSectionFromHash()"
+        class="max-w-[960px] mx-auto space-y-5"
+    >
         <div>
             <h1 class="text-[28px] leading-[34px] md:text-[30px] md:leading-[38px] lg:text-[32px] lg:leading-[40px] font-semibold text-ink tracking-tight">Profil &amp; Pengaturan</h1>
             <p class="text-xs md:text-sm text-ink-mute mt-0.5">Informasi akun dan profil faktor risiko kesehatan.</p>
@@ -11,23 +47,63 @@
             {{-- Navigasi Bagian (>= md: 240px di kiri; < md: chip navigasi horizontal ringkas) --}}
             <aside class="w-full md:w-[240px] shrink-0 md:sticky md:top-24">
                 <nav aria-label="Navigasi bagian profil" class="flex md:flex-col gap-1.5 overflow-x-auto pb-1 md:pb-0 md:bg-surface md:rounded-card md:border md:border-line md:p-2.5 md:shadow-card">
-                    <a href="#bagian-akun" class="shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full md:rounded-control bg-surface md:bg-transparent border border-line md:border-0 text-xs font-semibold text-ink hover:bg-surface-soft transition-colors">
+                    <a
+                        id="nav-bagian-akun"
+                        href="#bagian-akun"
+                        aria-controls="bagian-akun"
+                        :aria-current="activeSection === 'bagian-akun' ? 'page' : null"
+                        @click="activeSection = 'bagian-akun'"
+                        :class="activeSection === 'bagian-akun' ? 'bg-sage/40 md:bg-sage/40 text-ink' : 'hover:bg-surface-soft text-ink-mute'"
+                        class="shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full md:rounded-control border border-line md:border-0 text-xs font-semibold transition-colors"
+                    >
                         <i data-lucide="user" class="w-4 h-4 text-ink-soft" aria-hidden="true"></i>
                         <span>Akun Mahasiswa</span>
                     </a>
-                    <a href="#bagian-risiko" class="shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full md:rounded-control bg-surface md:bg-transparent border border-line md:border-0 text-xs font-semibold text-ink hover:bg-surface-soft transition-colors">
+                    <a
+                        id="nav-bagian-risiko"
+                        href="#bagian-risiko"
+                        aria-controls="bagian-risiko"
+                        :aria-current="activeSection === 'bagian-risiko' ? 'page' : null"
+                        @click="activeSection = 'bagian-risiko'"
+                        :class="activeSection === 'bagian-risiko' ? 'bg-sage/40 md:bg-sage/40 text-ink' : 'hover:bg-surface-soft text-ink-mute'"
+                        class="shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full md:rounded-control border border-line md:border-0 text-xs font-semibold transition-colors"
+                    >
                         <i data-lucide="heart-pulse" class="w-4 h-4 text-ink-soft" aria-hidden="true"></i>
                         <span>Profil Faktor Risiko</span>
                     </a>
-                    <a href="#bagian-klinis" class="shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full md:rounded-control bg-surface md:bg-transparent border border-line md:border-0 text-xs font-semibold text-ink hover:bg-surface-soft transition-colors">
+                    <a
+                        id="nav-bagian-klinis"
+                        href="#bagian-klinis"
+                        aria-controls="bagian-klinis"
+                        :aria-current="activeSection === 'bagian-klinis' ? 'page' : null"
+                        @click="activeSection = 'bagian-klinis'"
+                        :class="activeSection === 'bagian-klinis' ? 'bg-sage/40 md:bg-sage/40 text-ink' : 'hover:bg-surface-soft text-ink-mute'"
+                        class="shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full md:rounded-control border border-line md:border-0 text-xs font-semibold transition-colors"
+                    >
                         <i data-lucide="clipboard-plus" class="w-4 h-4 text-ink-soft" aria-hidden="true"></i>
                         <span>Profil Klinis (C1–C9)</span>
                     </a>
-                    <a href="#bagian-keamanan" class="shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full md:rounded-control bg-surface md:bg-transparent border border-line md:border-0 text-xs font-semibold text-ink hover:bg-surface-soft transition-colors">
+                    <a
+                        id="nav-bagian-keamanan"
+                        href="#bagian-keamanan"
+                        aria-controls="bagian-keamanan"
+                        :aria-current="activeSection === 'bagian-keamanan' ? 'page' : null"
+                        @click="activeSection = 'bagian-keamanan'"
+                        :class="activeSection === 'bagian-keamanan' ? 'bg-sage/40 md:bg-sage/40 text-ink' : 'hover:bg-surface-soft text-ink-mute'"
+                        class="shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full md:rounded-control border border-line md:border-0 text-xs font-semibold transition-colors"
+                    >
                         <i data-lucide="lock" class="w-4 h-4 text-ink-soft" aria-hidden="true"></i>
                         <span>Keamanan &amp; Sandi</span>
                     </a>
-                    <a href="#bagian-privasi" class="shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full md:rounded-control bg-surface md:bg-transparent border border-line md:border-0 text-xs font-semibold text-ink hover:bg-surface-soft transition-colors">
+                    <a
+                        id="nav-bagian-privasi"
+                        href="#bagian-privasi"
+                        aria-controls="bagian-privasi"
+                        :aria-current="activeSection === 'bagian-privasi' ? 'page' : null"
+                        @click="activeSection = 'bagian-privasi'"
+                        :class="activeSection === 'bagian-privasi' ? 'bg-sage/40 md:bg-sage/40 text-ink' : 'hover:bg-surface-soft text-ink-mute'"
+                        class="shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full md:rounded-control border border-line md:border-0 text-xs font-semibold transition-colors"
+                    >
                         <i data-lucide="shield-check" class="w-4 h-4 text-ink-soft" aria-hidden="true"></i>
                         <span>Privasi &amp; Keluar</span>
                     </a>
@@ -36,7 +112,7 @@
 
             {{-- Kolom Konten Form --}}
             <div class="flex-1 min-w-0 space-y-5">
-                <x-card id="bagian-akun" tone="surface" :bordered="true" class="scroll-mt-24 space-y-3">
+                <x-card id="bagian-akun" x-show="activeSection === 'bagian-akun'" x-cloak tone="surface" :bordered="true" class="scroll-mt-24 space-y-3">
         <div class="flex items-center gap-3 pb-3 border-b border-line">
             <div class="w-12 h-12 rounded-full bg-sage flex items-center justify-center font-bold text-base text-ink shadow-card">
                 {{ strtoupper(substr(auth()->user()->name ?? 'M', 0, 2)) }}
@@ -64,7 +140,7 @@
         </p>
     @endif
 
-    <x-card id="bagian-risiko" tone="surface" :bordered="true" class="scroll-mt-24 space-y-4">
+    <x-card id="bagian-risiko" x-show="activeSection === 'bagian-risiko'" x-cloak tone="surface" :bordered="true" class="scroll-mt-24 space-y-4">
         <div>
             <h2 class="text-base font-bold text-ink">Profil Faktor Risiko</h2>
             <p class="mt-1 text-xs leading-relaxed text-ink-mute">
@@ -101,7 +177,27 @@
             ];
         @endphp
 
-        <form method="POST" action="{{ route('student.profile.update') }}" class="space-y-4">
+        <dl class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            @foreach($riskFactors as $name => $factor)
+                @if(filled($profile->{$name}))
+                    <div class="rounded-control border border-line bg-surface-soft p-3.5">
+                        <dt class="text-xs font-medium text-ink-mute">{{ $factor['label'] }}</dt>
+                        <dd class="mt-1 text-sm font-semibold text-ink">{{ $profile->{$name} }}</dd>
+                    </div>
+                @endif
+            @endforeach
+        </dl>
+
+        <details @if($errors->hasAny($riskProfileErrorFields)) open @endif class="flex flex-col gap-4 rounded-control border border-line p-3.5">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-xs font-semibold text-ink">
+                <span class="inline-flex items-center gap-2">
+                    <i data-lucide="pencil" class="h-4 w-4" aria-hidden="true"></i>
+                    Edit Profil Faktor Risiko
+                </span>
+                <i data-lucide="chevron-down" class="h-4 w-4 text-ink-mute" aria-hidden="true"></i>
+            </summary>
+
+            <form method="POST" action="{{ route('student.profile.update') }}" class="flex flex-col gap-4">
             @csrf
             @method('PUT')
 
@@ -160,7 +256,8 @@
                 <span>Simpan Profil</span>
                 <i data-lucide="check" class="h-4 w-4"></i>
             </x-button>
-        </form>
+            </form>
+        </details>
 
         <a href="{{ route('student.help') }}" class="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-ink underline underline-offset-2">
             <i data-lucide="shield-alert" class="h-4 w-4"></i>
@@ -208,9 +305,115 @@
         $c3Value = old('c3_family_cancer_history', $profile->c3_family_cancer_history['history'] ?? '');
         $c5Value = old('c5_pregnancy_possibility', $profile->c5_pregnancy_possibility['possibility'] ?? '');
         $c6Value = old('c6_allergy_status', $profile->c6_medication_allergies['status'] ?? '');
+        $clinicalSummary = [];
+
+        $heightWeight = $profile->c1_height_weight ?? [];
+        if (filled($heightWeight['height_cm'] ?? null) && filled($heightWeight['weight_kg'] ?? null)) {
+            $clinicalSummary[] = [
+                'label' => 'C1. Tinggi dan berat badan',
+                'value' => $heightWeight['height_cm'] . ' cm / ' . $heightWeight['weight_kg'] . ' kg',
+            ];
+        }
+
+        $hPyloriLabels = [
+            'positif' => 'Pernah dites positif',
+            'negatif' => 'Pernah dites negatif',
+            'pernah_diobati' => 'Pernah menjalani pengobatan',
+            'tidak_tahu' => 'Tidak tahu',
+            'tidak_pernah' => 'Tidak pernah',
+        ];
+        $hPyloriValue = $profile->c2_h_pylori_history['history'] ?? null;
+        if (filled($hPyloriValue)) {
+            $clinicalSummary[] = [
+                'label' => 'C2. Riwayat H. pylori',
+                'value' => $hPyloriLabels[$hPyloriValue] ?? $hPyloriValue,
+            ];
+        }
+
+        $familyHistory = $profile->c3_family_cancer_history['history'] ?? null;
+        if (filled($familyHistory)) {
+            $clinicalSummary[] = [
+                'label' => 'C3. Riwayat kanker lambung/esofagus dalam keluarga',
+                'value' => $familyHistory,
+            ];
+        }
+
+        $comorbidityLabels = array_intersect_key(
+            $clinicalChoices['c4_comorbidities'],
+            array_flip($profile->c4_comorbidities ?? [])
+        );
+        if ($comorbidityLabels !== []) {
+            $clinicalSummary[] = [
+                'label' => 'C4. Kondisi kesehatan lain',
+                'value' => implode(', ', $comorbidityLabels),
+            ];
+        }
+
+        $pregnancyValue = $profile->c5_pregnancy_possibility['possibility'] ?? null;
+        if (filled($pregnancyValue)) {
+            $clinicalSummary[] = [
+                'label' => 'C5. Kemungkinan hamil (privat)',
+                'value' => $pregnancyValue,
+            ];
+        }
+
+        $allergy = $profile->c6_medication_allergies ?? [];
+        $allergyStatusLabels = [
+            'Ya' => 'Ada alergi obat',
+            'Tidak' => 'Tidak ada alergi obat yang diketahui',
+            'Tidak tahu' => 'Tidak tahu',
+        ];
+        if (filled($allergy['status'] ?? null)) {
+            $allergyValue = $allergyStatusLabels[$allergy['status']] ?? $allergy['status'];
+            if (filled($allergy['details'] ?? null)) {
+                $allergyValue .= ': ' . $allergy['details'];
+            }
+            $clinicalSummary[] = [
+                'label' => 'C6. Alergi obat',
+                'value' => $allergyValue,
+            ];
+        }
+
+        $otherMedications = $profile->c7_other_medications ?? [];
+        $otherMedicationLabels = array_intersect_key(
+            $clinicalChoices['c7_other_medications'],
+            array_flip($otherMedications['medications'] ?? [])
+        );
+        $otherMedicationValue = implode(', ', $otherMedicationLabels);
+        if (filled($otherMedications['details'] ?? null)) {
+            $otherMedicationValue .= ($otherMedicationValue === '' ? '' : ', ') . $otherMedications['details'];
+        }
+        if ($otherMedicationValue !== '') {
+            $clinicalSummary[] = [
+                'label' => 'C7. Obat atau suplemen lain',
+                'value' => $otherMedicationValue,
+            ];
+        }
+
+        $painMedicationLabels = array_intersect_key(
+            $clinicalChoices['c8_pain_medications'],
+            array_flip($profile->c8_pain_medications ?? [])
+        );
+        if ($painMedicationLabels !== []) {
+            $clinicalSummary[] = [
+                'label' => 'C8. Obat pereda nyeri',
+                'value' => implode(', ', $painMedicationLabels),
+            ];
+        }
+
+        $acidSuppressantLabels = array_intersect_key(
+            $clinicalChoices['c9_otc_acid_suppressants'],
+            array_flip($profile->c9_otc_acid_suppressants ?? [])
+        );
+        if ($acidSuppressantLabels !== []) {
+            $clinicalSummary[] = [
+                'label' => 'C9. Obat penekan asam lambung tanpa resep',
+                'value' => implode(', ', $acidSuppressantLabels),
+            ];
+        }
     @endphp
 
-    <x-card id="bagian-klinis" tone="surface" :bordered="true" class="scroll-mt-24 space-y-4">
+    <x-card id="bagian-klinis" x-show="activeSection === 'bagian-klinis'" x-cloak tone="surface" :bordered="true" class="scroll-mt-24 space-y-4">
         <div>
             <h2 class="text-base font-bold text-ink">Profil Klinis Opsional</h2>
             <p class="mt-1 text-xs leading-relaxed text-ink-mute">
@@ -218,23 +421,39 @@
             </p>
         </div>
 
-        @if($errors->any())
-            @php
-                $clinicalErrors = collect($errors->getMessages())
-                    ->filter(fn ($messages, $field) => str_starts_with($field, 'c')
-                        || in_array($field, ['height_cm', 'weight_kg', 'clinical_consent'], true))
-                    ->flatten();
-            @endphp
-            @if($clinicalErrors->isNotEmpty())
-                <div role="alert" class="rounded-control bg-status-risk-bg px-4 py-3 text-xs text-status-risk-fg">
-                    <ul class="list-disc space-y-1 pl-4">
-                        @foreach($clinicalErrors as $message)
-                            <li>{{ $message }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
+        @if($clinicalSummary !== [])
+            <dl class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                @foreach($clinicalSummary as $item)
+                    <div class="rounded-control border border-line bg-surface-soft p-3.5">
+                        <dt class="text-xs font-medium text-ink-mute">{{ $item['label'] }}</dt>
+                        <dd class="mt-1 text-sm font-semibold text-ink">{{ $item['value'] }}</dd>
+                    </div>
+                @endforeach
+            </dl>
+        @else
+            <p class="rounded-control border border-line bg-surface-soft p-3.5 text-xs text-ink-mute">
+                Belum ada data profil klinis yang disimpan.
+            </p>
         @endif
+
+        @if($clinicalErrors->isNotEmpty())
+            <div role="alert" class="rounded-control bg-status-risk-bg px-4 py-3 text-xs text-status-risk-fg">
+                <ul class="list-disc space-y-1 pl-4">
+                    @foreach($clinicalErrors as $message)
+                        <li>{{ $message }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <details @if($clinicalErrors->isNotEmpty()) open @endif class="flex flex-col gap-4 rounded-control border border-line p-3.5">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-xs font-semibold text-ink">
+                <span class="inline-flex items-center gap-2">
+                    <i data-lucide="pencil" class="h-4 w-4" aria-hidden="true"></i>
+                    Edit Profil Klinis
+                </span>
+                <i data-lucide="chevron-down" class="h-4 w-4 text-ink-mute" aria-hidden="true"></i>
+            </summary>
 
         <form method="POST" action="{{ route('student.profile.clinical.update') }}" class="space-y-5">
             @csrf
@@ -382,10 +601,11 @@
                 <i data-lucide="lock-keyhole" class="h-4 w-4"></i>
             </x-button>
         </form>
+        </details>
     </x-card>
 
     <!-- Ganti Password (TEL-08) -->
-    <x-card id="bagian-keamanan" tone="surface" :bordered="true" class="scroll-mt-24 space-y-4">
+    <x-card id="bagian-keamanan" x-show="activeSection === 'bagian-keamanan'" x-cloak tone="surface" :bordered="true" class="scroll-mt-24 space-y-4">
         <div>
             <h2 class="text-base font-bold text-ink">Keamanan Akun (Ganti Password)</h2>
             <p class="mt-1 text-xs text-ink-mute">Gunakan minimal 8 karakter untuk menjaga keamanan akun mahasiswa Anda.</p>
@@ -425,7 +645,7 @@
     </x-card>
 
     <!-- Privasi & Logout Button -->
-    <x-card id="bagian-privasi" tone="surface-soft" :bordered="true" class="scroll-mt-24 space-y-4">
+    <x-card id="bagian-privasi" x-show="activeSection === 'bagian-privasi'" x-cloak tone="surface-soft" :bordered="true" class="scroll-mt-24 space-y-4">
         <div class="space-y-1">
             <h2 class="text-base font-bold text-ink">Privasi &amp; Sesi Akun</h2>
             <p class="text-xs text-ink-mute leading-relaxed">
