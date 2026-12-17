@@ -1,0 +1,1864 @@
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Unit\AlertPolicyServiceTest[39m
+  [32;1m✓[39;22m[90m [39m[90mnormal results request a toast and self care results request a card[39m[90m                    [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mmodal is shown once while a risk remains active[39m
+  [32;1m✓[39;22m[90m [39m[90ma two point increase shows a new modal[39m
+  [32;1m✓[39;22m[90m [39m[90ma two point increase bypasses snooze and consultation suppression[39m
+  [32;1m✓[39;22m[90m [39m[90ma recovered alert can reenter after the first snooze expires[39m
+  [32;1m✓[39;22m[90m [39m[90ma second dismissal keeps the longer snooze after recovery[39m
+  [32;1m✓[39;22m[90m [39m[90msimultaneous risks are combined into one modal[39m
+  [32;1m✓[39;22m[90m [39m[90man active consultation keeps an existing risk as a banner[39m
+  [32;1m✓[39;22m[90m [39m[90mthree below threshold days reactivate a new episode[39m
+  [32;1m✓[39;22m[90m [39m[90mtwo below threshold days do not clear an active episode[39m
+  [32;1m✓[39;22m[90m [39m[90ma recent closed consultation suppresses reentry until its cooldown ends[39m
+  [32;1m✓[39;22m[90m [39m[90ma second alert cannot open another modal on the same day[39m
+  [32;1m✓[39;22m[90m [39m[90msafety screen is not suppressed by snooze or consultation[39m
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Unit\CbrMatcherServiceTest[39m
+  [31;1m⨯[39;22m[90m [39m[90mfeature vector uses specification normalization and handles fasting and missing days[39m
+  [31;1m⨯[39;22m[90m [39m[90msynthetic cases are excluded unless explicitly enabled for demo[39m
+  [31;1m⨯[39;22m[90m [39m[90mcbr requires 30 approved cases and three risk neighbors[39m
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Unit\CdsEvaluatorTest[39m
+  [32;1m✓[39;22m[90m [39m[90mspecification scenarios match the v2 2 reference[39m[90m                                       [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mmissing days break sleep streaks and do not count as filled days[39m
+  [32;1m✓[39;22m[90m [39m[90mweekly screening does not change fatigue or gastric daily scores[39m
+  [32;1m✓[39;22m[90m [39m[90mcomplaint patterns and weekly otc use can independently raise levels[39m
+  [32;1m✓[39;22m[90m [39m[90munknown red flag ids do not trigger the safety layer[39m
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Unit\ExampleTest[39m
+  [32;1m✓[39;22m[90m [39m[90mthat true is true[39m[90m                                                                      [39m [90m0.01s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Unit\TicketLifecycleServiceTest[39m
+  [32;1m✓[39;22m[90m [39m[90moffline ticket expiry uses the next scheduled practice time[39m[90m                            [39m [90m0.01s[39m  
+  [32;1m✓[39;22m[90m [39m[90moffline ticket expiry understands the admin schedule text format[39m
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\AdminPhaseCoverageTest[39m
+  [31;1m⨯[39;22m[90m [39m[90madmin dashboard can be rendered[39m
+  [31;1m⨯[39;22m[90m [39m[90madmin cds rules page lists all configured safety flags[39m
+  [31;1m⨯[39;22m[90m [39m[90madmin bulk approval does not verify a pending doctor[39m
+  [31;1m⨯[39;22m[90m [39m[90madmin expiring tickets uses the shared lifecycle and notifies students[39m
+  [31;1m⨯[39;22m[90m [39m[90maudit csv neutralizes formula injection from user data[39m
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\AuthTest[39m
+  [31;1m⨯[39;22m[90m [39m[90mlogin screen can be rendered[39m
+  [31;1m⨯[39;22m[90m [39m[90mstaff login screen can be rendered[39m
+  [31;1m⨯[39;22m[90m [39m[90mauthenticated student cannot create a login page redirect loop[39m
+  [31;1m⨯[39;22m[90m [39m[90mverified student can login and redirects to home[39m
+  [31;1m⨯[39;22m[90m [39m[90mpending student is redirected to verification notice[39m
+  [31;1m⨯[39;22m[90m [39m[90mdoctor is redirected to doctor dashboard[39m
+  [31;1m⨯[39;22m[90m [39m[90madmin is redirected to admin dashboard[39m
+  [31;1m⨯[39;22m[90m [39m[90musers cannot authenticate with invalid password[39m
+  [31;1m⨯[39;22m[90m [39m[90mlogin attempts are rate limited by email and ip[39m
+  [31;1m⨯[39;22m[90m [39m[90mrejected student and pending doctor cannot login[39m
+  [31;1m⨯[39;22m[90m [39m[90musers can logout[39m
+  [31;1m⨯[39;22m[90m [39m[90mstudent can register with two step profile and consent[39m
+  [31;1m⨯[39;22m[90m [39m[90mregistration requires all additional risk factors[39m
+  [31;1m⨯[39;22m[90m [39m[90mregistration rejects an invalid risk factor option[39m
+  [31;1m⨯[39;22m[90m [39m[90mregistration requires consent before saving health profile[39m
+  [31;1m⨯[39;22m[90m [39m[90mstudent can view and update all required profile factors[39m
+  [31;1m⨯[39;22m[90m [39m[90minvalid profile update does not change saved risk factors[39m
+  [31;1m⨯[39;22m[90m [39m[90mclinical profile fields are encrypted and decrypted[39m
+  [31;1m⨯[39;22m[90m [39m[90mstudent can save encrypted clinical profile with separate consent[39m
+  [31;1m⨯[39;22m[90m [39m[90mclinical profile requires consent and complete related values[39m
+  [31;1m⨯[39;22m[90m [39m[90mrbac middleware restricts unauthorized roles[39m
+  [31;1m⨯[39;22m[90m [39m[90mpending student cannot access student home[39m
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\CbrIntegrationTest[39m
+  [31;1m⨯[39;22m[90m [39m[90mcbr can raise a self care rbr result when supporting cases are available[39m
+  [31;1m⨯[39;22m[90m [39m[90mcbr does not promote a self care result without minimum evidence[39m
+  [31;1m⨯[39;22m[90m [39m[90mcbr failure is reported without blocking rbr evaluation[39m
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\CdsConfigurationTest[39m
+  [31;1m⨯[39;22m[90m [39m[90madmin can create and activate a valid versioned cds configuration[39m
+  [31;1m⨯[39;22m[90m [39m[90madmin cannot activate invalid cds configuration[39m
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\CdsDemoSeederTest[39m
+  [31;1m⨯[39;22m[90m [39m[90mdemo seed generates each cdss level and a safety alert[39m[90m                                 [39m [90m0.07s[39m  
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\DoctorPhaseCoverageTest[39m
+  [31;1m⨯[39;22m[90m [39m[90mdoctor dashboard can be rendered[39m
+  [31;1m⨯[39;22m[90m [39m[90mdoctor acceptance moves a request to accepted and expired requests are rejected[39m
+  [31;1m⨯[39;22m[90m [39m[90mdoctor cannot send or close a request before it is active[39m
+  [31;1m⨯[39;22m[90m [39m[90mdoctor decline saves the reason and active session can be closed[39m
+  [31;1m⨯[39;22m[90m [39m[90mdoctor schedule rejects an end time before the start time[39m
+  [31;1m⨯[39;22m[90m [39m[90mpatient page uses consent from the latest ticket only[39m
+  [31;1m⨯[39;22m[90m [39m[90mdoctor can approve a pending cbr case[39m
+  [31;1m⨯[39;22m[90m [39m[90mdoctor cannot approve a cbr case without an outcome[39m
+  [31;1m⨯[39;22m[90m [39m[90mcbr cases screen distinguishes synthetic data and shows explicit outcome choice[39m
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\DoctorSafetyContextTest[39m
+  [31;1m⨯[39;22m[90m [39m[90massigned doctor views safety context when student consents[39m
+  [31;1m⨯[39;22m[90m [39m[90mdoctor does not receive safety context without student consent[39m
+  [31;1m⨯[39;22m[90m [39m[90munassigned doctor receives 404 for ticket safety context[39m
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\ExampleTest[39m
+  [32;1m✓[39;22m[90m [39m[90mthe application returns a successful response[39m[90m                                          [39m [90m0.34s[39m  
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\HabitTrackerTest[39m
+  [31;1m⨯[39;22m[90m [39m[90mstudent can view home dashboard[39m
+  [31;1m⨯[39;22m[90m [39m[90mhome escapes stored evaluation content before embedding it in javascript[39m
+  [31;1m⨯[39;22m[90m [39m[90mstudent can view static safety help page[39m
+  [31;1m⨯[39;22m[90m [39m[90mstudent can store normal habit log[39m
+  [31;1m⨯[39;22m[90m [39m[90mself care evaluation returns a card through the habit endpoint[39m
+  [31;1m⨯[39;22m[90m [39m[90mhabit log stores v22 food complaint and daily flags[39m
+  [31;1m⨯[39;22m[90m [39m[90mhabit log defaults daily flags to empty when omitted[39m
+  [31;1m⨯[39;22m[90m [39m[90mgastric complaint creates episode and stores full details[39m
+  [31;1m⨯[39;22m[90m [39m[90mgastric follow up does not require duration and keeps episode context[39m
+  [31;1m⨯[39;22m[90m [39m[90mseverity increase of two requests full details without requiring duration[39m
+  [31;1m⨯[39;22m[90m [39m[90mfull details are requested after seven days without requiring duration again[39m
+  [31;1m⨯[39;22m[90m [39m[90mone symptom free day keeps an episode but two start a new episode[39m
+  [31;1m⨯[39;22m[90m [39m[90mtwo symptom free days start a new episode[39m
+  [31;1m⨯[39;22m[90m [39m[90mnew gastric episode returns 422 when required b1 answers are missing[39m
+  [31;1m⨯[39;22m[90m [39m[90minvalid b1 answers return 422 without saving a habit log[39m
+  [31;1m⨯[39;22m[90m [39m[90mhabit log returns 422 when default options are combined with other choices[39m
+  [31;1m⨯[39;22m[90m [39m[90mhabit log returns 422 when daily flag is unsupported[39m
+  [31;1m⨯[39;22m[90m [39m[90mstoring risk habit log creates audit log entry[39m
+  [31;1m⨯[39;22m[90m [39m[90mupdating log on same day updates existing record[39m
+  [31;1m⨯[39;22m[90m [39m[90mstudent can dismiss alert for cooldown[39m
+  [31;1m⨯[39;22m[90m [39m[90mactive menu consultation suppresses a new modal[39m
+  [31;1m⨯[39;22m[90m [39m[90ma closed consultation suppresses reentry for seven days[39m
+  [31;1m⨯[39;22m[90m [39m[90man active alert remains visible without a log today[39m
+  [31;1m⨯[39;22m[90m [39m[90ma student cannot dismiss an inactive alert[39m
+  [31;1m⨯[39;22m[90m [39m[90mred flags bypass alert cooldowns and only repeat for new signs that day[39m
+  [31;1m⨯[39;22m[90m [39m[90mrepeated vomiting triggers the soon safety screen[39m
+  [31;1m⨯[39;22m[90m [39m[90munknown red flags are rejected without saving a habit log[39m
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\HistoryAndTelemedicineTest[39m
+  [31;1m⨯[39;22m[90m [39m[90mstudent can view history ranges detail and change password[39m
+  [31;1m⨯[39;22m[90m [39m[90mstudent telemedicine ticket consent waiting expiry chat and notifications[39m
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\WeeklyCheckinAndWeightTest[39m
+  [31;1m⨯[39;22m[90m [39m[90mnew student does not see weekly checkin card until seven days after registration[39m
+  [31;1m⨯[39;22m[90m [39m[90mweekly checkin card is hidden before seven days since last submission[39m
+  [31;1m⨯[39;22m[90m [39m[90mweekly checkin card is shown after seven days since last submission[39m
+  [31;1m⨯[39;22m[90m [39m[90mnew student does not see body weight card until seven days after registration[39m
+  [31;1m⨯[39;22m[90m [39m[90mfirst body weight card is shown after seven days since registration[39m
+  [31;1m⨯[39;22m[90m [39m[90mbody weight card is hidden before seven days since last submission[39m
+  [31;1m⨯[39;22m[90m [39m[90mbody weight card is shown after seven days since last submission[39m
+  [31;1m⨯[39;22m[90m [39m[90mweekly checkin applies m w2 and counseling referral[39m
+  [31;1m⨯[39;22m[90m [39m[90mweight drop triggers rf 05 and is not exposed as bmi[39m
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Unit\CbrMatcherServiceTest[22m [90m>[39m feature vector uses specification… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Unit\CbrMatcherServiceTest[22m [90m>[39m synthetic cases are excluded unle… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Unit\CbrMatcherServiceTest[22m [90m>[39m cbr requires 30 approved cases an… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AdminPhaseCoverageTest[22m [90m>[39m admin dashboard can be render… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AdminPhaseCoverageTest[22m [90m>[39m admin cds rules page lists al… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AdminPhaseCoverageTest[22m [90m>[39m admin bulk approval does not…  [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AdminPhaseCoverageTest[22m [90m>[39m admin expiring tickets uses t… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AdminPhaseCoverageTest[22m [90m>[39m audit csv neutralizes formula… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m login screen can be rendered                 [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m staff login screen can be rendered           [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m authenticated student cannot create a login… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m verified student can login and redirects to… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m pending student is redirected to verificati… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m doctor is redirected to doctor dashboard     [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m admin is redirected to admin dashboard       [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m users cannot authenticate with invalid pass… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m login attempts are rate limited by email an… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m rejected student and pending doctor cannot…  [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m users can logout                             [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m student can register with two step profile…  [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m registration requires all additional risk f… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m registration rejects an invalid risk factor… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m registration requires consent before saving… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m student can view and update all required pr… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m invalid profile update does not change save… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m clinical profile fields are encrypted and d… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m student can save encrypted clinical profile… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m clinical profile requires consent and compl… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m rbac middleware restricts unauthorized role… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthTest[22m [90m>[39m pending student cannot access student home   [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CbrIntegrationTest[22m [90m>[39m cbr can raise a self care rbr res… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CbrIntegrationTest[22m [90m>[39m cbr does not promote a self care…  [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CbrIntegrationTest[22m [90m>[39m cbr failure is reported without b… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CdsConfigurationTest[22m [90m>[39m admin can create and activate a… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CdsConfigurationTest[22m [90m>[39m admin cannot activate invalid c… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\CdsDemoSeederTest[22m [90m>[39m demo seed generates each cdss leve… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\DoctorPhaseCoverageTest[22m [90m>[39m doctor dashboard can be rend… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\DoctorPhaseCoverageTest[22m [90m>[39m doctor acceptance moves a re… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\DoctorPhaseCoverageTest[22m [90m>[39m doctor cannot send or close…  [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\DoctorPhaseCoverageTest[22m [90m>[39m doctor decline saves the rea… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\DoctorPhaseCoverageTest[22m [90m>[39m doctor schedule rejects an e… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\DoctorPhaseCoverageTest[22m [90m>[39m patient page uses consent fr… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\DoctorPhaseCoverageTest[22m [90m>[39m doctor can approve a pending… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\DoctorPhaseCoverageTest[22m [90m>[39m doctor cannot approve a cbr…  [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\DoctorPhaseCoverageTest[22m [90m>[39m cbr cases screen distinguish… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\DoctorSafetyContextTest[22m [90m>[39m assigned doctor views safety… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\DoctorSafetyContextTest[22m [90m>[39m doctor does not receive safe… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\DoctorSafetyContextTest[22m [90m>[39m unassigned doctor receives 4… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m student can view home dashboard      [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m home escapes stored evaluation cont… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m student can view static safety help… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m student can store normal habit log   [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m self care evaluation returns a card… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m habit log stores v22 food complaint… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m habit log defaults daily flags to e… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m gastric complaint creates episode a… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m gastric follow up does not require…  [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m severity increase of two requests f… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m full details are requested after se… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m one symptom free day keeps an episo… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m two symptom free days start a new e… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m new gastric episode returns 422 whe… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m invalid b1 answers return 422 witho… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m habit log returns 422 when default…  [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m habit log returns 422 when daily fl… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m storing risk habit log creates audi… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m updating log on same day updates ex… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m student can dismiss alert for coold… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m active menu consultation suppresses… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m a closed consultation suppresses re… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m an active alert remains visible wit… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m a student cannot dismiss an inactiv… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m red flags bypass alert cooldowns an… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m repeated vomiting triggers the soon… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HabitTrackerTest[22m [90m>[39m unknown red flags are rejected with… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HistoryAndTelemedicineTest[22m [90m>[39m student can view history…  [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\HistoryAndTelemedicineTest[22m [90m>[39m student telemedicine tick… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\WeeklyCheckinAndWeightTest[22m [90m>[39m new student does not see…  [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\WeeklyCheckinAndWeightTest[22m [90m>[39m weekly checkin card is hi… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\WeeklyCheckinAndWeightTest[22m [90m>[39m weekly checkin card is sh… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\WeeklyCheckinAndWeightTest[22m [90m>[39m new student does not see…  [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\WeeklyCheckinAndWeightTest[22m [90m>[39m first body weight card is… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\WeeklyCheckinAndWeightTest[22m [90m>[39m body weight card is hidde… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\WeeklyCheckinAndWeightTest[22m [90m>[39m body weight card is shown… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\WeeklyCheckinAndWeightTest[22m [90m>[39m weekly checkin applies m…  [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+  [31m───────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\WeeklyCheckinAndWeightTest[22m [90m>[39m weight drop triggers rf 0… [41;1m QueryException [49;22m  
+[39;1m  could not find driver (Connection: sqlite, Database: :memory:, SQL: select exists (select 1 from "main".sqlite_master where name = 'migrations' and type = 'table') as "exists")[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m864[39m
+    [90m860[0m[90m▕ [0m[35;1m            [0m[39;1m$exceptionType [0m[35;1m= ([0m[39;1m$isUniqueConstraintError [0m[35;1m= [0m[39;1m$this[0m[35;1m->[0m[39;1misUniqueConstraintError[0m[35;1m([0m[39;1m$e[0m[35;1m))[0m
+    [90m861[0m[90m▕ [0m[35;1m                ? [0m[39;1mUniqueConstraintViolationException[0m[35;1m::class[0m
+    [90m862[0m[90m▕ [0m[35;1m                : [0m[39;1mQueryException[0m[35;1m::class;[0m
+    [90m863[0m[90m▕ [0m
+[31;1m  ➜ [0m[3;1m864[0m[90m▕ [0m[35;1m            [0m[39;1m$exception [0m[35;1m= new [0m[39;1m$exceptionType[0m[35;1m([0m
+    [90m865[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mgetNameWithReadWriteType[0m[35;1m(),[0m
+    [90m866[0m[90m▕ [0m[35;1m                [0m[39;1m$query[0m[35;1m,[0m
+    [90m867[0m[90m▕ [0m[35;1m                [0m[39;1m$this[0m[35;1m->[0m[39;1mprepareBindings[0m[35;1m([0m[39;1m$bindings[0m[35;1m),[0m
+    [90m868[0m[90m▕ [0m[35;1m                [0m[39;1m$e[0m[35;1m,[0m
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m864[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connectors\Connector.php[39;22m:[39;1m67[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("could not find driver")[39m
+
+
+  [90mTests:[39m    [31;1m86 failed[39;22m[90m,[39m[39m [39m[32;1m22 passed[39;22m[90m (408 assertions)[39m
+  [90mDuration:[39m [39m37.02s[39m
+
