@@ -39,6 +39,11 @@ Perintah berikut dijalankan dari PowerShell di folder proyek.
 2. Dapatkan source code. Lewati langkah ini bila folder proyek sudah tersedia:
 
    ```powershell
+   git clone https://github.com/rahmattulus/CampusWell.git 
+   Set-Location .\CampusWell
+   ```
+   atau
+   ```powershell
    git clone https://github.com/MarvyNotHuman/FP-Medik.git
    Set-Location .\FP-Medik
    ```
