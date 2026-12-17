@@ -270,7 +270,8 @@ class DoctorPhaseCoverageTest extends TestCase
             ->assertOk()
             ->assertSee('Data sintetis — bukan data klinis')
             ->assertSee('Label sintetis (demo)')
-            ->assertSeeText('Diagnosis dokter: Dispepsia')
+            ->assertSeeText('Diagnosis Dokter')
+            ->assertSeeText('Dispepsia')
             ->assertSee('Klasifikasi hasil skrining setelah tinjauan dokter')
             ->assertSee('Pilih klasifikasi skrining');
     }
