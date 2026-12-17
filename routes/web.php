@@ -166,6 +166,15 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/consultation/{ticket}/close', [ConsultationController::class, 'closeSession'])
             ->whereNumber('ticket')
             ->name('consultation.close');
+
+        Route::get('/profile', [\App\Http\Controllers\Doctor\ProfileController::class, 'edit'])
+            ->name('profile');
+        Route::put('/profile', [\App\Http\Controllers\Doctor\ProfileController::class, 'updateProfile'])
+            ->name('profile.update');
+        Route::put('/profile/password', [\App\Http\Controllers\Doctor\ProfileController::class, 'updatePassword'])
+            ->name('profile.password');
+        Route::put('/profile/notifications', [\App\Http\Controllers\Doctor\ProfileController::class, 'updateNotifications'])
+            ->name('profile.notifications');
     });
 
     // Admin Routes (Protected by role:admin)

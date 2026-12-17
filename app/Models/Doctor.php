@@ -5,6 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Filesystem\FilesystemAdapter;
+
+
 
 class Doctor extends Model
 {
@@ -18,6 +22,10 @@ class Doctor extends Model
         'weekly_schedule',
         'is_online',
         'auto_offline',
+        'phone',
+        'bio',
+        'photo_path',
+        'notification_preferences',
     ];
 
     protected function casts(): array
@@ -26,6 +34,7 @@ class Doctor extends Model
             'is_online' => 'boolean',
             'auto_offline' => 'boolean',
             'weekly_schedule' => 'array',
+            'notification_preferences' => 'array',
         ];
     }
 
@@ -33,6 +42,18 @@ class Doctor extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function getPhotoUrlAttribute(): ?string
+    {
+        if (! $this->photo_path) {
+            return null;
+        }
+
+        return asset('storage/' . ltrim($this->photo_path, '/'));
+    }
+
+
+
 
     /**
      * @return array<string, string>
@@ -44,7 +65,7 @@ class Doctor extends Model
         if (is_array($decoded)) {
             return array_filter(
                 $decoded,
-                static fn (mixed $value, mixed $day): bool => is_string($day)
+                static fn(mixed $value, mixed $day): bool => is_string($day)
                     && is_string($value)
                     && in_array($day, ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'], true),
                 ARRAY_FILTER_USE_BOTH

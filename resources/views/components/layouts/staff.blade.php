@@ -7,7 +7,9 @@
     $user = auth()->user();
     $isDoctor = $user && $user->role === 'doctor';
     $isAdmin = $user && $user->role === 'admin';
-    $isOnline = $isDoctor ? (bool) ($user->doctorProfile?->is_online ?? false) : false;
+    $doctorRecord = $isDoctor ? \App\Models\Doctor::where('user_id', $user->id)->first() : null;
+    $isOnline = (bool) ($doctorRecord?->is_online ?? false);
+    $sidebarAvatar = $doctorRecord?->photo_url;
 
     $navItems = [];
 
@@ -41,13 +43,19 @@
                 'label' => 'Kasus CBR',
                 'route' => 'doctor.cbr-cases',
                 'active' => request()->routeIs('doctor.cbr-cases*'),
-                'icon' => '<path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"/>',
+                'icon' => '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
             ],
             [
                 'label' => 'Jadwal & Status',
                 'route' => 'doctor.schedule',
                 'active' => request()->routeIs('doctor.schedule*'),
                 'icon' => '<path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><circle cx="17.5" cy="17.5" r="4.5"/><path d="M17.5 15.5v2l1 1"/>',
+            ],
+            [
+                'label' => 'Profil Dokter',
+                'route' => 'doctor.profile',
+                'active' => request()->routeIs('doctor.profile*'),
+                'icon' => '<circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>',
             ],
         ];
     } elseif ($isAdmin) {
@@ -299,15 +307,22 @@
 
         <!-- Profil & Logout -->
         <div class="p-3.5 border-t border-line bg-surface-soft/60 shrink-0 space-y-2.5">
-            <div class="flex items-center gap-2.5 px-1">
-                <div class="w-8 h-8 rounded-full bg-butter flex items-center justify-center text-xs font-bold text-ink shrink-0">
-                    {{ strtoupper(substr($user?->name ?? 'ST', 0, 2)) }}
+            <a
+                href="{{ $isDoctor ? route('doctor.profile') : '#' }}"
+                class="flex items-center gap-2.5 px-1.5 py-1 rounded-control {{ $isDoctor ? 'hover:bg-surface transition-colors' : 'pointer-events-none' }}"
+            >
+                <div class="w-8 h-8 rounded-full bg-butter overflow-hidden flex items-center justify-center text-xs font-bold text-ink shrink-0">
+                    @if($sidebarAvatar)
+                        <img src="{{ $sidebarAvatar }}" alt="{{ $user?->name ?? 'Foto Dokter' }}" class="w-full h-full object-cover">
+                    @else
+                        {{ strtoupper(substr($user?->name ?? 'ST', 0, 2)) }}
+                    @endif
                 </div>
                 <div class="min-w-0 flex-1">
                     <p class="text-xs font-semibold text-ink truncate">{{ $user?->name ?? 'Staf' }}</p>
                     <p class="text-[11px] text-ink-mute truncate">{{ $user?->email ?? '' }}</p>
                 </div>
-            </div>
+            </a>
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
