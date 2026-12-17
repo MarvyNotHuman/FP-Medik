@@ -158,7 +158,7 @@
                                     </span>
                                 @elseif($item->verification_status === 'pending')
                                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-status-self-bg text-status-self-fg">
-                                        Menunggu NIM
+                                        Menunggu Verifikasi
                                     </span>
                                 @else
                                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-status-risk-bg text-status-risk-fg">
