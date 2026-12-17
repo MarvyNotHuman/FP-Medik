@@ -32,7 +32,7 @@ class DatabaseSeeder extends Seeder
         $drSarah = User::updateOrCreate(
             ['email' => 'dr.sarah@campuswell.ac.id'],
             [
-                'name' => 'dr. Sarah Paramita, Sp.PD',
+                'name' => 'dr. Sarah Wijaya',
                 'role' => 'doctor',
                 'verification_status' => 'verified',
                 'password' => Hash::make('password'),
@@ -43,9 +43,9 @@ class DatabaseSeeder extends Seeder
         Doctor::updateOrCreate(
             ['user_id' => $drSarah->id],
             [
-                'specialization' => 'Dokter Spesialis Penyakit Dalam',
+                'specialization' => 'Dokter Umum Klinik Kampus',
                 'sip_number' => 'SIP/123/2024',
-                'practice_schedule' => 'Senin - Kamis, 08:00 - 14:00 WIB',
+                'practice_schedule' => 'Senin - Jumat, 08:00 - 15:00',
                 'is_online' => true,
             ]
         );

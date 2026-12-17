@@ -2,6 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\ChatMessage;
+use App\Models\HabitLog;
+use App\Models\MedicalRecord;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -80,7 +83,7 @@ class FullDashboardDemoSeeder extends Seeder
                 'created_at' => $now->copy()->subDays(55)->toDateTimeString(),
             ]);
             $this->upsertDoctorProfile($drSarahId, [
-                'specialization' => 'Dokter Umum Klinik',
+                'specialization' => 'Dokter Umum Klinik Kampus',
                 'sip_number' => 'SIP-3302-2024-001',
                 'practice_schedule' => 'Senin - Jumat, 08:00 - 15:00',
                 'is_online' => true,
@@ -684,27 +687,36 @@ class FullDashboardDemoSeeder extends Seeder
     private function createHabitLog(int $userId, int $daysAgo, float $sleep, int $meal, int $stress): int
     {
         $dt = now()->subDays($daysAgo)->setTime(8, 30, 0);
-        $existing = DB::table('habit_logs')
+        $habitLog = HabitLog::query()
             ->where('user_id', $userId)
             ->whereDate('date', $dt->toDateString())
             ->first();
-        if ($existing) {
-            return (int) $existing->id;
+
+        if ($habitLog === null) {
+            $habitLog = new HabitLog([
+                'user_id' => $userId,
+                'date' => $dt->toDateString(),
+            ]);
         }
 
-        return (int) DB::table('habit_logs')->insertGetId($this->filterCols('habit_logs', [
-            'user_id' => $userId,
-            'date' => $dt->toDateString(),
+        if ($habitLog->exists) {
+            return (int) $habitLog->id;
+        }
+
+        $habitLog->fill([
             'sleep_hours' => $sleep,
             'meal_freq' => $meal,
-            'food_categories' => json_encode(['Netral'], JSON_THROW_ON_ERROR),
+            'food_categories' => ['Netral'],
             'late_eating_hours' => 3,
             'stress_level' => $stress,
-            'complaints' => json_encode(['tidak_ada'], JSON_THROW_ON_ERROR),
+            'complaints' => ['tidak_ada'],
             'freshness' => 4,
-            'created_at' => $dt->toDateTimeString(),
-            'updated_at' => $dt->toDateTimeString(),
-        ]));
+        ]);
+        $habitLog->created_at = $dt;
+        $habitLog->updated_at = $dt;
+        $habitLog->save();
+
+        return (int) $habitLog->id;
     }
 
     private function createEvaluation(int $userId, ?int $habitLogId, int $daysAgo, array $data): int
@@ -759,41 +771,28 @@ class FullDashboardDemoSeeder extends Seeder
             return;
         }
 
-        $bodyCol = null;
-        foreach (['message', 'body', 'content'] as $candidate) {
-            if ($this->hasCol('chat_messages', $candidate)) {
-                $bodyCol = $candidate;
-                break;
-            }
-        }
-        if (! $bodyCol) {
-            return;
-        }
-
-        $hasMessages = DB::table('chat_messages')->where('ticket_id', $ticketId)->exists();
+        $hasMessages = ChatMessage::query()->where('ticket_id', $ticketId)->exists();
         if ($hasMessages) {
             return;
         }
 
-        foreach ($messages as [$senderId, $senderRole, $text, $minutesAgo]) {
-            $ts = now()->subMinutes($minutesAgo)->toDateTimeString();
-            DB::table('chat_messages')->insert($this->filterCols('chat_messages', [
+        foreach ($messages as [$senderId, , $text, $minutesAgo]) {
+            ChatMessage::create([
                 'ticket_id' => $ticketId,
                 'sender_id' => $senderId,
-                'sender_role' => $senderRole,
-                $bodyCol => $text,
-                'is_read' => 1,
-                'created_at' => $ts,
-                'updated_at' => $ts,
-            ]));
+                'message' => $text,
+                'is_read' => true,
+                'created_at' => now()->subMinutes($minutesAgo),
+            ]);
         }
     }
 
     private function upsertMedicalRecord(int $ticketId, array $data): int
     {
-        $existing = DB::table('medical_records')->where('ticket_id', $ticketId)->first();
-        if ($existing) {
-            return (int) $existing->id;
+        $medicalRecord = MedicalRecord::query()->firstOrNew(['ticket_id' => $ticketId]);
+
+        if ($medicalRecord->exists) {
+            return (int) $medicalRecord->id;
         }
 
         $recommendationParts = array_filter([
@@ -801,14 +800,18 @@ class FullDashboardDemoSeeder extends Seeder
             isset($data['recommendation_type']) ? 'Rekomendasi: '.$data['recommendation_type'] : null,
             isset($data['follow_up_date']) ? 'Tindak lanjut: '.$data['follow_up_date'] : null,
         ]);
-        if ($recommendationParts !== []) {
-            $data['recommendations'] = implode("\n", $recommendationParts);
-        }
+        $medicalRecord->fill([
+            'ticket_id' => $ticketId,
+            'doctor_id' => $data['doctor_id'],
+            'student_id' => $data['student_id'],
+            'clinical_notes' => $data['clinical_notes'],
+            'recommendations' => $data['recommendations'] ?? implode("\n", $recommendationParts),
+            'learning_flag' => $data['learning_flag'] ?? false,
+        ]);
+        $medicalRecord->created_at = $data['created_at'] ?? now();
+        $medicalRecord->save();
 
-        $data['ticket_id'] = $ticketId;
-        $data['updated_at'] = now()->toDateTimeString();
-
-        return (int) DB::table('medical_records')->insertGetId($this->filterCols('medical_records', $data));
+        return (int) $medicalRecord->id;
     }
 
     private function createAuditLogOnce(array $data): void

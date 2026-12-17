@@ -2,8 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\ChatMessage;
+use App\Models\HabitLog;
+use App\Models\MedicalRecord;
 use Database\Seeders\FullDashboardDemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class FullDashboardDemoSeederTest extends TestCase
@@ -23,5 +27,24 @@ class FullDashboardDemoSeederTest extends TestCase
         $this->assertDatabaseCount('medical_records', 2);
         $this->assertDatabaseCount('cds_cases', 2);
         $this->assertDatabaseCount('app_notifications', 1);
+
+        $chatMessage = ChatMessage::firstOrFail();
+        $this->assertNotSame(
+            $chatMessage->message,
+            DB::table('chat_messages')->where('id', $chatMessage->id)->value('message')
+        );
+
+        $habitLog = HabitLog::firstOrFail();
+        $this->assertSame(['Netral'], $habitLog->food_categories);
+        $this->assertNotSame(
+            json_encode($habitLog->food_categories, JSON_THROW_ON_ERROR),
+            DB::table('habit_logs')->where('id', $habitLog->id)->value('food_categories')
+        );
+
+        $medicalRecord = MedicalRecord::firstOrFail();
+        $this->assertNotSame(
+            $medicalRecord->clinical_notes,
+            DB::table('medical_records')->where('id', $medicalRecord->id)->value('clinical_notes')
+        );
     }
 }
